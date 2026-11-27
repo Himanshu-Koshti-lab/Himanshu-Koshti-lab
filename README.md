@@ -36,11 +36,27 @@
   <tr>
     <td width="60%" valign="top">
 
-- 💼 **Senior Software Engineer** building scalable Java backends
+- 💼 **Senior Software Engineer @ TEKsystems** — Java & Spring Boot developer with **6+ years** of experience building scalable backends
+- 🔭 Currently building a **centralized data platform**: scheduled multi-source integrations, Excel upload pipelines with validation, a data-enrichment layer and real-time dashboards
 - 🌱 Currently learning **React with Spring Boot Microservices**
-- 💬 Ask me about **Java 8 → 17 → 24, Spring Boot, Microservices, Logback, Git, React**
+- 💬 Ask me about **Java 8 → 17 → 24, Spring Boot, Spring Batch, Microservices, AWS, Git, React**
 - 🌐 Portfolio: **[dev-himanshu-koshti.netlify.app](https://dev-himanshu-koshti.netlify.app)**
+- 🤝 **Open to opportunities**
 - ⚡ Motto: *“Great code is not just written, it’s crafted.”*
+
+<details>
+<summary><b>📜 Experience timeline</b></summary>
+<br/>
+
+| Role | Company | Period |
+|:--|:--|:--|
+| 🧑‍💻 Senior Software Engineer | TEKsystems | Aug 2024 – Present |
+| 🧩 Consultant | Capgemini, Pune | Jun 2022 – Jul 2024 |
+| ⚙️ System Engineer | Tata Consultancy Services, Indore | Jan 2020 – May 2022 |
+
+🏅 *On The Spot Award (TCS) · 2 performance awards at Capgemini (40% efficiency boost, 20% faster search)*
+
+</details>
 
     </td>
     <td width="40%" align="center" valign="middle">
