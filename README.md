@@ -33,7 +33,6 @@
 ## 👨‍💻 About Me
 
 <table>
-  <tr>
     <td width="60%" valign="top">
 
 - 💼 **Senior Software Engineer @ IntraEdge** — Java & Spring Boot developer with **7+ years** of experience building scalable backends
@@ -60,7 +59,6 @@
     <td width="40%" align="center" valign="middle">
       <img src="https://skillicons.dev/icons?i=java,spring,react,kafka,docker,aws&perline=6" alt="Core skills" />
     </td>
-  </tr>
 </table>
 
 ---
