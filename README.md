@@ -57,10 +57,9 @@
 🏅 *On The Spot Award (TCS) · 2 performance awards at Capgemini (40% efficiency boost, 20% faster search)*
 
 </details>
-
-    </td>
+    <tr>
     <td width="40%" align="center" valign="middle">
-      <img src="https://skillicons.dev/icons?i=java,spring,react,kafka,docker,aws&perline=3" alt="Core skills" />
+      <img src="https://skillicons.dev/icons?i=java,spring,react,kafka,docker,aws&perline=6" alt="Core skills" />
     </td>
   </tr>
 </table>
