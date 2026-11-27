@@ -36,10 +36,9 @@
   <tr>
     <td width="60%" valign="top">
 
-- 💼 **Senior Software Engineer @ TEKsystems** — Java & Spring Boot developer with **6+ years** of experience building scalable backends
-- 🔭 Currently building a **centralized data platform**: scheduled multi-source integrations, Excel upload pipelines with validation, a data-enrichment layer and real-time dashboards
-- 🌱 Currently learning **React with Spring Boot Microservices**
-- 💬 Ask me about **Java 8 → 17 → 24, Spring Boot, Spring Batch, Microservices, AWS, Git, React**
+- 💼 **Senior Software Engineer @ IntraEdge** — Java & Spring Boot developer with **7+ years** of experience building scalable backends
+- 🌱 Currently learning **React with Spring Boot Microservices and Kubernetes**
+- 💬 Ask me about **Java 25, Spring Boot 4, Spring Batch, Microservices, AWS, Git, React**
 - 🌐 Portfolio: **[dev-himanshu-koshti.netlify.app](https://dev-himanshu-koshti.netlify.app)**
 - 🤝 **Open to opportunities**
 - ⚡ Motto: *“Great code is not just written, it’s crafted.”*
@@ -50,7 +49,8 @@
 
 | Role | Company | Period |
 |:--|:--|:--|
-| 🧑‍💻 Senior Software Engineer | TEKsystems | Aug 2024 – Present |
+| 🧑‍💻 Senior Software Engineer | IntraEdge | June 2026 - Present |
+| 🔭 Senior Software Engineer | TEKsystems | Aug 2024 – April 2026 |
 | 🧩 Consultant | Capgemini, Pune | Jun 2022 – Jul 2024 |
 | ⚙️ System Engineer | Tata Consultancy Services, Indore | Jan 2020 – May 2022 |
 
