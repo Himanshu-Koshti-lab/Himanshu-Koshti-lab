@@ -3,10 +3,7 @@
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1b27,50:3d59a1,100:70a5fd&height=200&section=header&text=Himanshu%20Koshti&fontSize=48&fontColor=ffffff&fontAlignY=38&desc=Senior%20Software%20Engineer&descAlignY=58&descSize=18&animation=fadeIn" alt="Himanshu Koshti banner" />
 </p>
 
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1b27,50:3d59a1,100:70a5fd&height=200&section=header&text=Himanshu%20Koshti&fontSize=
-48&fontColor=ffffff&fontAlignY=38&desc=Senior%20Software%20Engineer&descAlignY=58&descSize=18&animation=fadeIn" alt="Himanshu Koshti banner" />
-</p>
+
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=himanshu-koshti-lab&label=Profile%20views&color=3d59a1&style=flat-square" alt="Profile views" />
