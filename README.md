@@ -1,5 +1,6 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=soft&color=0:1a1b27,100:3d59a1&height=160&text=Himanshu%20Koshti&fontSize=44&fontColor=ffffff&fontAlignY=42&desc=Senior%20Software%20Engineer%20%C2%B7%20Java%20%26%20Spring%20Boot&descSize=16&descAlignY=66" alt="Himanshu Koshti, Senior Software Engineer" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1b27,50:3d59a1,100:70a5fd&height=200&section=header&text=Himanshu%20Koshti&fontSize=
+48&fontColor=ffffff&fontAlignY=38&desc=Senior%20Software%20Engineer&descAlignY=58&descSize=18&animation=fadeIn" alt="Himanshu Koshti banner" />
 </p>
 
 <p align="center">
