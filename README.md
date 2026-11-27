@@ -57,7 +57,8 @@
 🏅 *On The Spot Award (TCS) · 2 performance awards at Capgemini (40% efficiency boost, 20% faster search)*
 
 </details>
-    <tr>
+
+    </td>
     <td width="40%" align="center" valign="middle">
       <img src="https://skillicons.dev/icons?i=java,spring,react,kafka,docker,aws&perline=6" alt="Core skills" />
     </td>
@@ -70,7 +71,7 @@
 
 | Area | Technologies |
 |:--|:--|
-| 🚀 **Languages** | ![Java](https://img.shields.io/badge/Java%208--24-ED8B00?style=flat-square&logo=openjdk&logoColor=white) ![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=databricks&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| 🚀 **Languages** | ![Java](https://img.shields.io/badge/Java%208--25-ED8B00?style=flat-square&logo=openjdk&logoColor=white) ![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
 | ⚙️ **Frameworks** | ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white) ![Spring Cloud](https://img.shields.io/badge/Spring%20Cloud-6DB33F?style=flat-square&logo=spring&logoColor=white) ![Hibernate](https://img.shields.io/badge/Hibernate-59666C?style=flat-square&logo=hibernate&logoColor=white) ![JPA](https://img.shields.io/badge/JPA-59666C?style=flat-square&logo=java&logoColor=white) |
 | 🏗️ **Architecture** | ![Microservices](https://img.shields.io/badge/Microservices-3d59a1?style=flat-square) ![Kafka](https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white) ![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=flat-square&logo=rabbitmq&logoColor=white) ![REST](https://img.shields.io/badge/REST-02569B?style=flat-square) ![GraphQL](https://img.shields.io/badge/GraphQL-E10098?style=flat-square&logo=graphql&logoColor=white) |
 | 🎨 **Frontend** | ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) |
@@ -78,10 +79,6 @@
 | ☁️ **DevOps & Cloud** | ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white) ![AWS](https://img.shields.io/badge/AWS%20(EC2%2C%20S3%2C%20Lambda)-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white) |
 | 📊 **Monitoring** | ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white) ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white) ![ELK](https://img.shields.io/badge/ELK-005571?style=flat-square&logo=elastic&logoColor=white) ![Logback](https://img.shields.io/badge/Logback-59666C?style=flat-square) |
 | 🧰 **Tools** | ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) ![Postman](https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black) ![IntelliJ IDEA](https://img.shields.io/badge/IntelliJ%20IDEA-000000?style=flat-square&logo=intellijidea&logoColor=white) ![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white) |
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=java,spring,hibernate,maven,postgres,mysql,docker,linux,aws,git,github,react,html,css,js,kafka,grafana,postman&theme=dark" alt="Skill icons" />
-</p>
 
 ---
 
