@@ -3,12 +3,6 @@
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1b27,50:3d59a1,100:70a5fd&height=200&section=header&text=Himanshu%20Koshti&fontSize=48&fontColor=ffffff&fontAlignY=38&desc=Senior%20Software%20Engineer&descAlignY=58&descSize=18&animation=fadeIn" alt="Himanshu Koshti banner" />
 </p>
 
-
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=himanshu-koshti-lab&label=Profile%20views&color=3d59a1&style=flat-square" alt="Profile views" />
-</p>
-
 ---
 
 ## 👨‍💻 About Me
@@ -77,17 +71,4 @@
   <img src="https://github-readme-activity-graph.vercel.app/graph?username=himanshu-koshti-lab&theme=tokyo-night&hide_border=true&area=true" alt="Contribution graph" />
 </p>
 
----
 
-## 🏆 Trophies
-
-<p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=himanshu-koshti-lab&theme=tokyonight&no-frame=true&no-bg=true&margin-w=10&margin-h=10&column=7" alt="Trophies" />
-</p>
-
----
-
-<!-- ===================== FOOTER ===================== -->
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:70a5fd,50:3d59a1,100:1a1b27&height=120&section=footer" alt="Footer" />
-</p>
