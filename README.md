@@ -67,10 +67,15 @@ Java 25 · Spring Boot 4 · Spring Batch · Microservices · AWS · Git · React
 
 An internal developer platform I built and run end to end on a local **Kubernetes (kind)** cluster: apps get their database from **PGaas**, their secrets from **Vault Manager**, ship through **RPaaS**, are watched in **Red Skull** and observed with **Prometheus · Loki · Grafana**.
 
+### 🧭 Platform landing page: architecture in motion
+
 <p align="center">
-  <img src="assets/projects/platform-architecture.png" width="85%" alt="Platform architecture: PGaas, Vault Manager, RPaaS, monitoring and an app wired together" />
-  <br/><sub>How the pieces fit together (from <a href="https://github.com/Himanshu-Koshti-lab/platform-docs">platform-docs</a>)</sub>
+  <a href="https://github.com/Himanshu-Koshti-lab/platform-docs/tree/main/site"><img src="assets/projects/platform-architecture.png" width="85%" alt="Platform Docs landing page: an animated architecture map of PGaas, Vault Manager, Monitoring and RPaaS around orders-service, with a timeline of 22 steps" /></a>
 </p>
+
+The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landing page follows one app, `orders-service`, through the whole platform in a single animated map that plays on a loop:
+**PGaas provisioning → Vault startup → API request → Monitoring in Grafana → Production release**.
+Components are coloured by platform, the current phase stays lit, and a timeline of 22 steps lets you jump anywhere. <sub>Plain HTML, CSS and SVG, no framework · <a href="https://github.com/Himanshu-Koshti-lab/platform-docs/tree/main/site">source</a></sub>
 
 <table>
   <tr>
