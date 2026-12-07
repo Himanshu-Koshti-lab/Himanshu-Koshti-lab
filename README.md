@@ -83,7 +83,7 @@ An internal developer platform I built and run end to end on a local **Kubernete
   <tr>
     <td width="50%" valign="top">
       <h3>💀 <a href="https://github.com/Himanshu-Koshti-lab/red-skull">Red Skull</a></h3>
-      <a href="https://github.com/Himanshu-Koshti-lab/red-skull"><img src="assets/projects/red-skull.png" alt="Red Skull graph view of namespaces, apps, pods and their connections" /></a>
+      <a href="https://github.com/Himanshu-Koshti-lab/red-skull"><img src="assets/projects/red-skull.png" alt="Red Skull graph view with the rpaas app details panel open" /></a>
       <p>A Kubernetes console for namespaces, apps, pods, live logs, events and env variables. A graph view maps namespaces, apps, pods and the connections between them. Role-based sign-in, scale and restart actions.</p>
       <p><b>Stack:</b> Java 25 · Spring Boot 4 · Kubernetes API · React 19 · TypeScript · Vite · PostgreSQL · RBAC</p>
     </td>
