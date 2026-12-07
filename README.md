@@ -109,13 +109,7 @@ An internal developer platform I built and run end to end on a local **Kubernete
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <h3>⚡ <a href="https://github.com/Himanshu-Koshti-lab/parallel-batch-monitor">Parallel Batch Monitor</a></h3>
-      <a href="https://github.com/Himanshu-Koshti-lab/parallel-batch-monitor"><img src="assets/projects/batch-monitor.png" alt="Batch Monitor dashboard during a run" /></a>
-      <p>Processes up to 2 million rows in parallel sub-batches on platform or virtual threads, resumable and stoppable, with a live dashboard.</p>
-      <p><b>Stack:</b> Java 21 · Spring Boot 3.5 · Virtual threads · Spring Data JPA · PostgreSQL · HTML/JS</p>
-    </td>
-    <td width="50%" valign="top">
+    <td colspan="2" valign="top">
       <h3>🧰 More tools</h3>
       <ul>
         <li><b><a href="https://github.com/Himanshu-Koshti-lab/ultron">Ultron</a></b>: local delivery lab that builds a Spring Boot service and publishes its JAR and image to Nexus, from a terminal or Jenkins. <i>Jenkins · Nexus · Docker · Maven</i></li>
@@ -132,7 +126,7 @@ An internal developer platform I built and run end to end on a local **Kubernete
 
 | Layer | What I used |
 |:--|:--|
-| **Backend** | Java 21–25, Spring Boot 3.5 / 4, Spring Security, Spring Data JPA, Actuator, virtual threads · Node.js + Express |
+| **Backend** | Java 21–25, Spring Boot 3.5 / 4, Spring Security, Spring Data JPA, Actuator · Node.js + Express |
 | **Frontend** | React 18/19, TypeScript, Vite, TanStack Query, plain HTML/CSS/JS dashboards, dark & light themes |
 | **Data** | PostgreSQL 17 (provisioned per app by PGaas), H2 for tests/offline, HikariCP, Testcontainers |
 | **Platform** | Docker & Docker Compose, Kubernetes on kind, Kustomize overlays (dev/qa/prod), RBAC, Secrets |
