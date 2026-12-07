@@ -11,33 +11,40 @@
   <tr>
     <td width="60%" valign="top">
 
-- 💼 **Senior Software Engineer @ IntraEdge** — Java & Spring Boot developer with **7+ years** of experience building scalable backends
-- 🌱 Currently learning **React with Spring Boot Microservices and Kubernetes**
-- 💬 Ask me about **Java 25, Spring Boot 4, Spring Batch, Microservices, AWS, Git, React**
-- 🌐 Portfolio: **[dev-himanshu-koshti.netlify.app](https://dev-himanshu-koshti.netlify.app)**
+**Senior Software Engineer @ IntraEdge** with **7+ years** building scalable Java & Spring Boot backends, from TCS and Capgemini to TEKsystems.
+
+Outside work I build an **internal developer platform** end to end: Spring Boot and Node.js services, React UIs, PostgreSQL, and Kubernetes, with monitoring and release tooling around them.
+
+#### 🔭 Right now
+- 🌱 Learning **React with Spring Boot microservices and Kubernetes**
+- 🛠️ Running my own platform on a local **kind** cluster (see [Featured Projects](#-featured-projects))
 - 🤝 **Open to opportunities**
-- ⚡ Motto: *“Great code is not just written, it’s crafted.”*
 
-<details>
-<summary><b>📜 Experience timeline</b></summary>
-<br/>
+#### 💬 Ask me about
+Java 25 · Spring Boot 4 · Spring Batch · Microservices · AWS · Git · React
 
-| Role | Company | Period |
-|:--|:--|:--|
-| 🧑‍💻 Senior Software Engineer | IntraEdge | June 2026 - Present |
-| 🔭 Senior Software Engineer | TEKsystems | Aug 2024 – April 2026 |
-| 🧩 Consultant | Capgemini, Pune | Jun 2022 – Jul 2024 |
-| ⚙️ System Engineer | Tata Consultancy Services, Indore | Jan 2020 – May 2022 |
+#### 📫 Find me
+🌐 **[dev-himanshu-koshti.netlify.app](https://dev-himanshu-koshti.netlify.app)**
 
-🏅 *On The Spot Award (TCS) · 2 performance awards at Capgemini (40% efficiency boost, 20% faster search)*
-
-</details>
 </td>
     <td width="40%" align="center" valign="middle">
-      <img src="https://skillicons.dev/icons?i=java,spring,react,kafka,docker,aws&perline=6" alt="Core skills" />
+      <img src="https://skillicons.dev/icons?i=java,spring,react,ts,nodejs,postgres,kafka,docker,kubernetes,aws,jenkins,grafana&perline=4" alt="Core skills" />
     </td>
   </tr>
 </table>
+
+### 💼 Experience
+
+| Role | Company | Period |
+|:--|:--|:--|
+| 🧑‍💻 Senior Software Engineer | **IntraEdge** | Jun 2026 – Present |
+| 🔭 Senior Software Engineer | TEKsystems | Aug 2024 – Apr 2026 |
+| 🧩 Consultant | Capgemini, Pune | Jun 2022 – Jul 2024 |
+| ⚙️ System Engineer | Tata Consultancy Services, Indore | Jan 2020 – May 2022 |
+
+🏅 **Awards:** On The Spot Award (TCS) · 2 performance awards at Capgemini (40% efficiency boost, 20% faster search)
+
+> ⚡ *“Great code is not just written, it’s crafted.”*
 
 ---
 
