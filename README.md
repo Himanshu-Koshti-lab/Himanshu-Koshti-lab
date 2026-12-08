@@ -7,10 +7,6 @@
 
 ## 👨‍💻 About Me
 
-<table>
-  <tr>
-    <td width="60%" valign="top">
-
 **Senior Software Engineer @ IntraEdge** with **7+ years** building scalable Java & Spring Boot backends, from TCS and Capgemini to TEKsystems.
 
 Outside work I build an **internal developer platform** end to end: Spring Boot and Node.js services, React UIs, PostgreSQL, and Kubernetes, with monitoring and release tooling around them.
@@ -26,12 +22,8 @@ Java 25 · Spring Boot 4 · Spring Batch · Microservices · AWS · Git · React
 #### 📫 Find me
 🌐 **[dev-himanshu-koshti.netlify.app](https://dev-himanshu-koshti.netlify.app)**
 
-</td>
-    <td width="40%" align="center" valign="middle">
-      <img src="https://skillicons.dev/icons?i=java,spring,react,ts,nodejs,postgres,kafka,docker,kubernetes,aws,jenkins,grafana&perline=4" alt="Core skills" />
-    </td>
-  </tr>
-</table>
+<img src="https://skillicons.dev/icons?i=java,spring,react,ts,nodejs,postgres,kafka,docker,kubernetes,aws,jenkins,grafana&perline=4" alt="Core skills" />
+
 
 ### 💼 Experience
 
