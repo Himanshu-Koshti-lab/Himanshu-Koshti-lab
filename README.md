@@ -1,18 +1,62 @@
-## 🚀 Featured Projects
+<p align="center">
+  <img src="assets/banner.svg" width="100%" alt="Internal Developer Platform: databases, secrets, releases, Kubernetes, Kafka and observability, built and run end to end on kind" />
+</p>
 
-An internal developer platform I built and run end to end on a local **Kubernetes (kind)** cluster: apps get their database from **PGaas**, their secrets from **Vault Manager**, ship through **RPaaS**, are watched in **Red Skull** and observed with **Prometheus · Loki · Grafana**.
+<p align="center">
+  <img src="https://img.shields.io/badge/Kubernetes-kind-326CE5?logo=kubernetes&logoColor=white" alt="Kubernetes on kind" />
+  <img src="https://img.shields.io/badge/environments-dev%20·%20qa%20·%20prod-7aa2f7" alt="Environments: dev, qa, prod" />
+  <img src="https://img.shields.io/badge/Java-25-ED8B00?logo=openjdk&logoColor=white" alt="Java 25" />
+  <img src="https://img.shields.io/badge/Spring%20Boot-4-6DB33F?logo=springboot&logoColor=white" alt="Spring Boot 4" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL 17" />
+  <img src="https://img.shields.io/badge/Apache%20Kafka-4-231F20?logo=apachekafka&logoColor=white" alt="Apache Kafka 4" />
+</p>
 
-### 🧭 Platform landing page: architecture in motion
+An internal developer platform I built and run end to end on a local **Kubernetes (kind)** cluster: apps get their database from **PGaas**, their secrets from **Vault Manager**, ship through **RPaaS**, are watched in **Red Skull** and observed with **Prometheus · Loki · Grafana**. Next to the cluster, **Hawkeye** shows what happens inside Kafka.
+
+## 🗺️ How it fits together
+
+```mermaid
+flowchart LR
+  subgraph product["product-dev · qa · prod"]
+    app["📦 your app<br/>(orders-service)"]
+  end
+  subgraph infra["infra-dev · qa · prod"]
+    pgaas["🐘 PGaas"]
+    vault["🔐 Vault Manager"]
+    rpaas["🚢 RPaaS"]
+    skull["💀 Red Skull"]
+    mon["📊 Prometheus · Loki · Grafana"]
+  end
+  subgraph compose["Docker Compose"]
+    hawk["🎯 Hawkeye"]
+    kafka[("Kafka · 3 brokers, KRaft")]
+  end
+  pgaas -- "database, delivered by pgaas-agent" --> app
+  vault -- "secrets per environment" --> app
+  app -- "release page + ServiceNow RFC" --> rpaas
+  skull -. "pods, logs, scale, restart" .-> app
+  app -- "metrics + logs" --> mon
+  hawk -- "topics, messages, lag, live flow" --> kafka
+```
+
+Each app lives in a `product-<env>` namespace and reaches the platform services of the same environment in `infra-<env>`; NetworkPolicies keep environments apart.
+
+### 🧭 See it in motion
 
 <p align="center">
   <a href="https://github.com/Himanshu-Koshti-lab/platform-docs/tree/main/site"><img src="assets/projects/platform-architecture.png" width="85%" alt="Platform Docs landing page: an animated architecture map of PGaas, Vault Manager, Monitoring and RPaaS around orders-service, with a timeline of 22 steps" /></a>
 </p>
 
-The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landing page follows one app, `orders-service`, through the whole platform in a single animated map that plays on a loop:
-**PGaas provisioning → Vault startup → API request → Monitoring in Grafana → Production release**.
-Components are coloured by platform, the current phase stays lit, and a timeline of 22 steps lets you jump anywhere. <sub>Plain HTML, CSS and SVG, no framework · <a href="https://github.com/Himanshu-Koshti-lab/platform-docs/tree/main/site">source</a></sub>
+The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landing page follows `orders-service` through the platform in one animated map:
+**PGaas provisioning → Vault startup → API request → Monitoring in Grafana → Production release**, with a timeline of 22 steps you can jump through. <sub>Plain HTML, CSS and SVG · <a href="https://github.com/Himanshu-Koshti-lab/platform-docs/tree/main/site">source</a></sub>
+
+## 🚀 Projects
 
 <table>
+  <tr>
+    <td colspan="2"><h3>🏗️ Platform services</h3><sub>What an app gets without writing any setup code</sub></td>
+  </tr>
   <tr>
     <td width="50%" valign="top">
       <h3>🐘 <a href="https://github.com/Himanshu-Koshti-lab/PGaas">PGaas</a></h3>
@@ -21,25 +65,31 @@ Components are coloured by platform, the current phase stays lit, and a timeline
       <p><b>Stack:</b> Java 25 · Spring Boot 4 · React 19 · TypeScript · Vite · PostgreSQL · Testcontainers · Kubernetes</p>
     </td>
     <td width="50%" valign="top">
+      <h3>🔐 <a href="https://github.com/Himanshu-Koshti-lab/vault-manager">Vault Manager</a></h3>
+      <a href="https://github.com/Himanshu-Koshti-lab/vault-manager"><img src="assets/projects/vault-manager.png" alt="Vault Manager secrets page" /></a>
+      <p>A secrets vault: write-only, encrypted key/value secrets per application and environment (dev/qa/prod), scoped client credentials and an audit log.</p>
+      <p><b>Stack:</b> Java 21 · Spring Boot · Spring Security · React 19 · Vite · PostgreSQL · Docker · Kubernetes</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><h3>🚢 Ship and operate</h3><sub>From release approval to the running pods</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <h3>🚢 <a href="https://github.com/Himanshu-Koshti-lab/RPaaS">RPaaS</a></h3>
       <a href="https://github.com/Himanshu-Koshti-lab/RPaaS"><img src="assets/projects/rpaas.png" alt="RPaaS releases dashboard" /></a>
       <p>Release Page as a Service: every release gets its own page with schedule, rollback plan, DEV/QA evidence and a ServiceNow RFC with approvals.</p>
       <p><b>Stack:</b> Node.js · Express · React · TypeScript · TanStack Query · Vite · PostgreSQL · ServiceNow API · Docker</p>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <h3>💀 <a href="https://github.com/Himanshu-Koshti-lab/red-skull">Red Skull</a></h3>
       <a href="https://github.com/Himanshu-Koshti-lab/red-skull"><img src="assets/projects/red-skull.png" alt="Red Skull graph view with the rpaas app details panel open" /></a>
       <p>A Kubernetes console for namespaces, apps, pods, live logs, events and env variables. A graph view maps namespaces, apps, pods and the connections between them. Role-based sign-in, scale and restart actions.</p>
       <p><b>Stack:</b> Java 25 · Spring Boot 4 · Kubernetes API · React 19 · TypeScript · Vite · PostgreSQL · RBAC</p>
     </td>
-    <td width="50%" valign="top">
-      <h3>🔐 <a href="https://github.com/Himanshu-Koshti-lab/vault-manager">Vault Manager</a></h3>
-      <a href="https://github.com/Himanshu-Koshti-lab/vault-manager"><img src="assets/projects/vault-manager.png" alt="Vault Manager secrets page" /></a>
-      <p>A secrets vault: write-only, encrypted key/value secrets per application and environment (dev/qa/prod), scoped client credentials and an audit log.</p>
-      <p><b>Stack:</b> Java 21 · Spring Boot · Spring Security · React 19 · Vite · PostgreSQL · Docker · Kubernetes</p>
-    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><h3>🔭 Observe and stream</h3><sub>Metrics, logs, and what flows through Kafka</sub></td>
   </tr>
   <tr>
     <td width="50%" valign="top">
@@ -69,7 +119,7 @@ Components are coloured by platform, the current phase stays lit, and a timeline
   </tr>
 </table>
 
-### 🧩 Tech stack across these projects
+## 🧩 Tech stack across these projects
 
 | Layer | What I used |
 |:--|:--|
