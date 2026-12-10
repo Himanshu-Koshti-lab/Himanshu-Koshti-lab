@@ -49,10 +49,10 @@ Components are coloured by platform, the current phase stays lit, and a timeline
       <p><b>Stack:</b> Prometheus · Grafana · Loki · Grafana Alloy · Node Exporter · Docker Compose · Kubernetes</p>
     </td>
     <td width="50%" valign="top">
-      <h3>✅ <a href="https://github.com/Himanshu-Koshti-lab/TaskManager">TaskManager</a></h3>
-      <a href="https://github.com/Himanshu-Koshti-lab/TaskManager"><img src="assets/projects/taskmanager.png" alt="TaskManager terminal-style UI" /></a>
-      <p>A full-stack task manager with a terminal-style UI, a REST API documented in Swagger and health checks, using its database from PGaas.</p>
-      <p><b>Stack:</b> Java 21 · Spring Boot 4 · Actuator · Swagger/OpenAPI · React 19 · Vite · PostgreSQL / H2</p>
+      <h3>🎯 <a href="https://github.com/Himanshu-Koshti-lab/hawkeye">Hawkeye</a></h3>
+      <a href="https://github.com/Himanshu-Koshti-lab/hawkeye"><img src="assets/projects/hawkeye.png" alt="Hawkeye Live flow: records moving from producers through partition leaders and followers on three brokers to consumer group members" /></a>
+      <p>A Kafka console for clusters, brokers, topics, messages and consumer groups. Its Live flow view animates records from producers through partition leaders and followers to group members, driven by real offsets, with test producers and consumers to start traffic on demand.</p>
+      <p><b>Stack:</b> Java 25 · Spring Boot 4 · Apache Kafka 4 (KRaft) · React 19 · TypeScript · Vite · Testcontainers · Docker Compose</p>
     </td>
   </tr>
   <tr>
@@ -75,7 +75,7 @@ Components are coloured by platform, the current phase stays lit, and a timeline
 |:--|:--|
 | **Backend** | Java 21–25, Spring Boot 3.5 / 4, Spring Security, Spring Data JPA, Actuator · Node.js + Express |
 | **Frontend** | React 18/19, TypeScript, Vite, TanStack Query, plain HTML/CSS/JS dashboards, dark & light themes |
-| **Data** | PostgreSQL 17 (provisioned per app by PGaas), H2 for tests/offline, HikariCP, Testcontainers |
+| **Data** | PostgreSQL 17 (provisioned per app by PGaas), Apache Kafka 4 (KRaft), H2 for tests/offline, HikariCP, Testcontainers |
 | **Platform** | Docker & Docker Compose, Kubernetes on kind, Kustomize overlays (dev/qa/prod), RBAC, Secrets |
 | **Delivery** | Jenkins pipelines, Sonatype Nexus (Maven + Docker registry), GitHub Actions, release PRs & changelogs |
 | **Observability** | Prometheus, Grafana dashboards, Loki + Grafana Alloy logs, Micrometer `/actuator/prometheus` |
