@@ -17,27 +17,25 @@ An internal developer platform I built and run end to end on a local **Kubernete
 ## 🗺️ How it fits together
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph product["product-dev · qa · prod"]
-    app["📦 your app<br/>(orders-service)"]
+    app["📦 your app (orders-service)"]
   end
   subgraph infra["infra-dev · qa · prod"]
-    pgaas["🐘 PGaas"]
-    vault["🔐 Vault Manager"]
-    rpaas["🚢 RPaaS"]
-    skull["💀 Red Skull"]
-    mon["📊 Prometheus · Loki · Grafana"]
+    direction LR
+    pgaas["🐘 PGaas<br/>database"]
+    vault["🔐 Vault Manager<br/>secrets"]
+    rpaas["🚢 RPaaS<br/>release + RFC"]
+    skull["💀 Red Skull<br/>pods, logs, scale"]
+    mon["📊 Monitoring<br/>metrics + logs"]
   end
-  subgraph compose["Docker Compose"]
-    hawk["🎯 Hawkeye"]
-    kafka[("Kafka · 3 brokers, KRaft")]
+  subgraph compose["beside the cluster · Docker Compose"]
+    direction LR
+    hawk["🎯 Hawkeye<br/>topics, lag, live flow"] --> kafka[("Kafka<br/>3 brokers, KRaft")]
   end
-  pgaas -- "database, delivered by pgaas-agent" --> app
-  vault -- "secrets per environment" --> app
-  app -- "release page + ServiceNow RFC" --> rpaas
-  skull -. "pods, logs, scale, restart" .-> app
-  app -- "metrics + logs" --> mon
-  hawk -- "topics, messages, lag, live flow" --> kafka
+  app --> pgaas & vault & rpaas & mon
+  skull -.-> app
+  infra ~~~ compose
 ```
 
 Each app lives in a `product-<env>` namespace and reaches the platform services of the same environment in `infra-<env>`; NetworkPolicies keep environments apart.
@@ -134,11 +132,6 @@ The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landin
 ---
 
 ## 📊 GitHub Stats
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=himanshu-koshti-lab&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" height="170" alt="GitHub stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=himanshu-koshti-lab&layout=compact&theme=tokyonight&hide_border=true" height="170" alt="Top languages" />
-</p>
 
 <p align="center">
   <img src="https://streak-stats.demolab.com/?user=himanshu-koshti-lab&theme=tokyonight&hide_border=true" alt="GitHub streak" />
