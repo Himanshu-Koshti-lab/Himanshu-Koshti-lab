@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Kubernetes-kind-326CE5?logo=kubernetes&logoColor=white" alt="Kubernetes on kind" />
-  <img src="https://img.shields.io/badge/environments-dev%20·%20qa%20·%20prod-7aa2f7" alt="Environments: dev, qa, prod" />
+  <img src="https://img.shields.io/badge/namespaces-infra--dev%20·%20product--dev-7aa2f7" alt="Namespaces: infra-dev and product-dev" />
   <img src="https://img.shields.io/badge/Java-25-ED8B00?logo=openjdk&logoColor=white" alt="Java 25" />
   <img src="https://img.shields.io/badge/Spring%20Boot-4-6DB33F?logo=springboot&logoColor=white" alt="Spring Boot 4" />
   <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19" />
@@ -12,33 +12,34 @@
   <img src="https://img.shields.io/badge/Apache%20Kafka-4-231F20?logo=apachekafka&logoColor=white" alt="Apache Kafka 4" />
 </p>
 
-An internal developer platform I built and run end to end on a local **Kubernetes (kind)** cluster: apps get their database from **PGaas**, their secrets from **Vault Manager**, ship through **RPaaS**, are watched in **Red Skull** and observed with **Prometheus · Loki · Grafana**. Next to the cluster, **Hawkeye** shows what happens inside Kafka.
+An internal developer platform I built and run end to end on a local **Kubernetes (kind)** cluster: apps get their database from **PGaas**, their secrets from **Vault Manager**, ship through **RPaaS**, are watched in **Red Skull** and observed with **Prometheus · Loki · Grafana**. **Kafka** runs in the cluster too (Strimzi), with **Hawkeye** showing what happens inside it, and a card-swipe event pipeline (**EDS · ERS · Falcon**) runs on top of it all.
 
 ## 🗺️ How it fits together
 
 ```mermaid
 flowchart TB
-  subgraph product["product-dev · qa · prod"]
-    app["📦 your app (orders-service)"]
+  subgraph product["product-dev"]
+    direction LR
+    eds["💳 EDS<br/>validate swipes"]
+    ers["📝 ERS<br/>event access"]
+    falcon["🦅 Falcon<br/>consumer app"]
   end
-  subgraph infra["infra-dev · qa · prod"]
+  subgraph infra["infra-dev"]
     direction LR
     pgaas["🐘 PGaas<br/>database"]
     vault["🔐 Vault Manager<br/>secrets"]
     rpaas["🚢 RPaaS<br/>release + RFC"]
     skull["💀 Red Skull<br/>pods, logs, scale"]
     mon["📊 Monitoring<br/>metrics + logs"]
+    hawk["🎯 Hawkeye<br/>topics, lag, live flow"] --> kafka[("Kafka · Strimzi<br/>3 brokers, KRaft")]
   end
-  subgraph compose["beside the cluster · Docker Compose"]
-    direction LR
-    hawk["🎯 Hawkeye<br/>topics, lag, live flow"] --> kafka[("Kafka<br/>3 brokers, KRaft")]
-  end
-  app --> pgaas & vault & rpaas & mon
-  skull -.-> app
-  infra ~~~ compose
+  falcon -- "ERS key" --> ers
+  eds & ers --> kafka
+  product --> pgaas
+  skull -.-> product
 ```
 
-Each app lives in a `product-<env>` namespace and reaches the platform services of the same environment in `infra-<env>`; NetworkPolicies keep environments apart.
+Each app lives in `product-dev` and reaches the platform services in `infra-dev`; every app gets its database from PGaas through a pgaas-agent sidecar, and NetworkPolicies, quotas and limits are set per namespace.
 
 ### 🧭 See it in motion
 
@@ -58,14 +59,14 @@ The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landin
   <tr>
     <td width="50%" valign="top">
       <h3>🐘 <a href="https://github.com/Himanshu-Koshti-lab/PGaas">PGaas</a></h3>
-      <a href="https://github.com/Himanshu-Koshti-lab/PGaas"><img src="assets/projects/pgaas.png" alt="PGaas console" /></a>
-      <p>Postgres as a Service: a read-only console that watches many PostgreSQL servers (databases, pools, sessions, tables) and provisions a database per app, delivering credentials to a Kubernetes Secret.</p>
+      <a href="https://github.com/Himanshu-Koshti-lab/PGaas"><img src="assets/projects/pgaas.png" alt="PGaas console: server header with connections, size and cache hit, and a table of the per-app databases it manages" /></a>
+      <p>Postgres as a Service: watches PostgreSQL servers (databases, pools, sessions, tables) and creates a database per app from a registry. A pgaas-agent sidecar delivers the credentials into the app’s Kubernetes Secret.</p>
       <p><b>Stack:</b> Java 25 · Spring Boot 4 · React 19 · TypeScript · Vite · PostgreSQL · Testcontainers · Kubernetes</p>
     </td>
     <td width="50%" valign="top">
       <h3>🔐 <a href="https://github.com/Himanshu-Koshti-lab/vault-manager">Vault Manager</a></h3>
-      <a href="https://github.com/Himanshu-Koshti-lab/vault-manager"><img src="assets/projects/vault-manager.png" alt="Vault Manager secrets page" /></a>
-      <p>A secrets vault: write-only, encrypted key/value secrets per application and environment (dev/qa/prod), scoped client credentials and an audit log.</p>
+      <a href="https://github.com/Himanshu-Koshti-lab/vault-manager"><img src="assets/projects/vault-manager.png" alt="Vault Manager application page for order-service: write-only secrets, client credentials and a curl example" /></a>
+      <p>A small secrets vault: write-only, encrypted key/value secrets per application and environment, client credentials scoped to one app and environment, and an audit log.</p>
       <p><b>Stack:</b> Java 21 · Spring Boot · Spring Security · React 19 · Vite · PostgreSQL · Docker · Kubernetes</p>
     </td>
   </tr>
@@ -76,13 +77,13 @@ The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landin
     <td width="50%" valign="top">
       <h3>🚢 <a href="https://github.com/Himanshu-Koshti-lab/RPaaS">RPaaS</a></h3>
       <a href="https://github.com/Himanshu-Koshti-lab/RPaaS"><img src="assets/projects/rpaas.png" alt="RPaaS releases dashboard" /></a>
-      <p>Release Page as a Service: every release gets its own page with schedule, rollback plan, DEV/QA evidence and a ServiceNow RFC with approvals.</p>
+      <p>Release Page as a Service: every release gets its own page with schedule, rollback plan, DEV/QA evidence and a ServiceNow RFC that needs two approvals.</p>
       <p><b>Stack:</b> Node.js · Express · React · TypeScript · TanStack Query · Vite · PostgreSQL · ServiceNow API · Docker</p>
     </td>
     <td width="50%" valign="top">
       <h3>💀 <a href="https://github.com/Himanshu-Koshti-lab/red-skull">Red Skull</a></h3>
-      <a href="https://github.com/Himanshu-Koshti-lab/red-skull"><img src="assets/projects/red-skull.png" alt="Red Skull graph view with the rpaas app details panel open" /></a>
-      <p>A Kubernetes console for namespaces, apps, pods, live logs, events and env variables. A graph view maps namespaces, apps, pods and the connections between them. Role-based sign-in, scale and restart actions.</p>
+      <a href="https://github.com/Himanshu-Koshti-lab/red-skull"><img src="assets/projects/red-skull.png" alt="Red Skull graph view: infra-dev and product-dev apps as health rings, with dashed lines for the connections between them" /></a>
+      <p>A Kubernetes console: namespaces, apps, pods, live logs and env vars, with scale and restart for admins. The graph shows each namespace’s apps as health rings and draws the connections between them.</p>
       <p><b>Stack:</b> Java 25 · Spring Boot 4 · Kubernetes API · React 19 · TypeScript · Vite · PostgreSQL · RBAC</p>
     </td>
   </tr>
@@ -93,14 +94,49 @@ The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landin
     <td width="50%" valign="top">
       <h3>📊 <a href="https://github.com/Himanshu-Koshti-lab/monitoring-infrastructure">Monitoring Infrastructure</a></h3>
       <a href="https://github.com/Himanshu-Koshti-lab/monitoring-infrastructure"><img src="assets/projects/monitoring.png" alt="Grafana node overview dashboard" /></a>
-      <p>One metrics and logs stack for dev, qa and prod: Prometheus scrapes hosts and apps, Alloy ships logs to Loki, Grafana ships with dashboards ready.</p>
+      <p>One metrics and logs stack: Prometheus scrapes hosts and apps, Alloy ships logs to Loki, and Grafana comes with data sources and dashboards ready. Runs in Docker Compose or in kind.</p>
       <p><b>Stack:</b> Prometheus · Grafana · Loki · Grafana Alloy · Node Exporter · Docker Compose · Kubernetes</p>
     </td>
     <td width="50%" valign="top">
       <h3>🎯 <a href="https://github.com/Himanshu-Koshti-lab/hawkeye">Hawkeye</a></h3>
-      <a href="https://github.com/Himanshu-Koshti-lab/hawkeye"><img src="assets/projects/hawkeye.png" alt="Hawkeye Live flow: records moving from producers through partition leaders and followers on three brokers to consumer group members" /></a>
-      <p>A Kafka console for clusters, brokers, topics, messages and consumer groups. Its Live flow view animates records from producers through partition leaders and followers to group members, driven by real offsets, with test producers and consumers to start traffic on demand.</p>
+      <a href="https://github.com/Himanshu-Koshti-lab/hawkeye"><img src="assets/projects/hawkeye.png" alt="Hawkeye Live flow for card-swipes: producers, three brokers with partition leaders and followers, and the eds and Falcon consumer groups" /></a>
+      <p>A Kafka console for clusters, brokers, topics, messages and consumer groups. Live flow follows records from producers through partition leaders and followers to each group member, driven by real offsets.</p>
       <p><b>Stack:</b> Java 25 · Spring Boot 4 · Apache Kafka 4 (KRaft) · React 19 · TypeScript · Vite · Testcontainers · Docker Compose</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><h3>📡 Event services</h3><sub>A card-swipe pipeline on Kafka: validate, register access, consume</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>💳 <a href="https://github.com/Himanshu-Koshti-lab/event-data-service">Event Data Service</a> <sub>EDS</sub></h3>
+      <a href="https://github.com/Himanshu-Koshti-lab/event-data-service"><img src="assets/projects/eds.png" alt="EDS dashboard: swipes over time, approved and rejected counts, rejections by reason and the latest rejections" /></a>
+      <p>Checks every card swipe from Kafka (Luhn, duplicates, card status, expiry, limits) and stores the result with its reason. Card numbers are kept only as a hash and the last 4 digits.</p>
+      <p><b>Stack:</b> Java 25 · Spring Boot 4 · Spring Kafka · Flyway · React 19 · TypeScript · Vite · PostgreSQL (PGaas)</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>📝 <a href="https://github.com/Himanshu-Koshti-lab/event-register-service">Event Register Service</a> <sub>ERS</sub></h3>
+      <a href="https://github.com/Himanshu-Koshti-lab/event-register-service"><img src="assets/projects/ers.png" alt="ERS requests page with Falcon’s approved consumer registration: the four fields it receives, its consumer group and live consumer" /></a>
+      <p>Apps ask to produce or consume a version of an event with only the fields they need. An admin approves, the app gets a key, and ERS hands out records cut down to those fields.</p>
+      <p><b>Stack:</b> Java 25 · Spring Boot 4 · Spring Kafka · React 19 · TypeScript · Vite · PostgreSQL (PGaas)</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🦅 <a href="https://github.com/Himanshu-Koshti-lab/falcon">Falcon</a></h3>
+      <a href="https://github.com/Himanshu-Koshti-lab/falcon"><img src="assets/projects/falcon.png" alt="Falcon dashboard: events received over time, top merchants, amounts and producers" /></a>
+      <p>A small consumer app: reads card swipes through its ERS key, masks the sensitive fields and stores them in its own PGaas database, with viewer and admin sign-in.</p>
+      <p><b>Stack:</b> Node.js · Express 5 · React 19 · TypeScript · Vite · PostgreSQL (PGaas)</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🔁 How the events flow</h3>
+      <ol>
+        <li>A producer publishes swipes to the <code>card-swipes</code> topic.</li>
+        <li><b>EDS</b> validates every swipe and keeps the stats.</li>
+        <li><b>ERS</b> holds the event catalogue: who may read or write which version, and which fields.</li>
+        <li><b>Falcon</b> calls ERS with its key and gets only the <code>card-swipe v2</code> fields it was approved for.</li>
+        <li><b>Hawkeye</b> shows the topic, lag and consumer groups; <b>Red Skull</b> shows the pods.</li>
+      </ol>
     </td>
   </tr>
   <tr>
@@ -123,8 +159,8 @@ The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landin
 |:--|:--|
 | **Backend** | Java 21–25, Spring Boot 3.5 / 4, Spring Security, Spring Data JPA, Actuator · Node.js + Express |
 | **Frontend** | React 18/19, TypeScript, Vite, TanStack Query, plain HTML/CSS/JS dashboards, dark & light themes |
-| **Data** | PostgreSQL 17 (provisioned per app by PGaas), Apache Kafka 4 (KRaft), H2 for tests/offline, HikariCP, Testcontainers |
-| **Platform** | Docker & Docker Compose, Kubernetes on kind, Kustomize overlays (dev/qa/prod), RBAC, Secrets |
+| **Data** | PostgreSQL 17 (provisioned per app by PGaas), Apache Kafka 4 (KRaft, Strimzi on kind), Flyway, H2 for tests/offline, HikariCP, Testcontainers |
+| **Platform** | Docker & Docker Compose, Kubernetes on kind, Kustomize overlays, infra/product namespaces, native sidecars, RBAC, Secrets |
 | **Delivery** | Jenkins pipelines, Sonatype Nexus (Maven + Docker registry), GitHub Actions, release PRs & changelogs |
 | **Observability** | Prometheus, Grafana dashboards, Loki + Grafana Alloy logs, Micrometer `/actuator/prometheus` |
 | **Integrations** | ServiceNow Change (RFC) API, Kubernetes API, Swagger / OpenAPI |
