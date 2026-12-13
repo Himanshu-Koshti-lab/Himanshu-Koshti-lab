@@ -33,8 +33,9 @@ flowchart TB
     mon["📊 Monitoring<br/>metrics + logs"]
     hawk["🎯 Hawkeye<br/>topics, lag, live flow"] --> kafka[("Kafka · Strimzi<br/>3 brokers, KRaft")]
   end
-  falcon -- "ERS key" --> ers
-  eds & ers --> kafka
+  eds -- "approved swipes" --> kafka
+  kafka -- "card-swipes-approved" --> falcon
+  eds & falcon -. "may publish / may read" .-> ers
   product --> pgaas
   skull -.-> product
 ```
@@ -105,36 +106,36 @@ The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landin
     </td>
   </tr>
   <tr>
-    <td colspan="2"><h3>📡 Event services</h3><sub>A card-swipe pipeline on Kafka: validate, register access, consume</sub></td>
+    <td colspan="2"><h3>📡 Event services</h3><sub>A card-swipe chain on Kafka: validate, grant access, consume what was approved</sub></td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <h3>💳 <a href="https://github.com/Himanshu-Koshti-lab/event-data-service">Event Data Service</a> <sub>EDS</sub></h3>
-      <a href="https://github.com/Himanshu-Koshti-lab/event-data-service"><img src="assets/projects/eds.png" alt="EDS dashboard: swipes over time, approved and rejected counts, rejections by reason and the latest rejections" /></a>
-      <p>Checks every card swipe from Kafka (Luhn, duplicates, card status, expiry, limits) and stores the result with its reason. Card numbers are kept only as a hash and the last 4 digits.</p>
+      <a href="https://github.com/Himanshu-Koshti-lab/event-data-service"><img src="assets/projects/eds.png" alt="EDS dashboard: swipes over time, approved and rejected counts, rejections by reason, the latest rejections and the card-swipes-approved publisher in the status bar" /></a>
+      <p>Checks every card swipe from Kafka (Luhn, duplicates, card status, expiry, limits) and stores the result with its reason, then publishes every approved swipe to <code>card-swipes-approved</code>. Card numbers are kept only as a hash and the last 4 digits, and a database outage pauses it instead of losing swipes.</p>
       <p><b>Stack:</b> Java 25 · Spring Boot 4 · Spring Kafka · Flyway · React 19 · TypeScript · Vite · PostgreSQL (PGaas)</p>
     </td>
     <td width="50%" valign="top">
       <h3>📝 <a href="https://github.com/Himanshu-Koshti-lab/event-register-service">Event Register Service</a> <sub>ERS</sub></h3>
-      <a href="https://github.com/Himanshu-Koshti-lab/event-register-service"><img src="assets/projects/ers.png" alt="ERS requests page with Falcon’s approved consumer registration: the four fields it receives, its consumer group and live consumer" /></a>
-      <p>Apps ask to produce or consume a version of an event with only the fields they need. An admin approves, the app gets a key, and ERS hands out records cut down to those fields.</p>
+      <a href="https://github.com/Himanshu-Koshti-lab/event-register-service"><img src="assets/projects/ers.png" alt="ERS requests page: EDS and Falcon registered for card-swipe-approved through Kafka direct, with Falcon’s fields, consumer group, lag and last check-in" /></a>
+      <p>Apps ask to produce or consume a version of an event with only the fields they need. An admin approves and the app gets a key. ERS either hands out records cut down to those fields, or grants Kafka direct access that apps check once a minute, never per event.</p>
       <p><b>Stack:</b> Java 25 · Spring Boot 4 · Spring Kafka · React 19 · TypeScript · Vite · PostgreSQL (PGaas)</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <h3>🦅 <a href="https://github.com/Himanshu-Koshti-lab/falcon">Falcon</a></h3>
-      <a href="https://github.com/Himanshu-Koshti-lab/falcon"><img src="assets/projects/falcon.png" alt="Falcon dashboard: events received over time, top merchants, amounts and producers" /></a>
-      <p>A small consumer app: reads card swipes through its ERS key, masks the sensitive fields and stores them in its own PGaas database, with viewer and admin sign-in.</p>
+      <a href="https://github.com/Himanshu-Koshti-lab/falcon"><img src="assets/projects/falcon.png" alt="Falcon dashboard for card-swipe-approved: events received over time, top merchants, amounts and the eds producer" /></a>
+      <p>A small consumer app: reads approved swipes straight from Kafka with the access ERS granted, masks the sensitive fields and stores each swipe once in its own PGaas database, committing only after it is stored. Viewer and admin sign-in.</p>
       <p><b>Stack:</b> Node.js · Express 5 · React 19 · TypeScript · Vite · PostgreSQL (PGaas)</p>
     </td>
     <td width="50%" valign="top">
       <h3>🔁 How the events flow</h3>
       <ol>
         <li>A producer publishes swipes to the <code>card-swipes</code> topic.</li>
-        <li><b>EDS</b> validates every swipe and keeps the stats.</li>
-        <li><b>ERS</b> holds the event catalogue: who may read or write which version, and which fields.</li>
-        <li><b>Falcon</b> calls ERS with its key and gets only the <code>card-swipe v2</code> fields it was approved for.</li>
+        <li><b>EDS</b> validates every swipe, keeps the stats and publishes the approved ones to <code>card-swipes-approved</code>.</li>
+        <li><b>ERS</b> holds the event catalogue and decides who may write or read which version, and which fields. EDS and Falcon check with it once a minute, never per event.</li>
+        <li><b>Falcon</b> reads <code>card-swipes-approved</code> straight from Kafka in the group ERS named, keeps only its approved fields and stores each swipe once.</li>
         <li><b>Hawkeye</b> shows the topic, lag and consumer groups; <b>Red Skull</b> shows the pods.</li>
       </ol>
     </td>
