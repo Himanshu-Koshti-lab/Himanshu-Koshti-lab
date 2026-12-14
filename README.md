@@ -44,11 +44,11 @@ Each app lives in `product-dev` and reaches the platform services in `infra-dev`
 ### 🧭 See it in motion
 
 <p align="center">
-  <a href="https://github.com/Himanshu-Koshti-lab/platform-docs/tree/main/site"><img src="assets/projects/platform-architecture.png" width="85%" alt="Platform Docs landing page: an animated architecture map of PGaas, Vault Manager and RPaaS around orders-service, with a timeline of 22 steps" /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/platform-docs/tree/main/site"><img src="assets/projects/platform-architecture.png" width="85%" alt="Platform Docs landing page: an animated architecture map of PGaas, Vault Manager and RPaaS around orders-service, with a timeline of 17 steps" /></a>
 </p>
 
 The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landing page follows `orders-service` through the platform in one animated map:
-**PGaas provisioning → Vault startup → API request → Production release**, with a timeline of 22 steps you can jump through. <sub>Plain HTML, CSS and SVG · <a href="https://github.com/Himanshu-Koshti-lab/platform-docs/tree/main/site">source</a> · 📸 <a href="https://github.com/Himanshu-Koshti-lab/platform-docs/blob/main/site/screenshots.md">screenshots</a></sub>
+**PGaas provisioning → Vault startup → API request → Production release**, with a timeline of 17 steps you can jump through. <sub>Plain HTML, CSS and SVG · <a href="https://github.com/Himanshu-Koshti-lab/platform-docs/tree/main/site">source</a> · 📸 <a href="https://github.com/Himanshu-Koshti-lab/platform-docs/blob/main/site/screenshots.md">screenshots</a></sub>
 
 ## 🚀 Projects
 
