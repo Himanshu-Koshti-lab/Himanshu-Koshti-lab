@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Apache%20Kafka-4-231F20?logo=apachekafka&logoColor=white" alt="Apache Kafka 4" />
 </p>
 
-An internal developer platform I built and run end to end on a local **Kubernetes (kind)** cluster: apps get their database from **PGaas**, their secrets from **Vault Manager**, ship through **RPaaS**, are watched in **Red Skull** and observed with **Prometheus · Loki · Grafana**. **Kafka** runs in the cluster too (Strimzi), with **Hawkeye** showing what happens inside it, and a card-swipe event pipeline (**EDS · ERS · Falcon**) runs on top of it all.
+An internal developer platform I built and run end to end on a local **Kubernetes (kind)** cluster: apps get their database from **PGaas**, their secrets from **Vault Manager**, ship through **RPaaS** and are watched in **Red Skull**. **Kafka** runs in the cluster too (Strimzi), with **Hawkeye** showing what happens inside it, and a card-swipe event pipeline (**EDS · ERS · Falcon**) runs on top of it all.
 
 ## 🗺️ How it fits together
 
@@ -30,7 +30,6 @@ flowchart TB
     vault["🔐 Vault Manager<br/>secrets"]
     rpaas["🚢 RPaaS<br/>release + RFC"]
     skull["💀 Red Skull<br/>pods, logs, scale"]
-    mon["📊 Monitoring<br/>metrics + logs"]
     hawk["🎯 Hawkeye<br/>topics, lag, live flow"] --> kafka[("Kafka · Strimzi<br/>3 brokers, KRaft")]
   end
   eds -- "approved swipes" --> kafka
@@ -63,12 +62,14 @@ The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landin
       <a href="https://github.com/Himanshu-Koshti-lab/PGaas"><img src="assets/projects/pgaas.png" alt="PGaas console: server header with connections, size and cache hit, and a table of the per-app databases it manages" /></a>
       <p>Postgres as a Service: watches PostgreSQL servers (databases, pools, sessions, tables) and creates a database per app from a registry. A pgaas-agent sidecar delivers the credentials into the app’s Kubernetes Secret.</p>
       <p><b>Stack:</b> Java 25 · Spring Boot 4 · React 19 · TypeScript · Vite · PostgreSQL · Testcontainers · Kubernetes</p>
+      <p>📸 <a href="https://github.com/Himanshu-Koshti-lab/PGaas/blob/main/docs/screenshots.md">All 10 screenshots</a></p>
     </td>
     <td width="50%" valign="top">
       <h3>🔐 <a href="https://github.com/Himanshu-Koshti-lab/vault-manager">Vault Manager</a></h3>
       <a href="https://github.com/Himanshu-Koshti-lab/vault-manager"><img src="assets/projects/vault-manager.png" alt="Vault Manager application page for order-service: write-only secrets, client credentials and a curl example" /></a>
       <p>A small secrets vault: write-only, encrypted key/value secrets per application and environment, client credentials scoped to one app and environment, and an audit log.</p>
       <p><b>Stack:</b> Java 21 · Spring Boot · Spring Security · React 19 · Vite · PostgreSQL · Docker · Kubernetes</p>
+      <p>📸 <a href="https://github.com/Himanshu-Koshti-lab/vault-manager/blob/main/docs/screenshots.md">All 6 screenshots</a></p>
     </td>
   </tr>
   <tr>
@@ -80,30 +81,28 @@ The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landin
       <a href="https://github.com/Himanshu-Koshti-lab/RPaaS"><img src="assets/projects/rpaas.png" alt="RPaaS releases dashboard" /></a>
       <p>Release Page as a Service: every release gets its own page with schedule, rollback plan, DEV/QA evidence and a ServiceNow RFC that needs two approvals.</p>
       <p><b>Stack:</b> Node.js · Express · React · TypeScript · TanStack Query · Vite · PostgreSQL · ServiceNow API · Docker</p>
+      <p>📸 <a href="https://github.com/Himanshu-Koshti-lab/RPaaS/blob/main/docs/screenshots.md">All 11 screenshots</a></p>
     </td>
     <td width="50%" valign="top">
       <h3>💀 <a href="https://github.com/Himanshu-Koshti-lab/red-skull">Red Skull</a></h3>
       <a href="https://github.com/Himanshu-Koshti-lab/red-skull"><img src="assets/projects/red-skull.png" alt="Red Skull graph view: infra-dev and product-dev apps as health rings, with dashed lines for the connections between them" /></a>
       <p>A Kubernetes console: namespaces, apps, pods, live logs and env vars, with scale and restart for admins. The graph shows each namespace’s apps as health rings and draws the connections between them.</p>
       <p><b>Stack:</b> Java 25 · Spring Boot 4 · Kubernetes API · React 19 · TypeScript · Vite · PostgreSQL · RBAC</p>
+      <p>📸 <a href="https://github.com/Himanshu-Koshti-lab/red-skull/blob/main/docs/screenshots.md">All 41 screenshots</a></p>
     </td>
   </tr>
   <tr>
-    <td colspan="2"><h3>🔭 Observe and stream</h3><sub>Metrics, logs, and what flows through Kafka</sub></td>
+    <td colspan="2"><h3>🔭 Observe and stream</h3><sub>What flows through Kafka</sub></td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <h3>📊 <a href="https://github.com/Himanshu-Koshti-lab/monitoring-infrastructure">Monitoring Infrastructure</a></h3>
-      <a href="https://github.com/Himanshu-Koshti-lab/monitoring-infrastructure"><img src="assets/projects/monitoring.png" alt="Grafana node overview dashboard" /></a>
-      <p>One metrics and logs stack: Prometheus scrapes hosts and apps, Alloy ships logs to Loki, and Grafana comes with data sources and dashboards ready. Runs in Docker Compose or in kind.</p>
-      <p><b>Stack:</b> Prometheus · Grafana · Loki · Grafana Alloy · Node Exporter · Docker Compose · Kubernetes</p>
-    </td>
     <td width="50%" valign="top">
       <h3>🎯 <a href="https://github.com/Himanshu-Koshti-lab/hawkeye">Hawkeye</a></h3>
       <a href="https://github.com/Himanshu-Koshti-lab/hawkeye"><img src="assets/projects/hawkeye.png" alt="Hawkeye Live flow for card-swipes: producers, three brokers with partition leaders and followers, and the eds and Falcon consumer groups" /></a>
       <p>A Kafka console for clusters, brokers, topics, messages and consumer groups. Live flow follows records from producers through partition leaders and followers to each group member, driven by real offsets.</p>
       <p><b>Stack:</b> Java 25 · Spring Boot 4 · Apache Kafka 4 (KRaft) · React 19 · TypeScript · Vite · Testcontainers · Docker Compose</p>
+      <p>📸 <a href="https://github.com/Himanshu-Koshti-lab/hawkeye/blob/main/docs/screenshots.md">All 25 screenshots</a></p>
     </td>
+    <td width="50%"></td>
   </tr>
   <tr>
     <td colspan="2"><h3>📡 Event services</h3><sub>A card-swipe chain on Kafka: validate, grant access, consume what was approved</sub></td>
@@ -114,12 +113,14 @@ The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landin
       <a href="https://github.com/Himanshu-Koshti-lab/event-data-service"><img src="assets/projects/eds.png" alt="EDS dashboard: swipes over time, approved and rejected counts, rejections by reason, the latest rejections and the card-swipes-approved publisher in the status bar" /></a>
       <p>Checks every card swipe from Kafka (Luhn, duplicates, card status, expiry, limits) and stores the result with its reason, then publishes every approved swipe to <code>card-swipes-approved</code>. Card numbers are kept only as a hash and the last 4 digits, and a database outage pauses it instead of losing swipes.</p>
       <p><b>Stack:</b> Java 25 · Spring Boot 4 · Spring Kafka · Flyway · React 19 · TypeScript · Vite · PostgreSQL (PGaas)</p>
+      <p>📸 <a href="https://github.com/Himanshu-Koshti-lab/event-data-service/blob/main/docs/screenshots.md">All 9 screenshots</a></p>
     </td>
     <td width="50%" valign="top">
       <h3>📝 <a href="https://github.com/Himanshu-Koshti-lab/event-register-service">Event Register Service</a> <sub>ERS</sub></h3>
       <a href="https://github.com/Himanshu-Koshti-lab/event-register-service"><img src="assets/projects/ers.png" alt="ERS requests page: EDS and Falcon registered for card-swipe-approved through Kafka direct, with Falcon’s fields, consumer group, lag and last check-in" /></a>
       <p>Apps ask to produce or consume a version of an event with only the fields they need. An admin approves and the app gets a key. ERS either hands out records cut down to those fields, or grants Kafka direct access that apps check once a minute, never per event.</p>
       <p><b>Stack:</b> Java 25 · Spring Boot 4 · Spring Kafka · React 19 · TypeScript · Vite · PostgreSQL (PGaas)</p>
+      <p>📸 <a href="https://github.com/Himanshu-Koshti-lab/event-register-service/blob/main/docs/screenshots.md">All 10 screenshots</a></p>
     </td>
   </tr>
   <tr>
@@ -144,8 +145,8 @@ The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landin
     <td colspan="2" valign="top">
       <h3>🧰 More tools</h3>
       <ul>
-        <li><b><a href="https://github.com/Himanshu-Koshti-lab/ultron">Ultron</a></b>: local delivery lab that builds a Spring Boot service and publishes its JAR and image to Nexus, from a terminal or Jenkins. <i>Jenkins · Nexus · Docker · Maven</i></li>
-        <li><b><a href="https://github.com/Himanshu-Koshti-lab/platform-docs">platform-docs</a></b>: onboarding guides and an interactive React atlas of the platform. <i>React · Markdown</i></li>
+        <li><b><a href="https://github.com/Himanshu-Koshti-lab/ultron">Ultron</a></b>: local delivery lab that builds a Spring Boot service and publishes its JAR and image to Nexus, from a terminal or Jenkins. <i>Jenkins · Nexus · Docker · Maven</i> · 📸 <a href="https://github.com/Himanshu-Koshti-lab/ultron/blob/main/docs/screenshots.md">screenshots</a></li>
+        <li><b><a href="https://github.com/Himanshu-Koshti-lab/platform-docs">platform-docs</a></b>: onboarding guides and an interactive React atlas of the platform. <i>React · Markdown</i> · 📸 <a href="https://github.com/Himanshu-Koshti-lab/platform-docs/blob/main/site/screenshots.md">screenshots</a></li>
         <li><b><a href="https://github.com/Himanshu-Koshti-lab/k8s-learning">k8s-learning</a></b>: hands-on Kubernetes notes with diagrams. <i>Kubernetes · kind · Kustomize</i></li>
         <li><b><a href="https://github.com/Himanshu-Koshti-lab/docker-image-cert-scanner">docker-image-cert-scanner</a></b>: workflow that finds X.509 certificates inside Docker images. <i>GitHub Actions · OpenSSL</i></li>
         <li><b><a href="https://github.com/Himanshu-Koshti-lab/c-sysinfo-fetch">c-sysinfo-fetch</a></b>: lightweight neofetch-style system info tool. <i>C · Linux</i></li>
