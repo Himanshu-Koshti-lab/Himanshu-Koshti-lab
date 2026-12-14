@@ -48,7 +48,7 @@ Each app lives in `product-dev` and reaches the platform services in `infra-dev`
 </p>
 
 The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landing page follows `orders-service` through the platform in one animated map:
-**PGaas provisioning → Vault startup → API request → Monitoring in Grafana → Production release**, with a timeline of 22 steps you can jump through. <sub>Plain HTML, CSS and SVG · <a href="https://github.com/Himanshu-Koshti-lab/platform-docs/tree/main/site">source</a></sub>
+**PGaas provisioning → Vault startup → API request → Monitoring in Grafana → Production release**, with a timeline of 22 steps you can jump through. <sub>Plain HTML, CSS and SVG · <a href="https://github.com/Himanshu-Koshti-lab/platform-docs/tree/main/site">source</a> · 📸 <a href="https://github.com/Himanshu-Koshti-lab/platform-docs/blob/main/site/screenshots.md">screenshots</a></sub>
 
 ## 🚀 Projects
 
@@ -92,20 +92,7 @@ The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landin
     </td>
   </tr>
   <tr>
-    <td colspan="2"><h3>🔭 Observe and stream</h3><sub>What flows through Kafka</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🎯 <a href="https://github.com/Himanshu-Koshti-lab/hawkeye">Hawkeye</a></h3>
-      <a href="https://github.com/Himanshu-Koshti-lab/hawkeye"><img src="assets/projects/hawkeye.png" alt="Hawkeye Live flow for card-swipes: producers, three brokers with partition leaders and followers, and the eds and Falcon consumer groups" /></a>
-      <p>A Kafka console for clusters, brokers, topics, messages and consumer groups. Live flow follows records from producers through partition leaders and followers to each group member, driven by real offsets.</p>
-      <p><b>Stack:</b> Java 25 · Spring Boot 4 · Apache Kafka 4 (KRaft) · React 19 · TypeScript · Vite · Testcontainers · Docker Compose</p>
-      <p>📸 <a href="https://github.com/Himanshu-Koshti-lab/hawkeye/blob/main/docs/screenshots.md">All 25 screenshots</a></p>
-    </td>
-    <td width="50%"></td>
-  </tr>
-  <tr>
-    <td colspan="2"><h3>📡 Event services</h3><sub>A card-swipe chain on Kafka: validate, grant access, consume what was approved</sub></td>
+    <td colspan="2"><h3>📡 Kafka and event services</h3><sub>A card-swipe chain on Kafka: validate, grant access, consume what was approved, and a console to see inside it</sub></td>
   </tr>
   <tr>
     <td width="50%" valign="top">
@@ -131,14 +118,11 @@ The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landin
       <p><b>Stack:</b> Node.js · Express 5 · React 19 · TypeScript · Vite · PostgreSQL (PGaas)</p>
     </td>
     <td width="50%" valign="top">
-      <h3>🔁 How the events flow</h3>
-      <ol>
-        <li>A producer publishes swipes to the <code>card-swipes</code> topic.</li>
-        <li><b>EDS</b> validates every swipe, keeps the stats and publishes the approved ones to <code>card-swipes-approved</code>.</li>
-        <li><b>ERS</b> holds the event catalogue and decides who may write or read which version, and which fields. EDS and Falcon check with it once a minute, never per event.</li>
-        <li><b>Falcon</b> reads <code>card-swipes-approved</code> straight from Kafka in the group ERS named, keeps only its approved fields and stores each swipe once.</li>
-        <li><b>Hawkeye</b> shows the topic, lag and consumer groups; <b>Red Skull</b> shows the pods.</li>
-      </ol>
+      <h3>🎯 <a href="https://github.com/Himanshu-Koshti-lab/hawkeye">Hawkeye</a></h3>
+      <a href="https://github.com/Himanshu-Koshti-lab/hawkeye"><img src="assets/projects/hawkeye.png" alt="Hawkeye Live flow for card-swipes: producers, three brokers with partition leaders and followers, and the eds and Falcon consumer groups" /></a>
+      <p>A Kafka console for clusters, brokers, topics, messages and consumer groups. Live flow follows records from producers through partition leaders and followers to each group member, driven by real offsets.</p>
+      <p><b>Stack:</b> Java 25 · Spring Boot 4 · Apache Kafka 4 (KRaft) · React 19 · TypeScript · Vite · Testcontainers · Docker Compose</p>
+      <p>📸 <a href="https://github.com/Himanshu-Koshti-lab/hawkeye/blob/main/docs/screenshots.md">All 25 screenshots</a></p>
     </td>
   </tr>
   <tr>
@@ -146,7 +130,6 @@ The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landin
       <h3>🧰 More tools</h3>
       <ul>
         <li><b><a href="https://github.com/Himanshu-Koshti-lab/ultron">Ultron</a></b>: local delivery lab that builds a Spring Boot service and publishes its JAR and image to Nexus, from a terminal or Jenkins. <i>Jenkins · Nexus · Docker · Maven</i> · 📸 <a href="https://github.com/Himanshu-Koshti-lab/ultron/blob/main/docs/screenshots.md">screenshots</a></li>
-        <li><b><a href="https://github.com/Himanshu-Koshti-lab/platform-docs">platform-docs</a></b>: onboarding guides and an interactive React atlas of the platform. <i>React · Markdown</i> · 📸 <a href="https://github.com/Himanshu-Koshti-lab/platform-docs/blob/main/site/screenshots.md">screenshots</a></li>
         <li><b><a href="https://github.com/Himanshu-Koshti-lab/k8s-learning">k8s-learning</a></b>: hands-on Kubernetes notes with diagrams. <i>Kubernetes · kind · Kustomize</i></li>
         <li><b><a href="https://github.com/Himanshu-Koshti-lab/docker-image-cert-scanner">docker-image-cert-scanner</a></b>: workflow that finds X.509 certificates inside Docker images. <i>GitHub Actions · OpenSSL</i></li>
         <li><b><a href="https://github.com/Himanshu-Koshti-lab/c-sysinfo-fetch">c-sysinfo-fetch</a></b>: lightweight neofetch-style system info tool. <i>C · Linux</i></li>
