@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="Internal Developer Platform: databases, secrets, releases, Kubernetes and Kafka, built and run end to end on kind" />
+  <img src="assets/banner.svg" width="100%" alt="Internal Developer Platform: databases, secrets, sign-in, releases, Kubernetes and Kafka, built and run end to end on kind" />
 </p>
 
 <p align="center">
