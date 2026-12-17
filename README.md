@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="Internal Developer Platform: databases, secrets, releases, Kubernetes and Kafka, built and run end to end on kind" />
+  <img src="assets/banner.svg" width="100%" alt="Internal Developer Platform: databases, secrets, sign-in, releases, Kubernetes and Kafka, built and run end to end on kind" />
 </p>
 
 <p align="center">
@@ -37,20 +37,12 @@ flowchart TB
   kafka -- "card-swipes-approved" --> falcon
   eds & falcon -. "may publish / may read" .-> ers
   falcon -. "Sign in with Heimdall" .-> heimdall
+  heimdall -- "database" --> pgaas
   product --> pgaas
   skull -.-> product
 ```
 
-Each app lives in `product-dev` and reaches the platform services in `infra-dev`; every app gets its database from PGaas through a pgaas-agent sidecar, and NetworkPolicies, quotas and limits are set per namespace.
-
-### 🧭 See it in motion
-
-<p align="center">
-  <a href="https://github.com/Himanshu-Koshti-lab/platform-docs/tree/main/site"><img src="assets/projects/platform-architecture.png" width="85%" alt="Platform Docs landing page: an animated architecture map of PGaas, Vault Manager and RPaaS around orders-service, with a timeline of 17 steps" /></a>
-</p>
-
-The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landing page follows `orders-service` through the platform in one animated map:
-**PGaas provisioning → Vault startup → API request → Production release**, with a timeline of 17 steps you can jump through. <sub>Plain HTML, CSS and SVG · <a href="https://github.com/Himanshu-Koshti-lab/platform-docs/tree/main/site">source</a> · 📸 <a href="https://github.com/Himanshu-Koshti-lab/platform-docs/blob/main/site/screenshots.md">screenshots</a></sub>
+Each app lives in `product-dev` and reaches the platform services in `infra-dev`; every app, Heimdall included, gets its database from PGaas through a pgaas-agent sidecar, apps like Falcon sign people in with Heimdall over OpenID Connect, and NetworkPolicies, quotas and limits are set per namespace.
 
 ## 🚀 Projects
 
