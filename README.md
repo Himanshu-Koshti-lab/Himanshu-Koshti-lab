@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Apache%20Kafka-4-231F20?logo=apachekafka&logoColor=white" alt="Apache Kafka 4" />
 </p>
 
-An internal developer platform I built and run end to end on a local **Kubernetes (kind)** cluster: apps get their database from **PGaas**, their secrets from **Vault Manager**, ship through **RPaaS** and are watched in **Red Skull**. **Kafka** runs in the cluster too (Strimzi), with **Hawkeye** showing what happens inside it, and a card-swipe event pipeline (**EDS · ERS · Falcon**) runs on top of it all.
+An internal developer platform I built and run end to end on a local **Kubernetes (kind)** cluster: apps get their database from **PGaas**, their secrets from **Vault Manager**, sign people in with **Heimdall** (OpenID Connect), ship through **RPaaS** and are watched in **Red Skull**. **Kafka** runs in the cluster too (Strimzi), with **Hawkeye** showing what happens inside it, and a card-swipe event pipeline (**EDS · ERS · Falcon**) runs on top of it all.
 
 ## 🗺️ How it fits together
 
@@ -30,11 +30,13 @@ flowchart TB
     vault["🔐 Vault Manager<br/>secrets"]
     rpaas["🚢 RPaaS<br/>release + RFC"]
     skull["💀 Red Skull<br/>pods, logs, scale"]
+    heimdall["🛡️ Heimdall<br/>sign-in, OIDC"]
     hawk["🎯 Hawkeye<br/>topics, lag, live flow"] --> kafka[("Kafka · Strimzi<br/>3 brokers, KRaft")]
   end
   eds -- "approved swipes" --> kafka
   kafka -- "card-swipes-approved" --> falcon
   eds & falcon -. "may publish / may read" .-> ers
+  falcon -. "Sign in with Heimdall" .-> heimdall
   product --> pgaas
   skull -.-> product
 ```
@@ -70,6 +72,15 @@ The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landin
       <p>A small secrets vault: write-only, encrypted key/value secrets per application and environment, client credentials scoped to one app and environment, and an audit log.</p>
       <p><b>Stack:</b> Java 21 · Spring Boot · Spring Security · React 19 · Vite · PostgreSQL · Docker · Kubernetes</p>
       <p>📸 <a href="https://github.com/Himanshu-Koshti-lab/vault-manager/blob/main/docs/screenshots.md">All 6 screenshots</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3>🛡️ <a href="https://github.com/Himanshu-Koshti-lab/heimdall">Heimdall</a></h3>
+      <p align="center"><a href="https://github.com/Himanshu-Koshti-lab/heimdall"><img src="assets/projects/heimdall.png" width="60%" alt="Heimdall consent page: Heimdall Playground wants to access your Heimdall account, with one checkbox per scope" /></a></p>
+      <p>An OpenID Connect identity provider: apps put a <b>“Sign in with Heimdall”</b> button on their login page, the way apps offer “Sign in with Google”, and never see the password. OAuth 2.1 with PKCE, refresh token rotation, client credentials, discovery and JWKS; a Google-like account chooser, a consent page per scope and Connected apps to take access back. Developers register their own apps and get a client id and a secret shown once; a Playground runs the whole round trip in the browser.</p>
+      <p><b>Stack:</b> Java 25 · Spring Boot 4.2 · Spring Authorization Server (Spring Security 7) · React 19 · TypeScript · Vite · PostgreSQL (PGaas) · Testcontainers · Kubernetes</p>
+      <p>📸 <a href="https://github.com/Himanshu-Koshti-lab/heimdall#screenshots">All 12 screenshots</a></p>
     </td>
   </tr>
   <tr>
@@ -113,9 +124,10 @@ The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landin
   <tr>
     <td width="50%" valign="top">
       <h3>🦅 <a href="https://github.com/Himanshu-Koshti-lab/falcon">Falcon</a></h3>
-      <a href="https://github.com/Himanshu-Koshti-lab/falcon"><img src="assets/projects/falcon.png" alt="Falcon dashboard for card-swipe-approved: events received over time, top merchants, amounts and the eds producer" /></a>
-      <p>A small consumer app: reads approved swipes straight from Kafka with the access ERS granted, masks the sensitive fields and stores each swipe once in its own PGaas database, committing only after it is stored. Viewer and admin sign-in.</p>
-      <p><b>Stack:</b> Node.js · Express 5 · React 19 · TypeScript · Vite · PostgreSQL (PGaas)</p>
+      <a href="https://github.com/Himanshu-Koshti-lab/falcon"><img src="assets/projects/falcon.png" alt="Falcon Spending view: spend per month stacked by category over 12 months, with a tooltip for November and each category's share" /></a>
+      <p>A small consumer app: reads approved swipes straight from Kafka with the access ERS granted, masks the sensitive fields and stores each swipe once in its own PGaas database, committing only after it is stored. A Spending view breaks spend down by category per month or quarter. People sign in with a password or <b>with Heimdall</b>, as viewer or admin.</p>
+      <p><b>Stack:</b> Node.js · Express 5 · KafkaJS · OpenID Connect · React 19 · TypeScript · Vite · PostgreSQL (PGaas)</p>
+      <p>📸 <a href="https://github.com/Himanshu-Koshti-lab/falcon/blob/main/docs/screenshots.md">All 8 screenshots</a></p>
     </td>
     <td width="50%" valign="top">
       <h3>🎯 <a href="https://github.com/Himanshu-Koshti-lab/hawkeye">Hawkeye</a></h3>
@@ -142,7 +154,7 @@ The [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) landin
 
 | Layer | What I used |
 |:--|:--|
-| **Backend** | Java 21–25, Spring Boot 3.5 / 4, Spring Security, Spring Data JPA, Actuator · Node.js + Express |
+| **Backend** | Java 21–25, Spring Boot 3.5 / 4, Spring Security, Spring Authorization Server (OAuth 2.1 / OIDC), Spring Data JPA, Actuator · Node.js + Express |
 | **Frontend** | React 18/19, TypeScript, Vite, TanStack Query, plain HTML/CSS/JS dashboards, dark & light themes |
 | **Data** | PostgreSQL 17 (provisioned per app by PGaas), Apache Kafka 4 (KRaft, Strimzi on kind), Flyway, H2 for tests/offline, HikariCP, Testcontainers |
 | **Platform** | Docker & Docker Compose, Kubernetes on kind, Kustomize overlays, infra/product namespaces, native sidecars, RBAC, Secrets |
