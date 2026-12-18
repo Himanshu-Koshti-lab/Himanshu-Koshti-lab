@@ -238,11 +238,13 @@ def platform_map():
 
 def section(num, title, sub, color):
     W, H = 1280, 96
-    body = f"""  <text x="8" y="70" class="m" font-size="64" font-weight="800" fill="none" stroke="{color}" stroke-opacity="0.7" stroke-width="1.5">{num}</text>
-  <text x="112" y="46" class="t" font-size="26" font-weight="800" fill="{FG}">{esc(title)}</text>
-  <text x="112" y="72" class="t" font-size="15" fill="{MUTED}">{esc(sub)}</text>
-  <rect x="112" y="86" width="1160" height="2" rx="1" fill="{color}" fill-opacity="0.25"/>
-  <rect x="112" y="86" width="120" height="2" rx="1" fill="{color}"/>"""
+    body = f"""  <rect width="{W}" height="{H}" rx="16" fill="url(#bg)"/>
+  <rect width="{W}" height="{H}" rx="16" fill="url(#grid)"/>
+  <text x="28" y="70" class="m" font-size="64" font-weight="800" fill="none" stroke="{color}" stroke-opacity="0.7" stroke-width="1.5">{num}</text>
+  <text x="132" y="44" class="t" font-size="26" font-weight="800" fill="{FG}">{esc(title)}</text>
+  <text x="132" y="70" class="t" font-size="15" fill="#8089b3">{esc(sub)}</text>
+  <rect x="132" y="82" width="1120" height="2" rx="1" fill="{color}" fill-opacity="0.25"/>
+  <rect x="132" y="82" width="120" height="2" rx="1" fill="{color}"/>"""
     return svg(W, H, f"{num} {title}: {sub}", body)
 
 
@@ -309,7 +311,7 @@ def stack():
     for i, (name, color, items) in enumerate(layers):
         y = top + i * step
         indent = 40 + i * 10
-        out.append(f'  <g class="in" style="animation-delay:{0.15 * i:.2f}s"><rect x="{indent}" y="{y}" width="{W - 2 * indent}" height="50" rx="12" fill="{PANEL}" stroke="{color}" stroke-opacity="0.35"/>'
+        out.append(f'  <g><rect x="{indent}" y="{y}" width="{W - 2 * indent}" height="50" rx="12" fill="{PANEL}" stroke="{color}" stroke-opacity="0.35"/>'
                    f'<rect x="{indent}" y="{y + 12}" width="3" height="26" rx="1.5" fill="{color}"/>'
                    f'<text x="{indent + 22}" y="{y + 31}" class="m" font-size="13" font-weight="700" fill="{color}">{name}</text>')
         x = indent + 150
