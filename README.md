@@ -61,9 +61,9 @@ Read it in the order an app meets the platform: it gets set up, it ships and is 
     </td>
     <td width="33%" valign="top">
       <h3>🔐 <a href="https://github.com/Himanshu-Koshti-lab/vault-manager">Vault Manager</a></h3>
-      <a href="https://github.com/Himanshu-Koshti-lab/vault-manager"><img src="assets/projects/vault-manager.png" alt="Vault Manager application page for order-service with write-only secrets and client credentials" /></a>
-      <p>Write-only, encrypted secrets per app and environment. The app reads them at startup with credentials scoped to itself.</p>
-      <sub>Spring Boot · Spring Security · React 19 <br/>📸 <a href="https://github.com/Himanshu-Koshti-lab/vault-manager/blob/main/docs/screenshots.md">6 screenshots</a></sub>
+      <a href="https://github.com/Himanshu-Koshti-lab/vault-manager"><img src="assets/projects/vault-manager.png" alt="Vault Manager 2.2 application page for payment-service: environment switch, Secrets, Credentials and Connect tabs, write-only secrets and a danger zone" /></a>
+      <p>Write-only, encrypted secrets per app and environment. The app reads them at startup with credentials scoped to itself; deleting anything asks first.</p>
+      <sub>Spring Boot · Spring Security · React 19 <br/>📸 <a href="https://github.com/Himanshu-Koshti-lab/vault-manager/blob/main/docs/screenshots.md">13 screenshots</a></sub>
     </td>
     <td width="33%" valign="top">
       <h3>🛡️ <a href="https://github.com/Himanshu-Koshti-lab/heimdall">Heimdall</a></h3>
