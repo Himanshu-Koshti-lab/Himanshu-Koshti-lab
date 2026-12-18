@@ -66,4 +66,3 @@ On the side I build and run an internal developer platform end to end on a local
   <img src="assets/svg/footer.svg" width="100%" alt="All ten services running on kind" />
 </p>
 
-<sub>The panels are SVGs drawn by <code>scripts/render_svgs.py</code>: edit it and run <code>python3 scripts/render_svgs.py</code> to redraw them.</sub>
