@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-label="Internal Developer Platform: ten services in two namespaces on one kind cluster, listed like kubectl output">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-label="Senior Software Engineer at IntraEdge: Java and Spring Boot developer with 7+ years of experience building scalable backends. Beside it, the internal developer platform: ten services on one kind cluster, listed like kubectl output">
   <defs>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
       <path d="M32 0H0V32" fill="none" stroke="#7aa2f7" stroke-opacity="0.05" stroke-width="1"/>
@@ -29,15 +29,16 @@
   </defs>
   <rect width="1280" height="440" rx="18" fill="url(#bg)"/>
   <rect width="1280" height="440" rx="18" fill="url(#grid)"/>
-  <text x="56" y="86" class="m" font-size="14" fill="#565f89">~/platform <tspan fill="#9ece6a">main</tspan> <tspan fill="#565f89">·</tspan> kind</text>
-  <text x="56" y="146" class="t" font-size="50" font-weight="800" fill="url(#accent)">Internal Developer</text>
-  <text x="56" y="204" class="t" font-size="50" font-weight="800" fill="#c0caf5">Platform<tspan fill="#bb9af7">.</tspan></text>
-  <text x="56" y="246" class="t" font-size="18" fill="#a9b1d6">Databases, secrets, sign-in, releases, Kubernetes</text>
-  <text x="56" y="272" class="t" font-size="18" fill="#a9b1d6">and Kafka: built and run end to end, on one laptop.</text>
-  <g transform="translate(56 312)"><rect width="120" height="64" rx="12" fill="#1f2335" stroke="#2f3549"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#c0caf5">10</text><text x="14" y="52" class="m" font-size="12" fill="#565f89">services</text></g>
-  <g transform="translate(188 312)"><rect width="120" height="64" rx="12" fill="#1f2335" stroke="#2f3549"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#c0caf5">2</text><text x="14" y="52" class="m" font-size="12" fill="#565f89">namespaces</text></g>
-  <g transform="translate(320 312)"><rect width="120" height="64" rx="12" fill="#1f2335" stroke="#2f3549"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#c0caf5">1</text><text x="14" y="52" class="m" font-size="12" fill="#565f89">kind cluster</text></g>
-  <g transform="translate(452 312)"><rect width="120" height="64" rx="12" fill="#1f2335" stroke="#2f3549"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#c0caf5">0</text><text x="14" y="52" class="m" font-size="12" fill="#565f89">cloud bills</text></g>
+  <text x="56" y="80" class="m" font-size="14" fill="#565f89"><tspan fill="#9ece6a">$</tspan> whoami</text>
+  <text x="56" y="132" class="t" font-size="40" font-weight="800" fill="url(#accent)">Senior Software Engineer</text>
+  <text x="56" y="180" class="t" font-size="40" font-weight="800" fill="#c0caf5"><tspan fill="#bb9af7">@</tspan> IntraEdge</text>
+  <text x="56" y="222" class="t" font-size="18" fill="#a9b1d6">Java &amp; Spring Boot developer with 7+ years of</text>
+  <text x="56" y="248" class="t" font-size="18" fill="#a9b1d6">experience building scalable backends. On the right:</text>
+  <text x="56" y="274" class="t" font-size="18" fill="#a9b1d6">the developer platform I built and run on kind.</text>
+  <g transform="translate(56 312)"><rect width="120" height="64" rx="12" fill="#1f2335" stroke="#2f3549"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#c0caf5">7+</text><text x="14" y="52" class="m" font-size="12" fill="#565f89">years</text></g>
+  <g transform="translate(188 312)"><rect width="120" height="64" rx="12" fill="#1f2335" stroke="#2f3549"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#c0caf5">Java</text><text x="14" y="52" class="m" font-size="12" fill="#565f89">Spring Boot</text></g>
+  <g transform="translate(320 312)"><rect width="120" height="64" rx="12" fill="#1f2335" stroke="#2f3549"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#c0caf5">10</text><text x="14" y="52" class="m" font-size="12" fill="#565f89">services</text></g>
+  <g transform="translate(452 312)"><rect width="120" height="64" rx="12" fill="#1f2335" stroke="#2f3549"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#c0caf5">1</text><text x="14" y="52" class="m" font-size="12" fill="#565f89">kind cluster</text></g>
   <g transform="translate(610 40)">
     <rect width="630" height="360" rx="12" fill="#13141c" stroke="#2f3549"/>
     <path d="M0 12a12 12 0 0 1 12-12h606a12 12 0 0 1 12 12v22H0z" fill="#1f2335"/>

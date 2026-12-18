@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="assets/svg/hero.svg" width="100%" alt="Internal Developer Platform: ten services in two namespaces on one kind cluster" />
+  <img src="assets/svg/hero.svg" width="100%" alt="Senior Software Engineer @ IntraEdge: Java and Spring Boot developer with 7+ years of experience building scalable backends, next to the platform's ten services listed like kubectl output" />
 </p>
 
-An internal developer platform built and run end to end on a local **Kubernetes (kind)** cluster. Apps get their database from **PGaas**, their secrets from **Vault Manager**, and sign people in with **Heimdall** (OpenID Connect). They ship through **RPaaS** and are watched in **Red Skull**. **Kafka** runs in the cluster too (Strimzi), with **Hawkeye** showing what happens inside it, and a card-swipe event pipeline (**EDS · ERS · Falcon**) runs on top of it all.
+👋 **Senior Software Engineer @ IntraEdge**: a Java & Spring Boot developer with 7+ years of experience building scalable backends.
+
+On the side I build and run an internal developer platform end to end on a local **Kubernetes (kind)** cluster. Apps get their database from **PGaas**, their secrets from **Vault Manager**, and sign people in with **Heimdall** (OpenID Connect). They ship through **RPaaS** and are watched in **Red Skull**. **Kafka** runs in the cluster too (Strimzi), with **Hawkeye** showing what happens inside it, and a card-swipe event pipeline (**EDS · ERS · Falcon**) runs on top of it all.
 
 <p align="center">
   <img src="assets/svg/map.svg" width="100%" alt="Platform map: EDS, ERS and Falcon in product-dev; PGaas, Vault Manager, Heimdall, RPaaS, Red Skull, Hawkeye and Kafka in infra-dev; card swipes flow from EDS through Kafka to Falcon" />

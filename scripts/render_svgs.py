@@ -128,18 +128,19 @@ def hero():
     tx, ty, tw, th = 610, 40, 630, 360
     out = [f'  <rect width="{W}" height="{H}" rx="18" fill="url(#bg)"/>',
            f'  <rect width="{W}" height="{H}" rx="18" fill="url(#grid)"/>']
-    # left: the title
-    out.append(f"""  <text x="56" y="86" class="m" font-size="14" fill="{MUTED}">~/platform <tspan fill="#9ece6a">main</tspan> <tspan fill="{MUTED}">·</tspan> kind</text>
-  <text x="56" y="146" class="t" font-size="50" font-weight="800" fill="url(#accent)">Internal Developer</text>
-  <text x="56" y="204" class="t" font-size="50" font-weight="800" fill="{FG}">Platform<tspan fill="#bb9af7">.</tspan></text>
-  <text x="56" y="246" class="t" font-size="18" fill="{FG2}">Databases, secrets, sign-in, releases, Kubernetes</text>
-  <text x="56" y="272" class="t" font-size="18" fill="{FG2}">and Kafka: built and run end to end, on one laptop.</text>""")
-    stats = [("10", "services"), ("2", "namespaces"), ("1", "kind cluster"), ("0", "cloud bills")]
+    # left: about me
+    out.append(f"""  <text x="56" y="80" class="m" font-size="14" fill="{MUTED}"><tspan fill="#9ece6a">$</tspan> whoami</text>
+  <text x="56" y="132" class="t" font-size="40" font-weight="800" fill="url(#accent)">Senior Software Engineer</text>
+  <text x="56" y="180" class="t" font-size="40" font-weight="800" fill="{FG}"><tspan fill="#bb9af7">@</tspan> IntraEdge</text>
+  <text x="56" y="222" class="t" font-size="18" fill="{FG2}">Java &amp; Spring Boot developer with 7+ years of</text>
+  <text x="56" y="248" class="t" font-size="18" fill="{FG2}">experience building scalable backends. On the right:</text>
+  <text x="56" y="274" class="t" font-size="18" fill="{FG2}">the developer platform I built and run on kind.</text>""")
+    stats = [("7+", "years"), ("Java", "Spring Boot"), ("10", "services"), ("1", "kind cluster")]
     for i, (n, l) in enumerate(stats):
         x = 56 + i * 132
         out.append(f'  <g transform="translate({x} 312)"><rect width="120" height="64" rx="12" fill="{PANEL}" stroke="{LINE}"/>'
                    f'<text x="14" y="32" class="m" font-size="24" font-weight="700" fill="{FG}">{n}</text>'
-                   f'<text x="14" y="52" class="m" font-size="12" fill="{MUTED}">{l}</text></g>')
+                   f'<text x="14" y="52" class="m" font-size="12" fill="{MUTED}">{esc(l)}</text></g>')
     # right: the terminal
     out.append(f"""  <g transform="translate({tx} {ty})">
     <rect width="{tw}" height="{th}" rx="12" fill="#13141c" stroke="{LINE}"/>
@@ -160,7 +161,7 @@ def hero():
     out.append(f"""      <g class="in" style="animation-delay:{0.4 + len(rows) * 0.18 + 0.2:.2f}s"><text x="18" y="{y}" fill="{FG}"><tspan fill="#9ece6a">$</tspan> </text><rect x="34" y="{y - 12}" width="8" height="15" fill="{FG}" class="blink"/></g>
     </g>
   </g>""")
-    return svg(W, H, "Internal Developer Platform: ten services in two namespaces on one kind cluster, listed like kubectl output", "\n".join(out))
+    return svg(W, H, "Senior Software Engineer at IntraEdge: Java and Spring Boot developer with 7+ years of experience building scalable backends. Beside it, the internal developer platform: ten services on one kind cluster, listed like kubectl output", "\n".join(out))
 
 
 # ---------------------------------------------------------------- the platform map
