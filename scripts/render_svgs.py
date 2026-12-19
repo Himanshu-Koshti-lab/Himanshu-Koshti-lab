@@ -61,7 +61,7 @@ PROJECTS = [
      "A page for every release: schedule, rollback plan, test evidence and a ServiceNow change with two approvals.",
      ["Node.js", "React", "ServiceNow"]),
     ("red-skull", "Red Skull", "red-skull", "#f7768e", "infra-dev · kubernetes",
-     "A Kubernetes console: apps, pods, live logs, scale and restart, a graph and a dependency map with blast radius.",
+     "A Kubernetes console: apps, pods, live logs, scale and restart, and a dependency map with blast radius.",
      ["Spring Boot 4", "K8s API", "React 19"]),
     ("hawkeye", "Hawkeye", "hawkeye", "#bb9af7", "infra-dev · kafka",
      "A Kafka console. Live flow follows records from producers to consumers; Generate Events writes test traffic.",
@@ -73,8 +73,14 @@ PROJECTS = [
      "Apps ask for an event with only the fields they need; an admin approves and the app gets access.",
      ["Spring Boot 4", "Spring Kafka"]),
     ("falcon", "Falcon", "falcon", "#c3e88d", "product-dev · consumer",
-     "Reads the approved swipes, masks card data and shows spending by category. Signs people in with Heimdall.",
+     "Reads the approved swipes, masks card data and shows spending by category, card and merchant. Signs in with Heimdall.",
      ["Node.js", "KafkaJS", "OIDC"]),
+    ("bifrost", "Bifrost", "bifrost", "#2ac3de", "infra-dev · portal",
+     "The front door: a card for every app of the suite, with the version and state read live from Kubernetes.",
+     ["Spring Boot 4", "K8s API", "React 19"]),
+    ("vision", "Vision", "vision", "#0db9d7", "localhost · docker",
+     "A Docker Desktop-style console: containers grouped by compose project, logs, stats, images, volumes, networks.",
+     ["Node.js", "Docker API", "React 19"]),
 ]
 
 TOOLS = [
@@ -114,6 +120,7 @@ def chip(x, y, text, color, size=12, pad=10, h=24):
 def hero():
     W, H = 1280, 440
     rows = [
+        ("bifrost", "infra-dev", "app portal", "#2ac3de"),
         ("pgaas", "infra-dev", "databases", "#7aa2f7"),
         ("vault-manager", "infra-dev", "secrets", "#e0af68"),
         ("heimdall", "infra-dev", "sign-in (OIDC)", "#73daca"),
@@ -125,7 +132,7 @@ def hero():
         ("ers", "product-dev", "event access", "#ff9e64"),
         ("falcon", "product-dev", "spending", "#c3e88d"),
     ]
-    tx, ty, tw, th = 610, 40, 630, 360
+    tx, ty, tw, th = 610, 32, 630, 384
     out = [f'  <rect width="{W}" height="{H}" rx="18" fill="url(#bg)"/>',
            f'  <rect width="{W}" height="{H}" rx="18" fill="url(#grid)"/>']
     # left: about me
@@ -135,7 +142,7 @@ def hero():
   <text x="56" y="222" class="t" font-size="18" fill="{FG2}">Java &amp; Spring Boot developer with 7+ years of</text>
   <text x="56" y="248" class="t" font-size="18" fill="{FG2}">experience building scalable backends. On the right:</text>
   <text x="56" y="274" class="t" font-size="18" fill="{FG2}">the developer platform I built and run on kind.</text>""")
-    stats = [("7+", "years"), ("Java", "Spring Boot"), ("10", "services"), ("1", "kind cluster")]
+    stats = [("7+", "years"), ("Java", "Spring Boot"), ("11", "services"), ("1", "kind cluster")]
     for i, (n, l) in enumerate(stats):
         x = 56 + i * 132
         out.append(f'  <g transform="translate({x} 312)"><rect width="120" height="64" rx="12" fill="{PANEL}" stroke="{LINE}"/>'
@@ -161,7 +168,7 @@ def hero():
     out.append(f"""      <g class="in" style="animation-delay:{0.4 + len(rows) * 0.18 + 0.2:.2f}s"><text x="18" y="{y}" fill="{FG}"><tspan fill="#9ece6a">$</tspan> </text><rect x="34" y="{y - 12}" width="8" height="15" fill="{FG}" class="blink"/></g>
     </g>
   </g>""")
-    return svg(W, H, "Senior Software Engineer at IntraEdge: Java and Spring Boot developer with 7+ years of experience building scalable backends. Beside it, the internal developer platform: ten services on one kind cluster, listed like kubectl output", "\n".join(out))
+    return svg(W, H, "Senior Software Engineer at IntraEdge: Java and Spring Boot developer with 7+ years of experience building scalable backends. Beside it, the internal developer platform: eleven services on one kind cluster, listed like kubectl output", "\n".join(out))
 
 
 # ---------------------------------------------------------------- the platform map
@@ -188,7 +195,7 @@ def platform_map():
     # edges (under the nodes)
     e1 = "M300 223 C300 330 400 392 480 392"
     e2 = "M800 392 C880 392 980 330 980 223"
-    e3 = "M1125 528 C1125 460 800 470 760 424"
+    e3 = "M982 528 C982 470 800 470 760 424"
     out.append(f"""  <g fill="none" stroke-width="2">
     <path d="{e1}" stroke="#7dcfff" stroke-opacity="0.6"/>
     <path d="{e2}" stroke="#c3e88d" stroke-opacity="0.6"/>
@@ -213,7 +220,7 @@ def platform_map():
     <text x="126" y="301" fill="{FG2}">sign-in · releases</text>
     <text x="1154" y="284" fill="{FG2}" text-anchor="end">pods · logs</text>
     <text x="1154" y="301" fill="{FG2}" text-anchor="end">topics · lag</text>
-    <text x="905" y="503" fill="#bb9af7" text-anchor="end">watches topics, writes test events</text>
+    <text x="994" y="512" fill="#bb9af7">watches topics, writes test events</text>
   </g>""")
     # nodes
     out.append(node(300, 188, 220, 70, "EDS", "validate swipes", "#7dcfff", 0))
@@ -227,11 +234,12 @@ def platform_map():
     <text x="108" y="29" class="t" font-size="17" font-weight="700" fill="{FG}">Kafka · Strimzi</text>
     <text x="108" y="47" class="m" font-size="11.5" fill="{FG2}">3 brokers · KRaft</text></g>""")
     services = [("PGaas", "a database per app", "#7aa2f7"), ("Vault Manager", "write-only secrets", "#e0af68"),
-                ("Heimdall", "Sign in with Heimdall", "#73daca"), ("RPaaS", "release + RFC", "#41a6b5"),
-                ("Red Skull", "pods, logs, map", "#f7768e"), ("Hawkeye", "topics, lag, flow", "#bb9af7")]
+                ("Heimdall", "OIDC sign-in", "#73daca"), ("RPaaS", "release + RFC", "#41a6b5"),
+                ("Red Skull", "pods, logs, map", "#f7768e"), ("Hawkeye", "topics, lag, flow", "#bb9af7"),
+                ("Bifrost", "every app, one page", "#2ac3de")]
     for i, (n, r, c) in enumerate(services):
-        out.append(node(145 + i * 196, 570, 176, 84, n, r, c, i * .4))
-    return svg(W, H, "Platform map: EDS, ERS and Falcon in product-dev; PGaas, Vault Manager, Heimdall, RPaaS, Red Skull, Hawkeye and Kafka in infra-dev; card swipes flow from EDS through Kafka to Falcon", "\n".join(out))
+        out.append(node(126 + i * 171.3, 570, 158, 84, n, r, c, i * .4))
+    return svg(W, H, "Platform map: EDS, ERS and Falcon in product-dev; PGaas, Vault Manager, Heimdall, RPaaS, Red Skull, Hawkeye, Bifrost and Kafka in infra-dev; card swipes flow from EDS through Kafka to Falcon", "\n".join(out))
 
 
 # ---------------------------------------------------------------- section headers
@@ -327,7 +335,7 @@ def stack():
 
 def footer():
     W, H = 1280, 64
-    items = [("#9ece6a", "10/10 running"), ("#7aa2f7", "infra-dev"), ("#7dcfff", "product-dev"), ("#bb9af7", "kafka · 3 brokers"),
+    items = [("#9ece6a", "11/11 running"), ("#7aa2f7", "infra-dev"), ("#7dcfff", "product-dev"), ("#bb9af7", "kafka · 3 brokers"),
              ("#73daca", "sign-in · heimdall"), ("#e0af68", "secrets · vault")]
     out = [f'  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="{BG2}" stroke="{LINE}"/>']
     x = 28
@@ -336,7 +344,7 @@ def footer():
                    f'<text x="{x + 12}" y="37" class="m" font-size="13" fill="{FG2}">{esc(t)}</text>')
         x += 24 + int(len(t) * 13 * 0.62) + 28
     out.append(f'  <text x="{W - 28}" y="37" class="m" font-size="13" fill="{MUTED}" text-anchor="end">built and run on kind <tspan class="blink" fill="{FG}">▍</tspan></text>')
-    return svg(W, H, "Status: all ten services running on kind in infra-dev and product-dev", "\n".join(out))
+    return svg(W, H, "Status: all eleven services running on kind in infra-dev and product-dev", "\n".join(out))
 
 
 def main():
@@ -347,7 +355,8 @@ def main():
         "section-1.svg": section("01", "Set up an app", "A database, its secrets and a sign-in page, without writing setup code", "#7aa2f7"),
         "section-2.svg": section("02", "Ship and watch it", "From release approval to the running pods and the Kafka cluster", "#f7768e"),
         "section-3.svg": section("03", "Events flow through", "A card-swipe pipeline on Kafka: validate, grant access, use what was approved", "#7dcfff"),
-        "section-4.svg": section("04", "More tools", "Smaller things built along the way", "#9ece6a"),
+        "section-4.svg": section("04", "Find and run it", "One page with every app on the cluster, and a console for the Docker engine under it", "#2ac3de"),
+        "section-5.svg": section("05", "More tools", "Smaller things built along the way", "#9ece6a"),
         "stack.svg": stack(),
         "footer.svg": footer(),
     }

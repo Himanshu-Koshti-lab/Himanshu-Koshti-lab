@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/svg/hero.svg" width="100%" alt="Senior Software Engineer @ IntraEdge: Java and Spring Boot developer with 7+ years of experience building scalable backends, next to the platform's ten services listed like kubectl output" />
+  <img src="assets/svg/hero.svg" width="100%" alt="Senior Software Engineer @ IntraEdge: Java and Spring Boot developer with 7+ years of experience building scalable backends, next to the platform's eleven services listed like kubectl output" />
 </p>
 
 <p align="center">
-  <img src="assets/svg/map.svg" width="100%" alt="Platform map: EDS, ERS and Falcon in product-dev; PGaas, Vault Manager, Heimdall, RPaaS, Red Skull, Hawkeye and Kafka in infra-dev; card swipes flow from EDS through Kafka to Falcon" />
+  <img src="assets/svg/map.svg" width="100%" alt="Platform map: EDS, ERS and Falcon in product-dev; PGaas, Vault Manager, Heimdall, RPaaS, Red Skull, Hawkeye, Bifrost and Kafka in infra-dev; card swipes flow from EDS through Kafka to Falcon" />
 </p>
 
 <p align="center"><img src="assets/svg/section-1.svg" width="100%" alt="01 Set up an app: a database, its secrets and a sign-in page" /></p>
@@ -21,7 +21,7 @@
 <p align="center"><img src="assets/svg/section-2.svg" width="100%" alt="02 Ship and watch it: from release approval to the running pods and the Kafka cluster" /></p>
 <p align="center">
   <a href="https://github.com/Himanshu-Koshti-lab/RPaaS"><img src="assets/svg/card-rpaas.svg" width="32%" alt="RPaaS: A page for every release: schedule, rollback plan, test evidence and a ServiceNow change with two approvals." /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/red-skull"><img src="assets/svg/card-red-skull.svg" width="32%" alt="Red Skull: A Kubernetes console: apps, pods, live logs, scale and restart, a graph and a dependency map with blast radius." /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/red-skull"><img src="assets/svg/card-red-skull.svg" width="32%" alt="Red Skull: A Kubernetes console: apps, pods, live logs, scale and restart, and a dependency map with blast radius." /></a>
   <a href="https://github.com/Himanshu-Koshti-lab/hawkeye"><img src="assets/svg/card-hawkeye.svg" width="32%" alt="Hawkeye: A Kafka console. Live flow follows records from producers to consumers; Generate Events writes test traffic." /></a>
 </p>
 <p align="center">
@@ -34,7 +34,7 @@
 <p align="center">
   <a href="https://github.com/Himanshu-Koshti-lab/event-data-service"><img src="assets/svg/card-eds.svg" width="32%" alt="EDS: Checks every card swipe (Luhn, duplicates, expiry, limits) and publishes the approved ones to Kafka." /></a>
   <a href="https://github.com/Himanshu-Koshti-lab/event-register-service"><img src="assets/svg/card-ers.svg" width="32%" alt="ERS: Apps ask for an event with only the fields they need; an admin approves and the app gets access." /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/falcon"><img src="assets/svg/card-falcon.svg" width="32%" alt="Falcon: Reads the approved swipes, masks card data and shows spending by category. Signs people in with Heimdall." /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/falcon"><img src="assets/svg/card-falcon.svg" width="32%" alt="Falcon: Reads the approved swipes, masks card data and shows spending by category, card and merchant. Signs in with Heimdall." /></a>
 </p>
 <p align="center">
   <a href="https://github.com/Himanshu-Koshti-lab/event-data-service/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/event-data-service?label=EDS&color=1a1b26&labelColor=2f3549&style=for-the-badge" alt="Latest EDS release" /></a>
@@ -42,7 +42,16 @@
   <a href="https://github.com/Himanshu-Koshti-lab/falcon/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/falcon?label=Falcon&color=1a1b26&labelColor=2f3549&style=for-the-badge" alt="Latest Falcon release" /></a>
 </p>
 
-<p align="center"><img src="assets/svg/section-4.svg" width="100%" alt="04 More tools" /></p>
+<p align="center"><img src="assets/svg/section-4.svg" width="100%" alt="04 Find and run it: one page with every app on the cluster, and a console for the Docker engine under it" /></p>
+<p align="center">
+  <a href="https://github.com/Himanshu-Koshti-lab/bifrost"><img src="assets/svg/card-bifrost.svg" width="32%" alt="Bifrost: The front door: a card for every app of the suite, with the version and state read live from Kubernetes." /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/vision"><img src="assets/svg/card-vision.svg" width="32%" alt="Vision: A Docker Desktop-style console: containers grouped by compose project, logs, stats, images, volumes, networks." /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/Himanshu-Koshti-lab/vision/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/vision?label=Vision&color=1a1b26&labelColor=2f3549&style=for-the-badge" alt="Latest Vision release" /></a>
+</p>
+
+<p align="center"><img src="assets/svg/section-5.svg" width="100%" alt="05 More tools" /></p>
 <p align="center">
   <a href="https://github.com/Himanshu-Koshti-lab/ultron"><img src="assets/svg/tool-ultron.svg" width="24%" alt="Ultron: builds a service, publishes JAR + image to Nexus" /></a>
   <a href="https://github.com/Himanshu-Koshti-lab/k8s-learning"><img src="assets/svg/tool-k8s-learning.svg" width="24%" alt="k8s-learning: hands-on Kubernetes notes with diagrams" /></a>
@@ -59,6 +68,6 @@
 </p>
 
 <p align="center">
-  <img src="assets/svg/footer.svg" width="100%" alt="All ten services running on kind" />
+  <img src="assets/svg/footer.svg" width="100%" alt="All eleven services running on kind" />
 </p>
 
