@@ -2,21 +2,6 @@
   <img src="assets/svg/hero.svg" width="100%" alt="Senior Software Engineer @ IntraEdge: Java and Spring Boot developer with 7+ years of experience building scalable backends, next to the platform's ten services listed like kubectl output" />
 </p>
 
-
-I build and run an internal developer platform end to end on a local **Kubernetes (kind)** cluster.
-
-Apps get their database from **PGaas**.
-
-Their secrets from **Vault Manager**.
-
-Sign people in with **Heimdall** (OpenID Connect). 
-
-They ship through **RPaaS** and are watched in **Red Skull**. 
-
-**Kafka** runs in the cluster too (Strimzi), with **Hawkeye** showing what happens inside it.
-
-Card-swipe event pipeline (**EDS · ERS · Falcon**) runs on top of it all.
-
 <p align="center">
   <img src="assets/svg/map.svg" width="100%" alt="Platform map: EDS, ERS and Falcon in product-dev; PGaas, Vault Manager, Heimdall, RPaaS, Red Skull, Hawkeye and Kafka in infra-dev; card swipes flow from EDS through Kafka to Falcon" />
 </p>
