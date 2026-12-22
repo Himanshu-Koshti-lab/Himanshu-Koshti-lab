@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="680" viewBox="0 0 1280 680" role="img" aria-label="Platform map: EDS, ERS and Falcon in product-dev; PGaas, Vault Manager, Heimdall, RPaaS, Red Skull, Hawkeye, Bifrost and Kafka in infra-dev; card swipes flow from EDS through Kafka to Falcon">
   <defs>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="#7aa2f7" stroke-opacity="0.05" stroke-width="1"/>
+      <path d="M32 0H0V32" fill="none" stroke="#2e5cc7" stroke-opacity="0.07" stroke-width="1"/>
     </pattern>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#7aa2f7"/><stop offset="0.5" stop-color="#bb9af7"/><stop offset="1" stop-color="#73daca"/>
+      <stop offset="0" stop-color="#2e5cc7"/><stop offset="0.5" stop-color="#7847bd"/><stop offset="1" stop-color="#0f7a66"/>
     </linearGradient>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#16161e"/><stop offset="0.6" stop-color="#1a1b26"/><stop offset="1" stop-color="#1e2540"/>
+      <stop offset="0" stop-color="#f6f8fb"/><stop offset="0.6" stop-color="#eef2f7"/><stop offset="1" stop-color="#e3eaf5"/>
     </linearGradient>
     
     <style>
@@ -29,53 +29,53 @@
   </defs>
   <rect width="1280" height="680" rx="18" fill="url(#bg)"/>
   <rect width="1280" height="680" rx="18" fill="url(#grid)"/>
-  <text x="40" y="52" class="m" font-size="13" fill="#565f89">// how it fits together</text>
-  <text x="40" y="82" class="t" font-size="26" font-weight="800" fill="#c0caf5">One cluster, two namespaces, events flowing through</text>
-  <rect x="40" y="108" width="1200" height="150" rx="16" fill="#7dcfff" fill-opacity="0.03" stroke="#7dcfff" stroke-opacity="0.35" stroke-dasharray="5 6"/>
-  <text x="60" y="132" class="m" font-size="12" fill="#7dcfff">namespace/product-dev · the apps</text>
-  <rect x="40" y="318" width="1200" height="330" rx="16" fill="#bb9af7" fill-opacity="0.03" stroke="#bb9af7" stroke-opacity="0.35" stroke-dasharray="5 6"/>
-  <text x="60" y="342" class="m" font-size="12" fill="#bb9af7">namespace/infra-dev · the platform</text>
+  <text x="40" y="52" class="m" font-size="13" fill="#5a6380">// how it fits together</text>
+  <text x="40" y="82" class="t" font-size="26" font-weight="800" fill="#1f2335">One cluster, two namespaces, events flowing through</text>
+  <rect x="40" y="108" width="1200" height="150" rx="16" fill="#0077b6" fill-opacity="0.04" stroke="#0077b6" stroke-opacity="0.35" stroke-dasharray="5 6"/>
+  <text x="60" y="132" class="m" font-size="12" fill="#0077b6">namespace/product-dev · the apps</text>
+  <rect x="40" y="318" width="1200" height="330" rx="16" fill="#7847bd" fill-opacity="0.04" stroke="#7847bd" stroke-opacity="0.35" stroke-dasharray="5 6"/>
+  <text x="60" y="342" class="m" font-size="12" fill="#7847bd">namespace/infra-dev · the platform</text>
   <g fill="none" stroke-width="2">
-    <path d="M300 223 C300 330 400 392 480 392" stroke="#7dcfff" stroke-opacity="0.6"/>
-    <path d="M800 392 C880 392 980 330 980 223" stroke="#c3e88d" stroke-opacity="0.6"/>
-    <path d="M982 528 C982 470 800 470 760 424" stroke="#bb9af7" stroke-opacity="0.55" class="flow"/>
-    <path d="M410 188 H530" stroke="#ff9e64" stroke-opacity="0.6" class="flow"/>
-    <path d="M870 188 H750" stroke="#ff9e64" stroke-opacity="0.6" class="flow"/>
-    <path d="M110 318 V258" stroke="#a9b1d6" stroke-opacity="0.5" class="flow"/>
-    <path d="M1170 318 V258" stroke="#a9b1d6" stroke-opacity="0.5" class="flow"/>
+    <path d="M300 223 C300 330 400 392 480 392" stroke="#0077b6" stroke-opacity="0.6"/>
+    <path d="M800 392 C880 392 980 330 980 223" stroke="#4a7a12" stroke-opacity="0.6"/>
+    <path d="M982 528 C982 470 800 470 760 424" stroke="#7847bd" stroke-opacity="0.55" class="flow"/>
+    <path d="M410 188 H530" stroke="#ad5700" stroke-opacity="0.6" class="flow"/>
+    <path d="M870 188 H750" stroke="#ad5700" stroke-opacity="0.6" class="flow"/>
+    <path d="M110 318 V258" stroke="#3b4261" stroke-opacity="0.5" class="flow"/>
+    <path d="M1170 318 V258" stroke="#3b4261" stroke-opacity="0.5" class="flow"/>
   </g>
-  <g fill="#a9b1d6" fill-opacity="0.7"><path d="M104 266 l6 -10 l6 10z"/><path d="M1164 266 l6 -10 l6 10z"/></g>
-  <circle r="4.5" fill="#7dcfff"><animateMotion dur="2.4s" begin="0.0s" repeatCount="indefinite" path="M300 223 C300 330 400 392 480 392"/></circle>
-  <circle r="4.5" fill="#c3e88d"><animateMotion dur="2.4s" begin="0.4s" repeatCount="indefinite" path="M800 392 C880 392 980 330 980 223"/></circle>
-  <circle r="4.5" fill="#7dcfff"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M300 223 C300 330 400 392 480 392"/></circle>
-  <circle r="4.5" fill="#c3e88d"><animateMotion dur="2.4s" begin="1.2000000000000002s" repeatCount="indefinite" path="M800 392 C880 392 980 330 980 223"/></circle>
-  <circle r="4.5" fill="#7dcfff"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M300 223 C300 330 400 392 480 392"/></circle>
-  <circle r="4.5" fill="#c3e88d"><animateMotion dur="2.4s" begin="2.0s" repeatCount="indefinite" path="M800 392 C880 392 980 330 980 223"/></circle>
+  <g fill="#3b4261" fill-opacity="0.7"><path d="M104 266 l6 -10 l6 10z"/><path d="M1164 266 l6 -10 l6 10z"/></g>
+  <circle r="4.5" fill="#0077b6"><animateMotion dur="2.4s" begin="0.0s" repeatCount="indefinite" path="M300 223 C300 330 400 392 480 392"/></circle>
+  <circle r="4.5" fill="#4a7a12"><animateMotion dur="2.4s" begin="0.4s" repeatCount="indefinite" path="M800 392 C880 392 980 330 980 223"/></circle>
+  <circle r="4.5" fill="#0077b6"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M300 223 C300 330 400 392 480 392"/></circle>
+  <circle r="4.5" fill="#4a7a12"><animateMotion dur="2.4s" begin="1.2000000000000002s" repeatCount="indefinite" path="M800 392 C880 392 980 330 980 223"/></circle>
+  <circle r="4.5" fill="#0077b6"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M300 223 C300 330 400 392 480 392"/></circle>
+  <circle r="4.5" fill="#4a7a12"><animateMotion dur="2.4s" begin="2.0s" repeatCount="indefinite" path="M800 392 C880 392 980 330 980 223"/></circle>
   <g class="m" font-size="11.5">
-    <text x="372" y="376" fill="#7dcfff" text-anchor="end">card-swipes</text>
-    <text x="870" y="300" fill="#c3e88d" text-anchor="end">card-swipes-approved</text>
-    <text x="470" y="178" fill="#ff9e64" text-anchor="middle">may publish</text>
-    <text x="810" y="178" fill="#ff9e64" text-anchor="middle">may read</text>
-    <text x="126" y="284" fill="#a9b1d6">database · secrets</text>
-    <text x="126" y="301" fill="#a9b1d6">sign-in · releases</text>
-    <text x="1154" y="284" fill="#a9b1d6" text-anchor="end">pods · logs</text>
-    <text x="1154" y="301" fill="#a9b1d6" text-anchor="end">topics · lag</text>
-    <text x="994" y="512" fill="#bb9af7">watches topics, writes test events</text>
+    <text x="372" y="376" fill="#0077b6" text-anchor="end">card-swipes</text>
+    <text x="870" y="300" fill="#4a7a12" text-anchor="end">card-swipes-approved</text>
+    <text x="470" y="178" fill="#ad5700" text-anchor="middle">may publish</text>
+    <text x="810" y="178" fill="#ad5700" text-anchor="middle">may read</text>
+    <text x="126" y="284" fill="#3b4261">database · secrets</text>
+    <text x="126" y="301" fill="#3b4261">sign-in · releases</text>
+    <text x="1154" y="284" fill="#3b4261" text-anchor="end">pods · logs</text>
+    <text x="1154" y="301" fill="#3b4261" text-anchor="end">topics · lag</text>
+    <text x="994" y="512" fill="#7847bd">watches topics, writes test events</text>
   </g>
-  <g transform="translate(190.0 153.0)"><rect width="220" height="70" rx="12" fill="#1f2335" stroke="#7dcfff" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="46" rx="1.5" fill="#7dcfff"/><circle cx="204" cy="16" r="4" fill="#7dcfff" class="pulse" style="animation-delay:0.0s"/><text x="18" y="33.0" class="t" font-size="17" font-weight="700" fill="#c0caf5">EDS</text><text x="18" y="53.0" class="m" font-size="11.5" fill="#7dcfff">validate swipes</text></g>
-  <g transform="translate(530.0 153.0)"><rect width="220" height="70" rx="12" fill="#1f2335" stroke="#ff9e64" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="46" rx="1.5" fill="#ff9e64"/><circle cx="204" cy="16" r="4" fill="#ff9e64" class="pulse" style="animation-delay:0.5s"/><text x="18" y="33.0" class="t" font-size="17" font-weight="700" fill="#c0caf5">ERS</text><text x="18" y="53.0" class="m" font-size="11.5" fill="#ff9e64">who may read what</text></g>
-  <g transform="translate(870.0 153.0)"><rect width="220" height="70" rx="12" fill="#1f2335" stroke="#c3e88d" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="46" rx="1.5" fill="#c3e88d"/><circle cx="204" cy="16" r="4" fill="#c3e88d" class="pulse" style="animation-delay:1.0s"/><text x="18" y="33.0" class="t" font-size="17" font-weight="700" fill="#c0caf5">Falcon</text><text x="18" y="53.0" class="m" font-size="11.5" fill="#c3e88d">spending, masked</text></g>
-  <g transform="translate(480 360)"><rect width="320" height="64" rx="32" fill="#13141c" stroke="#a9b1d6" stroke-opacity="0.5"/>
-    <circle cx="36" cy="32" r="9" fill="none" stroke="#7aa2f7" stroke-width="2.5" class="pulse"/>
-    <circle cx="60" cy="32" r="9" fill="none" stroke="#bb9af7" stroke-width="2.5" class="pulse" style="animation-delay:.6s"/>
-    <circle cx="84" cy="32" r="9" fill="none" stroke="#73daca" stroke-width="2.5" class="pulse" style="animation-delay:1.2s"/>
-    <text x="108" y="29" class="t" font-size="17" font-weight="700" fill="#c0caf5">Kafka · Strimzi</text>
-    <text x="108" y="47" class="m" font-size="11.5" fill="#a9b1d6">3 brokers · KRaft</text></g>
-  <g transform="translate(47.0 528.0)"><rect width="158" height="84" rx="12" fill="#1f2335" stroke="#7aa2f7" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="60" rx="1.5" fill="#7aa2f7"/><circle cx="142" cy="16" r="4" fill="#7aa2f7" class="pulse" style="animation-delay:0.0s"/><text x="18" y="40.0" class="t" font-size="17" font-weight="700" fill="#c0caf5">PGaas</text><text x="18" y="60.0" class="m" font-size="11.5" fill="#7aa2f7">a database per app</text></g>
-  <g transform="translate(218.3 528.0)"><rect width="158" height="84" rx="12" fill="#1f2335" stroke="#e0af68" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="60" rx="1.5" fill="#e0af68"/><circle cx="142" cy="16" r="4" fill="#e0af68" class="pulse" style="animation-delay:0.4s"/><text x="18" y="40.0" class="t" font-size="17" font-weight="700" fill="#c0caf5">Vault Manager</text><text x="18" y="60.0" class="m" font-size="11.5" fill="#e0af68">write-only secrets</text></g>
-  <g transform="translate(389.6 528.0)"><rect width="158" height="84" rx="12" fill="#1f2335" stroke="#73daca" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="60" rx="1.5" fill="#73daca"/><circle cx="142" cy="16" r="4" fill="#73daca" class="pulse" style="animation-delay:0.8s"/><text x="18" y="40.0" class="t" font-size="17" font-weight="700" fill="#c0caf5">Heimdall</text><text x="18" y="60.0" class="m" font-size="11.5" fill="#73daca">OIDC sign-in</text></g>
-  <g transform="translate(560.9000000000001 528.0)"><rect width="158" height="84" rx="12" fill="#1f2335" stroke="#41a6b5" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="60" rx="1.5" fill="#41a6b5"/><circle cx="142" cy="16" r="4" fill="#41a6b5" class="pulse" style="animation-delay:1.2s"/><text x="18" y="40.0" class="t" font-size="17" font-weight="700" fill="#c0caf5">RPaaS</text><text x="18" y="60.0" class="m" font-size="11.5" fill="#41a6b5">release + RFC</text></g>
-  <g transform="translate(732.2 528.0)"><rect width="158" height="84" rx="12" fill="#1f2335" stroke="#f7768e" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="60" rx="1.5" fill="#f7768e"/><circle cx="142" cy="16" r="4" fill="#f7768e" class="pulse" style="animation-delay:1.6s"/><text x="18" y="40.0" class="t" font-size="17" font-weight="700" fill="#c0caf5">Red Skull</text><text x="18" y="60.0" class="m" font-size="11.5" fill="#f7768e">pods, logs, map</text></g>
-  <g transform="translate(903.5 528.0)"><rect width="158" height="84" rx="12" fill="#1f2335" stroke="#bb9af7" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="60" rx="1.5" fill="#bb9af7"/><circle cx="142" cy="16" r="4" fill="#bb9af7" class="pulse" style="animation-delay:2.0s"/><text x="18" y="40.0" class="t" font-size="17" font-weight="700" fill="#c0caf5">Hawkeye</text><text x="18" y="60.0" class="m" font-size="11.5" fill="#bb9af7">topics, lag, flow</text></g>
-  <g transform="translate(1074.8000000000002 528.0)"><rect width="158" height="84" rx="12" fill="#1f2335" stroke="#2ac3de" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="60" rx="1.5" fill="#2ac3de"/><circle cx="142" cy="16" r="4" fill="#2ac3de" class="pulse" style="animation-delay:2.4s"/><text x="18" y="40.0" class="t" font-size="17" font-weight="700" fill="#c0caf5">Bifrost</text><text x="18" y="60.0" class="m" font-size="11.5" fill="#2ac3de">every app, one page</text></g>
+  <g transform="translate(190.0 153.0)"><rect width="220" height="70" rx="12" fill="#ffffff" stroke="#0077b6" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="46" rx="1.5" fill="#0077b6"/><circle cx="204" cy="16" r="4" fill="#0077b6" class="pulse" style="animation-delay:0.0s"/><text x="18" y="33.0" class="t" font-size="17" font-weight="700" fill="#1f2335">EDS</text><text x="18" y="53.0" class="m" font-size="11.5" fill="#0077b6">validate swipes</text></g>
+  <g transform="translate(530.0 153.0)"><rect width="220" height="70" rx="12" fill="#ffffff" stroke="#ad5700" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="46" rx="1.5" fill="#ad5700"/><circle cx="204" cy="16" r="4" fill="#ad5700" class="pulse" style="animation-delay:0.5s"/><text x="18" y="33.0" class="t" font-size="17" font-weight="700" fill="#1f2335">ERS</text><text x="18" y="53.0" class="m" font-size="11.5" fill="#ad5700">who may read what</text></g>
+  <g transform="translate(870.0 153.0)"><rect width="220" height="70" rx="12" fill="#ffffff" stroke="#4a7a12" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="46" rx="1.5" fill="#4a7a12"/><circle cx="204" cy="16" r="4" fill="#4a7a12" class="pulse" style="animation-delay:1.0s"/><text x="18" y="33.0" class="t" font-size="17" font-weight="700" fill="#1f2335">Falcon</text><text x="18" y="53.0" class="m" font-size="11.5" fill="#4a7a12">spending, masked</text></g>
+  <g transform="translate(480 360)"><rect width="320" height="64" rx="32" fill="#ffffff" stroke="#3b4261" stroke-opacity="0.5"/>
+    <circle cx="36" cy="32" r="9" fill="none" stroke="#2e5cc7" stroke-width="2.5" class="pulse"/>
+    <circle cx="60" cy="32" r="9" fill="none" stroke="#7847bd" stroke-width="2.5" class="pulse" style="animation-delay:.6s"/>
+    <circle cx="84" cy="32" r="9" fill="none" stroke="#0f7a66" stroke-width="2.5" class="pulse" style="animation-delay:1.2s"/>
+    <text x="108" y="29" class="t" font-size="17" font-weight="700" fill="#1f2335">Kafka · Strimzi</text>
+    <text x="108" y="47" class="m" font-size="11.5" fill="#3b4261">3 brokers · KRaft</text></g>
+  <g transform="translate(47.0 528.0)"><rect width="158" height="84" rx="12" fill="#ffffff" stroke="#2e5cc7" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="60" rx="1.5" fill="#2e5cc7"/><circle cx="142" cy="16" r="4" fill="#2e5cc7" class="pulse" style="animation-delay:0.0s"/><text x="18" y="40.0" class="t" font-size="17" font-weight="700" fill="#1f2335">PGaas</text><text x="18" y="60.0" class="m" font-size="11.5" fill="#2e5cc7">a database per app</text></g>
+  <g transform="translate(218.3 528.0)"><rect width="158" height="84" rx="12" fill="#ffffff" stroke="#8a5a12" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="60" rx="1.5" fill="#8a5a12"/><circle cx="142" cy="16" r="4" fill="#8a5a12" class="pulse" style="animation-delay:0.4s"/><text x="18" y="40.0" class="t" font-size="17" font-weight="700" fill="#1f2335">Vault Manager</text><text x="18" y="60.0" class="m" font-size="11.5" fill="#8a5a12">write-only secrets</text></g>
+  <g transform="translate(389.6 528.0)"><rect width="158" height="84" rx="12" fill="#ffffff" stroke="#0f7a66" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="60" rx="1.5" fill="#0f7a66"/><circle cx="142" cy="16" r="4" fill="#0f7a66" class="pulse" style="animation-delay:0.8s"/><text x="18" y="40.0" class="t" font-size="17" font-weight="700" fill="#1f2335">Heimdall</text><text x="18" y="60.0" class="m" font-size="11.5" fill="#0f7a66">OIDC sign-in</text></g>
+  <g transform="translate(560.9000000000001 528.0)"><rect width="158" height="84" rx="12" fill="#ffffff" stroke="#0f7686" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="60" rx="1.5" fill="#0f7686"/><circle cx="142" cy="16" r="4" fill="#0f7686" class="pulse" style="animation-delay:1.2s"/><text x="18" y="40.0" class="t" font-size="17" font-weight="700" fill="#1f2335">RPaaS</text><text x="18" y="60.0" class="m" font-size="11.5" fill="#0f7686">release + RFC</text></g>
+  <g transform="translate(732.2 528.0)"><rect width="158" height="84" rx="12" fill="#ffffff" stroke="#c4314b" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="60" rx="1.5" fill="#c4314b"/><circle cx="142" cy="16" r="4" fill="#c4314b" class="pulse" style="animation-delay:1.6s"/><text x="18" y="40.0" class="t" font-size="17" font-weight="700" fill="#1f2335">Red Skull</text><text x="18" y="60.0" class="m" font-size="11.5" fill="#c4314b">pods, logs, map</text></g>
+  <g transform="translate(903.5 528.0)"><rect width="158" height="84" rx="12" fill="#ffffff" stroke="#7847bd" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="60" rx="1.5" fill="#7847bd"/><circle cx="142" cy="16" r="4" fill="#7847bd" class="pulse" style="animation-delay:2.0s"/><text x="18" y="40.0" class="t" font-size="17" font-weight="700" fill="#1f2335">Hawkeye</text><text x="18" y="60.0" class="m" font-size="11.5" fill="#7847bd">topics, lag, flow</text></g>
+  <g transform="translate(1074.8000000000002 528.0)"><rect width="158" height="84" rx="12" fill="#ffffff" stroke="#00809e" stroke-opacity="0.55"/><rect x="0" y="12" width="3" height="60" rx="1.5" fill="#00809e"/><circle cx="142" cy="16" r="4" fill="#00809e" class="pulse" style="animation-delay:2.4s"/><text x="18" y="40.0" class="t" font-size="17" font-weight="700" fill="#1f2335">Bifrost</text><text x="18" y="60.0" class="m" font-size="11.5" fill="#00809e">every app, one page</text></g>
 </svg>

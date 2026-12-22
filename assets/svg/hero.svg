@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-label="Senior Software Engineer at IntraEdge: Java and Spring Boot developer with 7+ years of experience building scalable backends. Beside it, the internal developer platform: eleven services on one kind cluster, listed like kubectl output">
   <defs>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="#7aa2f7" stroke-opacity="0.05" stroke-width="1"/>
+      <path d="M32 0H0V32" fill="none" stroke="#2e5cc7" stroke-opacity="0.07" stroke-width="1"/>
     </pattern>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#7aa2f7"/><stop offset="0.5" stop-color="#bb9af7"/><stop offset="1" stop-color="#73daca"/>
+      <stop offset="0" stop-color="#2e5cc7"/><stop offset="0.5" stop-color="#7847bd"/><stop offset="1" stop-color="#0f7a66"/>
     </linearGradient>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#16161e"/><stop offset="0.6" stop-color="#1a1b26"/><stop offset="1" stop-color="#1e2540"/>
+      <stop offset="0" stop-color="#f6f8fb"/><stop offset="0.6" stop-color="#eef2f7"/><stop offset="1" stop-color="#e3eaf5"/>
     </linearGradient>
     
     <style>
@@ -29,36 +29,36 @@
   </defs>
   <rect width="1280" height="440" rx="18" fill="url(#bg)"/>
   <rect width="1280" height="440" rx="18" fill="url(#grid)"/>
-  <text x="56" y="80" class="m" font-size="14" fill="#565f89"><tspan fill="#9ece6a">$</tspan> whoami</text>
+  <text x="56" y="80" class="m" font-size="14" fill="#5a6380"><tspan fill="#2f7a1c">$</tspan> whoami</text>
   <text x="56" y="132" class="t" font-size="40" font-weight="800" fill="url(#accent)">Senior Software Engineer</text>
-  <text x="56" y="180" class="t" font-size="40" font-weight="800" fill="#c0caf5"><tspan fill="#bb9af7">@</tspan> IntraEdge</text>
-  <text x="56" y="222" class="t" font-size="18" fill="#a9b1d6">Java &amp; Spring Boot developer with 7+ years of</text>
-  <text x="56" y="248" class="t" font-size="18" fill="#a9b1d6">experience building scalable backends. On the right:</text>
-  <text x="56" y="274" class="t" font-size="18" fill="#a9b1d6">the developer platform I built and run on kind.</text>
-  <g transform="translate(56 312)"><rect width="120" height="64" rx="12" fill="#1f2335" stroke="#2f3549"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#c0caf5">7+</text><text x="14" y="52" class="m" font-size="12" fill="#565f89">years</text></g>
-  <g transform="translate(188 312)"><rect width="120" height="64" rx="12" fill="#1f2335" stroke="#2f3549"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#c0caf5">Java</text><text x="14" y="52" class="m" font-size="12" fill="#565f89">Spring Boot</text></g>
-  <g transform="translate(320 312)"><rect width="120" height="64" rx="12" fill="#1f2335" stroke="#2f3549"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#c0caf5">11</text><text x="14" y="52" class="m" font-size="12" fill="#565f89">services</text></g>
-  <g transform="translate(452 312)"><rect width="120" height="64" rx="12" fill="#1f2335" stroke="#2f3549"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#c0caf5">1</text><text x="14" y="52" class="m" font-size="12" fill="#565f89">kind cluster</text></g>
+  <text x="56" y="180" class="t" font-size="40" font-weight="800" fill="#1f2335"><tspan fill="#7847bd">@</tspan> IntraEdge</text>
+  <text x="56" y="222" class="t" font-size="18" fill="#3b4261">Java &amp; Spring Boot developer with 7+ years of</text>
+  <text x="56" y="248" class="t" font-size="18" fill="#3b4261">experience building scalable backends. On the right:</text>
+  <text x="56" y="274" class="t" font-size="18" fill="#3b4261">the developer platform I built and run on kind.</text>
+  <g transform="translate(56 312)"><rect width="120" height="64" rx="12" fill="#ffffff" stroke="#d0d7e2"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#1f2335">7+</text><text x="14" y="52" class="m" font-size="12" fill="#5a6380">years</text></g>
+  <g transform="translate(188 312)"><rect width="120" height="64" rx="12" fill="#ffffff" stroke="#d0d7e2"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#1f2335">Java</text><text x="14" y="52" class="m" font-size="12" fill="#5a6380">Spring Boot</text></g>
+  <g transform="translate(320 312)"><rect width="120" height="64" rx="12" fill="#ffffff" stroke="#d0d7e2"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#1f2335">11</text><text x="14" y="52" class="m" font-size="12" fill="#5a6380">services</text></g>
+  <g transform="translate(452 312)"><rect width="120" height="64" rx="12" fill="#ffffff" stroke="#d0d7e2"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#1f2335">1</text><text x="14" y="52" class="m" font-size="12" fill="#5a6380">kind cluster</text></g>
   <g transform="translate(610 32)">
-    <rect width="630" height="384" rx="12" fill="#13141c" stroke="#2f3549"/>
-    <path d="M0 12a12 12 0 0 1 12-12h606a12 12 0 0 1 12 12v22H0z" fill="#1f2335"/>
-    <circle cx="20" cy="17" r="5.5" fill="#f7768e"/><circle cx="38" cy="17" r="5.5" fill="#e0af68"/><circle cx="56" cy="17" r="5.5" fill="#9ece6a"/>
-    <text x="315.0" y="22" class="m" font-size="12" fill="#565f89" text-anchor="middle">kubectl · kind-learn</text>
+    <rect width="630" height="384" rx="12" fill="#ffffff" stroke="#d0d7e2"/>
+    <path d="M0 12a12 12 0 0 1 12-12h606a12 12 0 0 1 12 12v22H0z" fill="#ffffff"/>
+    <circle cx="20" cy="17" r="5.5" fill="#c4314b"/><circle cx="38" cy="17" r="5.5" fill="#8a5a12"/><circle cx="56" cy="17" r="5.5" fill="#2f7a1c"/>
+    <text x="315.0" y="22" class="m" font-size="12" fill="#5a6380" text-anchor="middle">kubectl · kind-learn</text>
     <g class="m" font-size="13">
-      <text x="18" y="62" fill="#c0caf5"><tspan fill="#9ece6a">$</tspan> kubectl get apps -n infra-dev,product-dev</text>
-      <text x="18" y="88" fill="#565f89">NAME</text><text x="190" y="88" fill="#565f89">NAMESPACE</text><text x="330" y="88" fill="#565f89">STATUS</text><text x="450" y="88" fill="#565f89">ROLE</text>
-      <g class="in" style="animation-delay:0.40s"><text x="18" y="112" fill="#2ac3de">bifrost</text><text x="190" y="112" fill="#a9b1d6">infra-dev</text><circle cx="335" cy="107.5" r="3.5" fill="#9ece6a" class="pulse" style="animation-delay:0.0s"/><text x="346" y="112" fill="#9ece6a">Running</text><text x="450" y="112" fill="#a9b1d6">app portal</text></g>
-      <g class="in" style="animation-delay:0.58s"><text x="18" y="134" fill="#7aa2f7">pgaas</text><text x="190" y="134" fill="#a9b1d6">infra-dev</text><circle cx="335" cy="129.5" r="3.5" fill="#9ece6a" class="pulse" style="animation-delay:0.3s"/><text x="346" y="134" fill="#9ece6a">Running</text><text x="450" y="134" fill="#a9b1d6">databases</text></g>
-      <g class="in" style="animation-delay:0.76s"><text x="18" y="156" fill="#e0af68">vault-manager</text><text x="190" y="156" fill="#a9b1d6">infra-dev</text><circle cx="335" cy="151.5" r="3.5" fill="#9ece6a" class="pulse" style="animation-delay:0.6s"/><text x="346" y="156" fill="#9ece6a">Running</text><text x="450" y="156" fill="#a9b1d6">secrets</text></g>
-      <g class="in" style="animation-delay:0.94s"><text x="18" y="178" fill="#73daca">heimdall</text><text x="190" y="178" fill="#a9b1d6">infra-dev</text><circle cx="335" cy="173.5" r="3.5" fill="#9ece6a" class="pulse" style="animation-delay:0.9s"/><text x="346" y="178" fill="#9ece6a">Running</text><text x="450" y="178" fill="#a9b1d6">sign-in (OIDC)</text></g>
-      <g class="in" style="animation-delay:1.12s"><text x="18" y="200" fill="#41a6b5">rpaas</text><text x="190" y="200" fill="#a9b1d6">infra-dev</text><circle cx="335" cy="195.5" r="3.5" fill="#9ece6a" class="pulse" style="animation-delay:1.2s"/><text x="346" y="200" fill="#9ece6a">Running</text><text x="450" y="200" fill="#a9b1d6">releases + RFC</text></g>
-      <g class="in" style="animation-delay:1.30s"><text x="18" y="222" fill="#f7768e">red-skull</text><text x="190" y="222" fill="#a9b1d6">infra-dev</text><circle cx="335" cy="217.5" r="3.5" fill="#9ece6a" class="pulse" style="animation-delay:1.5s"/><text x="346" y="222" fill="#9ece6a">Running</text><text x="450" y="222" fill="#a9b1d6">pods, logs, map</text></g>
-      <g class="in" style="animation-delay:1.48s"><text x="18" y="244" fill="#bb9af7">hawkeye</text><text x="190" y="244" fill="#a9b1d6">infra-dev</text><circle cx="335" cy="239.5" r="3.5" fill="#9ece6a" class="pulse" style="animation-delay:1.8s"/><text x="346" y="244" fill="#9ece6a">Running</text><text x="450" y="244" fill="#a9b1d6">kafka console</text></g>
-      <g class="in" style="animation-delay:1.66s"><text x="18" y="266" fill="#a9b1d6">kafka</text><text x="190" y="266" fill="#a9b1d6">infra-dev</text><circle cx="335" cy="261.5" r="3.5" fill="#9ece6a" class="pulse" style="animation-delay:2.1s"/><text x="346" y="266" fill="#9ece6a">Running</text><text x="450" y="266" fill="#a9b1d6">3 brokers, KRaft</text></g>
-      <g class="in" style="animation-delay:1.84s"><text x="18" y="288" fill="#7dcfff">eds</text><text x="190" y="288" fill="#a9b1d6">product-dev</text><circle cx="335" cy="283.5" r="3.5" fill="#9ece6a" class="pulse" style="animation-delay:2.4s"/><text x="346" y="288" fill="#9ece6a">Running</text><text x="450" y="288" fill="#a9b1d6">validate swipes</text></g>
-      <g class="in" style="animation-delay:2.02s"><text x="18" y="310" fill="#ff9e64">ers</text><text x="190" y="310" fill="#a9b1d6">product-dev</text><circle cx="335" cy="305.5" r="3.5" fill="#9ece6a" class="pulse" style="animation-delay:2.7s"/><text x="346" y="310" fill="#9ece6a">Running</text><text x="450" y="310" fill="#a9b1d6">event access</text></g>
-      <g class="in" style="animation-delay:2.20s"><text x="18" y="332" fill="#c3e88d">falcon</text><text x="190" y="332" fill="#a9b1d6">product-dev</text><circle cx="335" cy="327.5" r="3.5" fill="#9ece6a" class="pulse" style="animation-delay:3.0s"/><text x="346" y="332" fill="#9ece6a">Running</text><text x="450" y="332" fill="#a9b1d6">spending</text></g>
-      <g class="in" style="animation-delay:2.58s"><text x="18" y="360" fill="#c0caf5"><tspan fill="#9ece6a">$</tspan> </text><rect x="34" y="348" width="8" height="15" fill="#c0caf5" class="blink"/></g>
+      <text x="18" y="62" fill="#1f2335"><tspan fill="#2f7a1c">$</tspan> kubectl get apps -n infra-dev,product-dev</text>
+      <text x="18" y="88" fill="#5a6380">NAME</text><text x="190" y="88" fill="#5a6380">NAMESPACE</text><text x="330" y="88" fill="#5a6380">STATUS</text><text x="450" y="88" fill="#5a6380">ROLE</text>
+      <g class="in" style="animation-delay:0.40s"><text x="18" y="112" fill="#00809e">bifrost</text><text x="190" y="112" fill="#3b4261">infra-dev</text><circle cx="335" cy="107.5" r="3.5" fill="#2f7a1c" class="pulse" style="animation-delay:0.0s"/><text x="346" y="112" fill="#2f7a1c">Running</text><text x="450" y="112" fill="#3b4261">app portal</text></g>
+      <g class="in" style="animation-delay:0.58s"><text x="18" y="134" fill="#2e5cc7">pgaas</text><text x="190" y="134" fill="#3b4261">infra-dev</text><circle cx="335" cy="129.5" r="3.5" fill="#2f7a1c" class="pulse" style="animation-delay:0.3s"/><text x="346" y="134" fill="#2f7a1c">Running</text><text x="450" y="134" fill="#3b4261">databases</text></g>
+      <g class="in" style="animation-delay:0.76s"><text x="18" y="156" fill="#8a5a12">vault-manager</text><text x="190" y="156" fill="#3b4261">infra-dev</text><circle cx="335" cy="151.5" r="3.5" fill="#2f7a1c" class="pulse" style="animation-delay:0.6s"/><text x="346" y="156" fill="#2f7a1c">Running</text><text x="450" y="156" fill="#3b4261">secrets</text></g>
+      <g class="in" style="animation-delay:0.94s"><text x="18" y="178" fill="#0f7a66">heimdall</text><text x="190" y="178" fill="#3b4261">infra-dev</text><circle cx="335" cy="173.5" r="3.5" fill="#2f7a1c" class="pulse" style="animation-delay:0.9s"/><text x="346" y="178" fill="#2f7a1c">Running</text><text x="450" y="178" fill="#3b4261">sign-in (OIDC)</text></g>
+      <g class="in" style="animation-delay:1.12s"><text x="18" y="200" fill="#0f7686">rpaas</text><text x="190" y="200" fill="#3b4261">infra-dev</text><circle cx="335" cy="195.5" r="3.5" fill="#2f7a1c" class="pulse" style="animation-delay:1.2s"/><text x="346" y="200" fill="#2f7a1c">Running</text><text x="450" y="200" fill="#3b4261">releases + RFC</text></g>
+      <g class="in" style="animation-delay:1.30s"><text x="18" y="222" fill="#c4314b">red-skull</text><text x="190" y="222" fill="#3b4261">infra-dev</text><circle cx="335" cy="217.5" r="3.5" fill="#2f7a1c" class="pulse" style="animation-delay:1.5s"/><text x="346" y="222" fill="#2f7a1c">Running</text><text x="450" y="222" fill="#3b4261">pods, logs, map</text></g>
+      <g class="in" style="animation-delay:1.48s"><text x="18" y="244" fill="#7847bd">hawkeye</text><text x="190" y="244" fill="#3b4261">infra-dev</text><circle cx="335" cy="239.5" r="3.5" fill="#2f7a1c" class="pulse" style="animation-delay:1.8s"/><text x="346" y="244" fill="#2f7a1c">Running</text><text x="450" y="244" fill="#3b4261">kafka console</text></g>
+      <g class="in" style="animation-delay:1.66s"><text x="18" y="266" fill="#3b4261">kafka</text><text x="190" y="266" fill="#3b4261">infra-dev</text><circle cx="335" cy="261.5" r="3.5" fill="#2f7a1c" class="pulse" style="animation-delay:2.1s"/><text x="346" y="266" fill="#2f7a1c">Running</text><text x="450" y="266" fill="#3b4261">3 brokers, KRaft</text></g>
+      <g class="in" style="animation-delay:1.84s"><text x="18" y="288" fill="#0077b6">eds</text><text x="190" y="288" fill="#3b4261">product-dev</text><circle cx="335" cy="283.5" r="3.5" fill="#2f7a1c" class="pulse" style="animation-delay:2.4s"/><text x="346" y="288" fill="#2f7a1c">Running</text><text x="450" y="288" fill="#3b4261">validate swipes</text></g>
+      <g class="in" style="animation-delay:2.02s"><text x="18" y="310" fill="#ad5700">ers</text><text x="190" y="310" fill="#3b4261">product-dev</text><circle cx="335" cy="305.5" r="3.5" fill="#2f7a1c" class="pulse" style="animation-delay:2.7s"/><text x="346" y="310" fill="#2f7a1c">Running</text><text x="450" y="310" fill="#3b4261">event access</text></g>
+      <g class="in" style="animation-delay:2.20s"><text x="18" y="332" fill="#4a7a12">falcon</text><text x="190" y="332" fill="#3b4261">product-dev</text><circle cx="335" cy="327.5" r="3.5" fill="#2f7a1c" class="pulse" style="animation-delay:3.0s"/><text x="346" y="332" fill="#2f7a1c">Running</text><text x="450" y="332" fill="#3b4261">spending</text></g>
+      <g class="in" style="animation-delay:2.58s"><text x="18" y="360" fill="#1f2335"><tspan fill="#2f7a1c">$</tspan> </text><rect x="34" y="348" width="8" height="15" fill="#1f2335" class="blink"/></g>
     </g>
   </g>
 </svg>

@@ -13,9 +13,9 @@
   <a href="https://github.com/Himanshu-Koshti-lab/heimdall"><img src="assets/svg/card-heimdall.svg" width="32%" alt="Heimdall: “Sign in with Heimdall”: an OpenID Connect provider with an account chooser, consent per scope and a Playground." /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/Himanshu-Koshti-lab/PGaas/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/PGaas?label=PGaas&color=1a1b26&labelColor=2f3549&style=for-the-badge" alt="Latest PGaas release" /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/vault-manager/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/vault-manager?label=Vault%20Manager&color=1a1b26&labelColor=2f3549&style=for-the-badge" alt="Latest Vault Manager release" /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/heimdall/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/heimdall?label=Heimdall&color=1a1b26&labelColor=2f3549&style=for-the-badge" alt="Latest Heimdall release" /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/PGaas/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/PGaas?label=PGaas&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest PGaas release" /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/vault-manager/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/vault-manager?label=Vault%20Manager&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest Vault Manager release" /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/heimdall/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/heimdall?label=Heimdall&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest Heimdall release" /></a>
 </p>
 
 <p align="center"><img src="assets/svg/section-2.svg" width="100%" alt="02 Ship and watch it: from release approval to the running pods and the Kafka cluster" /></p>
@@ -25,9 +25,9 @@
   <a href="https://github.com/Himanshu-Koshti-lab/hawkeye"><img src="assets/svg/card-hawkeye.svg" width="32%" alt="Hawkeye: A Kafka console. Live flow follows records from producers to consumers; Generate Events writes test traffic." /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/Himanshu-Koshti-lab/RPaaS/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/RPaaS?label=RPaaS&color=1a1b26&labelColor=2f3549&style=for-the-badge" alt="Latest RPaaS release" /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/red-skull/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/red-skull?label=Red%20Skull&color=1a1b26&labelColor=2f3549&style=for-the-badge" alt="Latest Red Skull release" /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/hawkeye/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/hawkeye?label=Hawkeye&color=1a1b26&labelColor=2f3549&style=for-the-badge" alt="Latest Hawkeye release" /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/RPaaS/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/RPaaS?label=RPaaS&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest RPaaS release" /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/red-skull/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/red-skull?label=Red%20Skull&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest Red Skull release" /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/hawkeye/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/hawkeye?label=Hawkeye&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest Hawkeye release" /></a>
 </p>
 
 <p align="center"><img src="assets/svg/section-3.svg" width="100%" alt="03 Events flow through: a card-swipe pipeline on Kafka" /></p>
@@ -37,9 +37,9 @@
   <a href="https://github.com/Himanshu-Koshti-lab/falcon"><img src="assets/svg/card-falcon.svg" width="32%" alt="Falcon: Reads the approved swipes, masks card data and shows spending by category, card and merchant. Signs in with Heimdall." /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/Himanshu-Koshti-lab/event-data-service/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/event-data-service?label=EDS&color=1a1b26&labelColor=2f3549&style=for-the-badge" alt="Latest EDS release" /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/event-register-service/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/event-register-service?label=ERS&color=1a1b26&labelColor=2f3549&style=for-the-badge" alt="Latest ERS release" /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/falcon/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/falcon?label=Falcon&color=1a1b26&labelColor=2f3549&style=for-the-badge" alt="Latest Falcon release" /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/event-data-service/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/event-data-service?label=EDS&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest EDS release" /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/event-register-service/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/event-register-service?label=ERS&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest ERS release" /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/falcon/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/falcon?label=Falcon&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest Falcon release" /></a>
 </p>
 
 <p align="center"><img src="assets/svg/section-4.svg" width="100%" alt="04 Find and run it: one page with every app on the cluster, and a console for the Docker engine under it" /></p>
@@ -48,7 +48,7 @@
   <a href="https://github.com/Himanshu-Koshti-lab/vision"><img src="assets/svg/card-vision.svg" width="32%" alt="Vision: A Docker Desktop-style console: containers grouped by compose project, logs, stats, images, volumes, networks." /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/Himanshu-Koshti-lab/vision/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/vision?label=Vision&color=1a1b26&labelColor=2f3549&style=for-the-badge" alt="Latest Vision release" /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/vision/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/vision?label=Vision&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest Vision release" /></a>
 </p>
 
 <p align="center"><img src="assets/svg/section-5.svg" width="100%" alt="05 More tools" /></p>
@@ -64,7 +64,7 @@
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com/?user=himanshu-koshti-lab&theme=tokyonight&hide_border=true" alt="GitHub streak" />
+  <img src="https://streak-stats.demolab.com/?user=himanshu-koshti-lab&theme=default&background=F6F8FB&ring=0077B6&fire=0077B6&currStreakNum=1F2335&sideNums=1F2335&currStreakLabel=0077B6&sideLabels=3B4261&dates=5A6380&stroke=D0D7E2&border=D0D7E2" alt="GitHub streak" />
 </p>
 
 <p align="center">

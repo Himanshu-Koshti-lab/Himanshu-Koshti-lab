@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="64" viewBox="0 0 1280 64" role="img" aria-label="Status: all eleven services running on kind in infra-dev and product-dev">
   <defs>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="#7aa2f7" stroke-opacity="0.05" stroke-width="1"/>
+      <path d="M32 0H0V32" fill="none" stroke="#2e5cc7" stroke-opacity="0.07" stroke-width="1"/>
     </pattern>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#7aa2f7"/><stop offset="0.5" stop-color="#bb9af7"/><stop offset="1" stop-color="#73daca"/>
+      <stop offset="0" stop-color="#2e5cc7"/><stop offset="0.5" stop-color="#7847bd"/><stop offset="1" stop-color="#0f7a66"/>
     </linearGradient>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#16161e"/><stop offset="0.6" stop-color="#1a1b26"/><stop offset="1" stop-color="#1e2540"/>
+      <stop offset="0" stop-color="#f6f8fb"/><stop offset="0.6" stop-color="#eef2f7"/><stop offset="1" stop-color="#e3eaf5"/>
     </linearGradient>
     
     <style>
@@ -27,12 +27,12 @@
     }
     </style>
   </defs>
-  <rect x="0.5" y="0.5" width="1279" height="63" rx="14" fill="#1a1b26" stroke="#2f3549"/>
-  <circle cx="28" cy="32" r="4.5" fill="#9ece6a" class="pulse" style="animation-delay:0.0s"/><text x="40" y="37" class="m" font-size="13" fill="#a9b1d6">11/11 running</text>
-  <circle cx="184" cy="32" r="4.5" fill="#7aa2f7" class="pulse" style="animation-delay:0.4s"/><text x="196" y="37" class="m" font-size="13" fill="#a9b1d6">infra-dev</text>
-  <circle cx="308" cy="32" r="4.5" fill="#7dcfff" class="pulse" style="animation-delay:0.8s"/><text x="320" y="37" class="m" font-size="13" fill="#a9b1d6">product-dev</text>
-  <circle cx="448" cy="32" r="4.5" fill="#bb9af7" class="pulse" style="animation-delay:1.2s"/><text x="460" y="37" class="m" font-size="13" fill="#a9b1d6">kafka · 3 brokers</text>
-  <circle cx="637" cy="32" r="4.5" fill="#73daca" class="pulse" style="animation-delay:1.6s"/><text x="649" y="37" class="m" font-size="13" fill="#a9b1d6">sign-in · heimdall</text>
-  <circle cx="834" cy="32" r="4.5" fill="#e0af68" class="pulse" style="animation-delay:2.0s"/><text x="846" y="37" class="m" font-size="13" fill="#a9b1d6">secrets · vault</text>
-  <text x="1252" y="37" class="m" font-size="13" fill="#565f89" text-anchor="end">built and run on kind <tspan class="blink" fill="#c0caf5">▍</tspan></text>
+  <rect x="0.5" y="0.5" width="1279" height="63" rx="14" fill="#eef2f7" stroke="#d0d7e2"/>
+  <circle cx="28" cy="32" r="4.5" fill="#2f7a1c" class="pulse" style="animation-delay:0.0s"/><text x="40" y="37" class="m" font-size="13" fill="#3b4261">11/11 running</text>
+  <circle cx="184" cy="32" r="4.5" fill="#2e5cc7" class="pulse" style="animation-delay:0.4s"/><text x="196" y="37" class="m" font-size="13" fill="#3b4261">infra-dev</text>
+  <circle cx="308" cy="32" r="4.5" fill="#0077b6" class="pulse" style="animation-delay:0.8s"/><text x="320" y="37" class="m" font-size="13" fill="#3b4261">product-dev</text>
+  <circle cx="448" cy="32" r="4.5" fill="#7847bd" class="pulse" style="animation-delay:1.2s"/><text x="460" y="37" class="m" font-size="13" fill="#3b4261">kafka · 3 brokers</text>
+  <circle cx="637" cy="32" r="4.5" fill="#0f7a66" class="pulse" style="animation-delay:1.6s"/><text x="649" y="37" class="m" font-size="13" fill="#3b4261">sign-in · heimdall</text>
+  <circle cx="834" cy="32" r="4.5" fill="#8a5a12" class="pulse" style="animation-delay:2.0s"/><text x="846" y="37" class="m" font-size="13" fill="#3b4261">secrets · vault</text>
+  <text x="1252" y="37" class="m" font-size="13" fill="#5a6380" text-anchor="end">built and run on kind <tspan class="blink" fill="#1f2335">▍</tspan></text>
 </svg>
