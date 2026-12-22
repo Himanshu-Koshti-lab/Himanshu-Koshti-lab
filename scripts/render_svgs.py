@@ -84,12 +84,6 @@ PROJECTS = [
      ["Node.js", "Docker API", "React 19"]),
 ]
 
-TOOLS = [
-    ("ultron", "Ultron", "#2e5cc7", "builds a service, publishes JAR + image to Nexus", "Jenkins · Nexus"),
-    ("k8s-learning", "k8s-learning", "#0f7a66", "hands-on Kubernetes notes with diagrams", "kind · Kustomize"),
-    ("docker-image-cert-scanner", "cert-scanner", "#8a5a12", "finds X.509 certificates inside Docker images", "Actions · OpenSSL"),
-    ("c-sysinfo-fetch", "c-sysinfo-fetch", "#c4314b", "a small neofetch-style system info tool", "C · Linux"),
-]
 
 
 def esc(s):
@@ -288,64 +282,29 @@ def card(key, name, repo, color, ns, desc, stack):
     return svg(W, H, f"{name}: {desc}", "\n".join(out))
 
 
-def tool(key, name, color, what, stack):
-    W, H = 300, 132
-    lines = textwrap.wrap(what, 36)
-    out = [f'  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="{BG2}" stroke="{LINE}"/>',
-           f'  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="url(#grid)"/>',
-           f'  <text x="20" y="36" class="m" font-size="16" font-weight="700" fill="{color}">{esc(name)}<tspan fill="{MUTED}"> ↗</tspan></text>']
-    for i, l in enumerate(lines[:2]):
-        out.append(f'  <text x="20" y="{64 + i * 19}" class="t" font-size="13.5" fill="{FG2}">{esc(l)}</text>')
-    out.append(f'  <text x="20" y="114" class="m" font-size="11.5" fill="{MUTED}">{esc(stack)}</text>')
-    return svg(W, H, f"{name}: {what}", "\n".join(out))
-
-
 # ---------------------------------------------------------------- tech stack as layers
 
 def stack():
     W = 1280
-    layers = [
-        ("delivery", "#2f7a1c", ["Jenkins", "Nexus (Maven + Docker)", "GitHub Actions", "release PRs + changelogs"]),
-        ("frontend", "#0077b6", ["React 18/19", "TypeScript", "Vite", "TanStack Query", "dark + light themes"]),
-        ("backend", "#7847bd", ["Java 21–25", "Spring Boot 3.5 / 4", "Spring Security", "Spring Authorization Server", "Node.js + Express"]),
-        ("data", "#8a5a12", ["PostgreSQL 17", "Kafka 4 (KRaft)", "Flyway", "Testcontainers", "HikariCP"]),
-        ("platform", "#2e5cc7", ["Kubernetes on kind", "Kustomize overlays", "Strimzi", "native sidecars", "RBAC + NetworkPolicies"]),
-        ("integrations", "#c4314b", ["ServiceNow Change API", "Kubernetes API", "OpenID Connect", "OpenAPI"]),
+    groups = [
+        ("backend", "#7847bd", "Java 25 · Spring Boot 4 · Node.js"),
+        ("frontend", "#0077b6", "React · TypeScript · Vite"),
+        ("data", "#8a5a12", "PostgreSQL · Kafka · Flyway"),
+        ("platform", "#2e5cc7", "Kubernetes · Kustomize · Strimzi"),
+        ("delivery", "#2f7a1c", "Jenkins · Nexus · GitHub Actions"),
+        ("integrations", "#c4314b", "OIDC · ServiceNow · OpenAPI"),
     ]
-    top, step = 112, 62
-    H = top + len(layers) * step + 28
+    cols, bw, bh, gap, top = 3, 392, 52, 12, 68
+    H = top + 2 * bh + gap + 28
     out = [f'  <rect width="{W}" height="{H}" rx="18" fill="url(#bg)"/>', f'  <rect width="{W}" height="{H}" rx="18" fill="url(#grid)"/>',
-           f'  <text x="40" y="52" class="m" font-size="13" fill="{MUTED}">// the stack, layer by layer</text>',
-           f'  <text x="40" y="82" class="t" font-size="26" font-weight="800" fill="{FG}">What it is built with</text>']
-    for i, (name, color, items) in enumerate(layers):
-        y = top + i * step
-        indent = 40 + i * 10
-        out.append(f'  <g><rect x="{indent}" y="{y}" width="{W - 2 * indent}" height="50" rx="12" fill="{PANEL}" stroke="{color}" stroke-opacity="0.35"/>'
-                   f'<rect x="{indent}" y="{y + 12}" width="3" height="26" rx="1.5" fill="{color}"/>'
-                   f'<text x="{indent + 22}" y="{y + 31}" class="m" font-size="13" font-weight="700" fill="{color}">{name}</text>')
-        x = indent + 150
-        for it in items:
-            w, g = chip(x, y + 13, it, color, size=11.5, pad=10, h=24)
-            out.append("  " + g)
-            x += w + 8
-        out.append("  </g>")
-    return svg(W, H, "Tech stack: delivery, frontend, backend, data, platform and integrations", "\n".join(out))
-
-
-# ---------------------------------------------------------------- footer status bar
-
-def footer():
-    W, H = 1280, 64
-    items = [("#2f7a1c", "11/11 running"), ("#2e5cc7", "infra-dev"), ("#0077b6", "product-dev"), ("#7847bd", "kafka · 3 brokers"),
-             ("#0f7a66", "sign-in · heimdall"), ("#8a5a12", "secrets · vault")]
-    out = [f'  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="{BG2}" stroke="{LINE}"/>']
-    x = 28
-    for i, (c, t) in enumerate(items):
-        out.append(f'  <circle cx="{x}" cy="32" r="4.5" fill="{c}" class="pulse" style="animation-delay:{i * .4:.1f}s"/>'
-                   f'<text x="{x + 12}" y="37" class="m" font-size="13" fill="{FG2}">{esc(t)}</text>')
-        x += 24 + int(len(t) * 13 * 0.62) + 28
-    out.append(f'  <text x="{W - 28}" y="37" class="m" font-size="13" fill="{MUTED}" text-anchor="end">built and run on kind <tspan class="blink" fill="{FG}">▍</tspan></text>')
-    return svg(W, H, "Status: all eleven services running on kind in infra-dev and product-dev", "\n".join(out))
+           f'  <text x="40" y="46" class="t" font-size="22" font-weight="800" fill="{FG}">Built with</text>']
+    for i, (name, color, items) in enumerate(groups):
+        x, y = 40 + (i % cols) * (bw + gap), top + (i // cols) * (bh + gap)
+        out.append(f'  <g><rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="12" fill="{PANEL}" stroke="{color}" stroke-opacity="0.35"/>'
+                   f'<rect x="{x}" y="{y + 13}" width="3" height="26" rx="1.5" fill="{color}"/>'
+                   f'<text x="{x + 20}" y="{y + 31}" class="m" font-size="12.5" font-weight="700" fill="{color}">{name}</text>'
+                   f'<text x="{x + 130}" y="{y + 31}" class="t" font-size="14" fill="{FG2}">{esc(items)}</text></g>')
+    return svg(W, H, "Built with: Java 25, Spring Boot 4, Node.js; React, TypeScript, Vite; PostgreSQL, Kafka, Flyway; Kubernetes, Kustomize, Strimzi; Jenkins, Nexus, GitHub Actions; OpenID Connect, ServiceNow, OpenAPI", "\n".join(out))
 
 
 def main():
@@ -357,14 +316,10 @@ def main():
         "section-2.svg": section("02", "Ship and watch it", "From release approval to the running pods and the Kafka cluster", "#c4314b"),
         "section-3.svg": section("03", "Events flow through", "A card-swipe pipeline on Kafka: validate, grant access, use what was approved", "#0077b6"),
         "section-4.svg": section("04", "Find and run it", "One page with every app on the cluster, and a console for the Docker engine under it", "#00809e"),
-        "section-5.svg": section("05", "More tools", "Smaller things built along the way", "#2f7a1c"),
         "stack.svg": stack(),
-        "footer.svg": footer(),
     }
     for p in PROJECTS:
         files[f"card-{p[0]}.svg"] = card(*p)
-    for t in TOOLS:
-        files[f"tool-{t[0]}.svg"] = tool(*t)
     for name, content in files.items():
         (OUT / name).write_text(content)
         print(f"{name:32} {len(content) // 1024:5} KiB")

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="512" viewBox="0 0 1280 512" role="img" aria-label="Tech stack: delivery, frontend, backend, data, platform and integrations">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="212" viewBox="0 0 1280 212" role="img" aria-label="Built with: Java 25, Spring Boot 4, Node.js; React, TypeScript, Vite; PostgreSQL, Kafka, Flyway; Kubernetes, Kustomize, Strimzi; Jenkins, Nexus, GitHub Actions; OpenID Connect, ServiceNow, OpenAPI">
   <defs>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
       <path d="M32 0H0V32" fill="none" stroke="#2e5cc7" stroke-opacity="0.07" stroke-width="1"/>
@@ -27,48 +27,13 @@
     }
     </style>
   </defs>
-  <rect width="1280" height="512" rx="18" fill="url(#bg)"/>
-  <rect width="1280" height="512" rx="18" fill="url(#grid)"/>
-  <text x="40" y="52" class="m" font-size="13" fill="#5a6380">// the stack, layer by layer</text>
-  <text x="40" y="82" class="t" font-size="26" font-weight="800" fill="#1f2335">What it is built with</text>
-  <g><rect x="40" y="112" width="1200" height="50" rx="12" fill="#ffffff" stroke="#2f7a1c" stroke-opacity="0.35"/><rect x="40" y="124" width="3" height="26" rx="1.5" fill="#2f7a1c"/><text x="62" y="143" class="m" font-size="13" font-weight="700" fill="#2f7a1c">delivery</text>
-  <g transform="translate(190 125)"><rect width="69" height="24" rx="12" fill="#2f7a1c" fill-opacity="0.12" stroke="#2f7a1c" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#2f7a1c">Jenkins</text></g>
-  <g transform="translate(267 125)"><rect width="176" height="24" rx="12" fill="#2f7a1c" fill-opacity="0.12" stroke="#2f7a1c" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#2f7a1c">Nexus (Maven + Docker)</text></g>
-  <g transform="translate(451 125)"><rect width="119" height="24" rx="12" fill="#2f7a1c" fill-opacity="0.12" stroke="#2f7a1c" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#2f7a1c">GitHub Actions</text></g>
-  <g transform="translate(578 125)"><rect width="191" height="24" rx="12" fill="#2f7a1c" fill-opacity="0.12" stroke="#2f7a1c" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#2f7a1c">release PRs + changelogs</text></g>
-  </g>
-  <g><rect x="50" y="174" width="1180" height="50" rx="12" fill="#ffffff" stroke="#0077b6" stroke-opacity="0.35"/><rect x="50" y="186" width="3" height="26" rx="1.5" fill="#0077b6"/><text x="72" y="205" class="m" font-size="13" font-weight="700" fill="#0077b6">frontend</text>
-  <g transform="translate(200 187)"><rect width="98" height="24" rx="12" fill="#0077b6" fill-opacity="0.12" stroke="#0077b6" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#0077b6">React 18/19</text></g>
-  <g transform="translate(306 187)"><rect width="91" height="24" rx="12" fill="#0077b6" fill-opacity="0.12" stroke="#0077b6" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#0077b6">TypeScript</text></g>
-  <g transform="translate(405 187)"><rect width="48" height="24" rx="12" fill="#0077b6" fill-opacity="0.12" stroke="#0077b6" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#0077b6">Vite</text></g>
-  <g transform="translate(461 187)"><rect width="119" height="24" rx="12" fill="#0077b6" fill-opacity="0.12" stroke="#0077b6" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#0077b6">TanStack Query</text></g>
-  <g transform="translate(588 187)"><rect width="155" height="24" rx="12" fill="#0077b6" fill-opacity="0.12" stroke="#0077b6" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#0077b6">dark + light themes</text></g>
-  </g>
-  <g><rect x="60" y="236" width="1160" height="50" rx="12" fill="#ffffff" stroke="#7847bd" stroke-opacity="0.35"/><rect x="60" y="248" width="3" height="26" rx="1.5" fill="#7847bd"/><text x="82" y="267" class="m" font-size="13" font-weight="700" fill="#7847bd">backend</text>
-  <g transform="translate(210 249)"><rect width="91" height="24" rx="12" fill="#7847bd" fill-opacity="0.12" stroke="#7847bd" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#7847bd">Java 21–25</text></g>
-  <g transform="translate(309 249)"><rect width="155" height="24" rx="12" fill="#7847bd" fill-opacity="0.12" stroke="#7847bd" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#7847bd">Spring Boot 3.5 / 4</text></g>
-  <g transform="translate(472 249)"><rect width="126" height="24" rx="12" fill="#7847bd" fill-opacity="0.12" stroke="#7847bd" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#7847bd">Spring Security</text></g>
-  <g transform="translate(606 249)"><rect width="212" height="24" rx="12" fill="#7847bd" fill-opacity="0.12" stroke="#7847bd" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#7847bd">Spring Authorization Server</text></g>
-  <g transform="translate(826 249)"><rect width="141" height="24" rx="12" fill="#7847bd" fill-opacity="0.12" stroke="#7847bd" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#7847bd">Node.js + Express</text></g>
-  </g>
-  <g><rect x="70" y="298" width="1140" height="50" rx="12" fill="#ffffff" stroke="#8a5a12" stroke-opacity="0.35"/><rect x="70" y="310" width="3" height="26" rx="1.5" fill="#8a5a12"/><text x="92" y="329" class="m" font-size="13" font-weight="700" fill="#8a5a12">data</text>
-  <g transform="translate(220 311)"><rect width="112" height="24" rx="12" fill="#8a5a12" fill-opacity="0.12" stroke="#8a5a12" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#8a5a12">PostgreSQL 17</text></g>
-  <g transform="translate(340 311)"><rect width="126" height="24" rx="12" fill="#8a5a12" fill-opacity="0.12" stroke="#8a5a12" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#8a5a12">Kafka 4 (KRaft)</text></g>
-  <g transform="translate(474 311)"><rect width="62" height="24" rx="12" fill="#8a5a12" fill-opacity="0.12" stroke="#8a5a12" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#8a5a12">Flyway</text></g>
-  <g transform="translate(544 311)"><rect width="119" height="24" rx="12" fill="#8a5a12" fill-opacity="0.12" stroke="#8a5a12" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#8a5a12">Testcontainers</text></g>
-  <g transform="translate(671 311)"><rect width="77" height="24" rx="12" fill="#8a5a12" fill-opacity="0.12" stroke="#8a5a12" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#8a5a12">HikariCP</text></g>
-  </g>
-  <g><rect x="80" y="360" width="1120" height="50" rx="12" fill="#ffffff" stroke="#2e5cc7" stroke-opacity="0.35"/><rect x="80" y="372" width="3" height="26" rx="1.5" fill="#2e5cc7"/><text x="102" y="391" class="m" font-size="13" font-weight="700" fill="#2e5cc7">platform</text>
-  <g transform="translate(230 373)"><rect width="148" height="24" rx="12" fill="#2e5cc7" fill-opacity="0.12" stroke="#2e5cc7" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#2e5cc7">Kubernetes on kind</text></g>
-  <g transform="translate(386 373)"><rect width="148" height="24" rx="12" fill="#2e5cc7" fill-opacity="0.12" stroke="#2e5cc7" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#2e5cc7">Kustomize overlays</text></g>
-  <g transform="translate(542 373)"><rect width="69" height="24" rx="12" fill="#2e5cc7" fill-opacity="0.12" stroke="#2e5cc7" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#2e5cc7">Strimzi</text></g>
-  <g transform="translate(619 373)"><rect width="126" height="24" rx="12" fill="#2e5cc7" fill-opacity="0.12" stroke="#2e5cc7" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#2e5cc7">native sidecars</text></g>
-  <g transform="translate(753 373)"><rect width="176" height="24" rx="12" fill="#2e5cc7" fill-opacity="0.12" stroke="#2e5cc7" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#2e5cc7">RBAC + NetworkPolicies</text></g>
-  </g>
-  <g><rect x="90" y="422" width="1100" height="50" rx="12" fill="#ffffff" stroke="#c4314b" stroke-opacity="0.35"/><rect x="90" y="434" width="3" height="26" rx="1.5" fill="#c4314b"/><text x="112" y="453" class="m" font-size="13" font-weight="700" fill="#c4314b">integrations</text>
-  <g transform="translate(240 435)"><rect width="169" height="24" rx="12" fill="#c4314b" fill-opacity="0.12" stroke="#c4314b" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#c4314b">ServiceNow Change API</text></g>
-  <g transform="translate(417 435)"><rect width="119" height="24" rx="12" fill="#c4314b" fill-opacity="0.12" stroke="#c4314b" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#c4314b">Kubernetes API</text></g>
-  <g transform="translate(544 435)"><rect width="119" height="24" rx="12" fill="#c4314b" fill-opacity="0.12" stroke="#c4314b" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#c4314b">OpenID Connect</text></g>
-  <g transform="translate(671 435)"><rect width="69" height="24" rx="12" fill="#c4314b" fill-opacity="0.12" stroke="#c4314b" stroke-opacity="0.45"/><text x="10" y="16.1" class="m" font-size="11.5" fill="#c4314b">OpenAPI</text></g>
-  </g>
+  <rect width="1280" height="212" rx="18" fill="url(#bg)"/>
+  <rect width="1280" height="212" rx="18" fill="url(#grid)"/>
+  <text x="40" y="46" class="t" font-size="22" font-weight="800" fill="#1f2335">Built with</text>
+  <g><rect x="40" y="68" width="392" height="52" rx="12" fill="#ffffff" stroke="#7847bd" stroke-opacity="0.35"/><rect x="40" y="81" width="3" height="26" rx="1.5" fill="#7847bd"/><text x="60" y="99" class="m" font-size="12.5" font-weight="700" fill="#7847bd">backend</text><text x="170" y="99" class="t" font-size="14" fill="#3b4261">Java 25 · Spring Boot 4 · Node.js</text></g>
+  <g><rect x="444" y="68" width="392" height="52" rx="12" fill="#ffffff" stroke="#0077b6" stroke-opacity="0.35"/><rect x="444" y="81" width="3" height="26" rx="1.5" fill="#0077b6"/><text x="464" y="99" class="m" font-size="12.5" font-weight="700" fill="#0077b6">frontend</text><text x="574" y="99" class="t" font-size="14" fill="#3b4261">React · TypeScript · Vite</text></g>
+  <g><rect x="848" y="68" width="392" height="52" rx="12" fill="#ffffff" stroke="#8a5a12" stroke-opacity="0.35"/><rect x="848" y="81" width="3" height="26" rx="1.5" fill="#8a5a12"/><text x="868" y="99" class="m" font-size="12.5" font-weight="700" fill="#8a5a12">data</text><text x="978" y="99" class="t" font-size="14" fill="#3b4261">PostgreSQL · Kafka · Flyway</text></g>
+  <g><rect x="40" y="132" width="392" height="52" rx="12" fill="#ffffff" stroke="#2e5cc7" stroke-opacity="0.35"/><rect x="40" y="145" width="3" height="26" rx="1.5" fill="#2e5cc7"/><text x="60" y="163" class="m" font-size="12.5" font-weight="700" fill="#2e5cc7">platform</text><text x="170" y="163" class="t" font-size="14" fill="#3b4261">Kubernetes · Kustomize · Strimzi</text></g>
+  <g><rect x="444" y="132" width="392" height="52" rx="12" fill="#ffffff" stroke="#2f7a1c" stroke-opacity="0.35"/><rect x="444" y="145" width="3" height="26" rx="1.5" fill="#2f7a1c"/><text x="464" y="163" class="m" font-size="12.5" font-weight="700" fill="#2f7a1c">delivery</text><text x="574" y="163" class="t" font-size="14" fill="#3b4261">Jenkins · Nexus · GitHub Actions</text></g>
+  <g><rect x="848" y="132" width="392" height="52" rx="12" fill="#ffffff" stroke="#c4314b" stroke-opacity="0.35"/><rect x="848" y="145" width="3" height="26" rx="1.5" fill="#c4314b"/><text x="868" y="163" class="m" font-size="12.5" font-weight="700" fill="#c4314b">integrations</text><text x="978" y="163" class="t" font-size="14" fill="#3b4261">OIDC · ServiceNow · OpenAPI</text></g>
 </svg>
