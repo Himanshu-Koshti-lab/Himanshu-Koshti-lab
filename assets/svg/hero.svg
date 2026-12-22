@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-label="Senior Software Engineer at IntraEdge: Java and Spring Boot developer with 7+ years of experience building scalable backends. Beside it, the internal developer platform: eleven services on one kind cluster, listed like kubectl output">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-label="Himanshu Koshti, Senior Software Engineer at IntraEdge: Java and Spring Boot developer with 7+ years of experience building scalable backends. Beside it, the internal developer platform: ten apps and Kafka on one kind cluster, listed like kubectl output">
   <defs>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
       <path d="M32 0H0V32" fill="none" stroke="#2e5cc7" stroke-opacity="0.07" stroke-width="1"/>
@@ -29,15 +29,15 @@
   </defs>
   <rect width="1280" height="440" rx="18" fill="url(#bg)"/>
   <rect width="1280" height="440" rx="18" fill="url(#grid)"/>
-  <text x="56" y="80" class="m" font-size="14" fill="#5a6380"><tspan fill="#2f7a1c">$</tspan> whoami</text>
-  <text x="56" y="132" class="t" font-size="40" font-weight="800" fill="url(#accent)">Senior Software Engineer</text>
-  <text x="56" y="180" class="t" font-size="40" font-weight="800" fill="#1f2335"><tspan fill="#7847bd">@</tspan> IntraEdge</text>
-  <text x="56" y="222" class="t" font-size="18" fill="#3b4261">Java &amp; Spring Boot developer with 7+ years of</text>
-  <text x="56" y="248" class="t" font-size="18" fill="#3b4261">experience building scalable backends. On the right:</text>
-  <text x="56" y="274" class="t" font-size="18" fill="#3b4261">the developer platform I built and run on kind.</text>
+  <text x="56" y="68" class="m" font-size="14" fill="#5a6380"><tspan fill="#2f7a1c">$</tspan> whoami</text>
+  <text x="56" y="120" class="t" font-size="44" font-weight="800" fill="url(#accent)">Himanshu Koshti</text>
+  <text x="56" y="158" class="t" font-size="21" font-weight="700" fill="#1f2335">Senior Software Engineer <tspan fill="#7847bd">@</tspan> IntraEdge</text>
+  <text x="56" y="204" class="t" font-size="18" fill="#3b4261">Java &amp; Spring Boot developer with 7+ years of</text>
+  <text x="56" y="230" class="t" font-size="18" fill="#3b4261">experience building scalable backends. On the right:</text>
+  <text x="56" y="256" class="t" font-size="18" fill="#3b4261">the developer platform I built and run on kind.</text>
   <g transform="translate(56 312)"><rect width="120" height="64" rx="12" fill="#ffffff" stroke="#d0d7e2"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#1f2335">7+</text><text x="14" y="52" class="m" font-size="12" fill="#5a6380">years</text></g>
   <g transform="translate(188 312)"><rect width="120" height="64" rx="12" fill="#ffffff" stroke="#d0d7e2"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#1f2335">Java</text><text x="14" y="52" class="m" font-size="12" fill="#5a6380">Spring Boot</text></g>
-  <g transform="translate(320 312)"><rect width="120" height="64" rx="12" fill="#ffffff" stroke="#d0d7e2"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#1f2335">11</text><text x="14" y="52" class="m" font-size="12" fill="#5a6380">services</text></g>
+  <g transform="translate(320 312)"><rect width="120" height="64" rx="12" fill="#ffffff" stroke="#d0d7e2"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#1f2335">10</text><text x="14" y="52" class="m" font-size="12" fill="#5a6380">cluster apps</text></g>
   <g transform="translate(452 312)"><rect width="120" height="64" rx="12" fill="#ffffff" stroke="#d0d7e2"/><text x="14" y="32" class="m" font-size="24" font-weight="700" fill="#1f2335">1</text><text x="14" y="52" class="m" font-size="12" fill="#5a6380">kind cluster</text></g>
   <g transform="translate(610 32)">
     <rect width="630" height="384" rx="12" fill="#ffffff" stroke="#d0d7e2"/>
