@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the profile README's light and dark SVG panels into assets/svg/.
+"""Draws the profile README's light SVG panels into assets/svg/.
 
 Run from the repo root: python3 scripts/render_svgs.py (uses ImageMagick's `magick`
 if available, otherwise falls back to Pillow to resize screenshots). GitHub shows
@@ -41,38 +41,6 @@ THEMES = {
         "zone_infra": "#7847bd",
         "zone_fill_opacity": "0.04",
         "colors": {},
-    },
-    "dark": {
-        "out": OUT / "dark",
-        "bg": "#0d1117",
-        "bg2": "#161b22",
-        "bg3": "#1c2432",
-        "panel": "#161b22",
-        "line": "#30363d",
-        "fg": "#e6edf3",
-        "fg2": "#c9d1d9",
-        "muted": "#8b949e",
-        "ok": "#3fb950",
-        "grid": "#58a6ff",
-        "grid_opacity": "0.07",
-        "accent": ("#58a6ff", "#bc8cff", "#3fb950"),
-        "zone_product": "#58a6ff",
-        "zone_infra": "#d2a8ff",
-        "zone_fill_opacity": "0.06",
-        "colors": {
-            "#2e5cc7": "#6cb6ff",
-            "#8a5a12": "#e3b341",
-            "#0f7a66": "#39c5cf",
-            "#0f7686": "#56d4dd",
-            "#c4314b": "#ff7b72",
-            "#7847bd": "#d2a8ff",
-            "#0077b6": "#58a6ff",
-            "#ad5700": "#ffa657",
-            "#4a7a12": "#7ee787",
-            "#00809e": "#56d4dd",
-            "#00728f": "#79c0ff",
-            "#2f7a1c": "#56d364",
-        },
     },
 }
 
@@ -362,7 +330,6 @@ def card(theme, key, name, repo, raw_color, ns, desc, stack_items):
     W, H = 420, 452
     lines = textwrap.wrap(desc, 52)
     assert len(lines) <= 3, (name, lines)
-    is_dark = theme is THEMES["dark"]
     out = [f'  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="16" fill="{theme["bg2"]}" stroke="{theme["line"]}"/>',
            f'  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="16" fill="url(#grid)"/>',
            f'  <rect x="24" y="0.5" width="72" height="3" rx="1.5" fill="{color}"/>',
@@ -378,7 +345,7 @@ def card(theme, key, name, repo, raw_color, ns, desc, stack_items):
     for s in stack_items:
         w, g = chip(
             x, 412, s, color, size=11, pad=9, h=22,
-            fill_opacity=0.14 if is_dark else 0.12,
+            fill_opacity=0.12,
             stroke_opacity=0.45,
         )
         out.append("  " + g)
