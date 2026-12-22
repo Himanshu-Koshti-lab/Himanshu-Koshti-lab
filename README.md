@@ -52,7 +52,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/svg/stack.svg" width="100%" alt="Built with: Java 25, Spring Boot 4, Node.js; React, TypeScript, Vite; PostgreSQL, Kafka, Flyway; Kubernetes, Kustomize, Strimzi; Jenkins, Nexus, GitHub Actions; OpenID Connect, ServiceNow, OpenAPI" />
+  <img src="assets/svg/stack.svg" width="100%" alt="Built with: Java 25, Spring Boot 4, Node.js; React, TypeScript, Vite; PostgreSQL, Kafka, Flyway; Kubernetes, Kustomize, Strimzi; Jenkins, Nexus, GitHub Actions; OIDC, ServiceNow, OpenAPI" />
 </p>
 
 <p align="center">

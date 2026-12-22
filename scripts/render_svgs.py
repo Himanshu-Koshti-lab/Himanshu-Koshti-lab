@@ -304,7 +304,7 @@ def stack():
                    f'<rect x="{x}" y="{y + 13}" width="3" height="26" rx="1.5" fill="{color}"/>'
                    f'<text x="{x + 20}" y="{y + 31}" class="m" font-size="12.5" font-weight="700" fill="{color}">{name}</text>'
                    f'<text x="{x + 130}" y="{y + 31}" class="t" font-size="14" fill="{FG2}">{esc(items)}</text></g>')
-    return svg(W, H, "Built with: Java 25, Spring Boot 4, Node.js; React, TypeScript, Vite; PostgreSQL, Kafka, Flyway; Kubernetes, Kustomize, Strimzi; Jenkins, Nexus, GitHub Actions; OpenID Connect, ServiceNow, OpenAPI", "\n".join(out))
+    return svg(W, H, "Built with: Java 25, Spring Boot 4, Node.js; React, TypeScript, Vite; PostgreSQL, Kafka, Flyway; Kubernetes, Kustomize, Strimzi; Jenkins, Nexus, GitHub Actions; OIDC, ServiceNow, OpenAPI", "\n".join(out))
 
 
 def main():
