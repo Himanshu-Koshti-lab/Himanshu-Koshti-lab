@@ -66,7 +66,7 @@ PROJECTS = [
      "Postgres as a Service. Register an app and it gets its own database; a sidecar puts the credentials in its Secret.",
      ["Spring Boot 4", "React 19", "PostgreSQL"]),
     ("vault-manager", "Vault Manager", "vault-manager", "#8a5a12", "infra-dev · secrets",
-     "Write-only, encrypted secrets per app and environment, read at startup with credentials scoped to that app.",
+     "Write-only, encrypted secrets per app and environment. Pods read theirs with their Kubernetes identity, no stored keys.",
      ["Spring Security", "React 19"]),
     ("heimdall", "Heimdall", "heimdall", "#0f7a66", "infra-dev · sign-in",
      "“Sign in with Heimdall”: an OpenID Connect provider with an account chooser, consent per scope and a Playground.",
@@ -75,7 +75,7 @@ PROJECTS = [
      "A page for every release: schedule, rollback plan, test evidence and a ServiceNow change with two approvals.",
      ["Node.js", "React", "ServiceNow"]),
     ("red-skull", "Red Skull", "red-skull", "#c4314b", "infra-dev · kubernetes",
-     "A Kubernetes console: apps, pods, live logs, scale and restart, and a dependency map with blast radius.",
+     "A Kubernetes console on a live dependency map: blast radius, pods, logs, scale, restart and rollback.",
      ["Spring Boot 4", "K8s API", "React 19"]),
     ("hawkeye", "Hawkeye", "hawkeye", "#7847bd", "infra-dev · kafka",
      "A Kafka console. Live flow follows records from producers to consumers; Generate Events writes test traffic.",
@@ -93,8 +93,14 @@ PROJECTS = [
      "The front door: a card for every app of the suite, with the version and state read live from Kubernetes.",
      ["Spring Boot 4", "K8s API", "React 19"]),
     ("vision", "Vision", "vision", "#00728f", "localhost · docker",
-     "A Docker Desktop-style console: containers grouped by compose project, logs, stats, images, volumes, networks.",
+     "A Docker Desktop-style console: compose projects, logs, stats, images, volumes. Also a desktop app on Linux.",
      ["Node.js", "Docker API", "React 19"]),
+    ("docktree", "Docktree", "docktree", "#0f7a66", "omarchy · docker + pods",
+     "A treemap of what Docker containers and Kubernetes pods use, with pod port forwards and a bar widget.",
+     ["C++", "Qt Quick", "Omarchy"]),
+    ("resource-monitor", "Resource Monitor", "omarchy-resource-monitor", "#2e5cc7", "omarchy · system",
+     "A Task Manager for the Omarchy bar: processes, CPU, memory, GPUs, disks and network, all from the keyboard.",
+     ["QML", "Python", "Omarchy"]),
 ]
 
 _SHOT_CACHE = {}
@@ -359,7 +365,7 @@ def stack(theme):
     W = 1280
     groups = [
         ("backend", "#7847bd", "Java 25 · Spring Boot 4 · Node.js"),
-        ("frontend", "#0077b6", "React · TypeScript · Vite"),
+        ("frontend", "#0077b6", "React · TypeScript · Vite · Qt"),
         ("data", "#8a5a12", "PostgreSQL · Kafka · Flyway"),
         ("platform", "#2e5cc7", "Kubernetes · Kustomize · Strimzi"),
         ("delivery", "#2f7a1c", "Jenkins · Nexus · GitHub Actions"),
@@ -376,7 +382,7 @@ def stack(theme):
                    f'<rect x="{x}" y="{y + 13}" width="3" height="26" rx="1.5" fill="{color}"/>'
                    f'<text x="{x + 20}" y="{y + 31}" class="m" font-size="12.5" font-weight="700" fill="{color}">{name}</text>'
                    f'<text x="{x + 130}" y="{y + 31}" class="t" font-size="14" fill="{theme["fg2"]}">{esc(items)}</text></g>')
-    return svg(theme, W, H, "Built with: Java 25, Spring Boot 4, Node.js; React, TypeScript, Vite; PostgreSQL, Kafka, Flyway; Kubernetes, Kustomize, Strimzi; Jenkins, Nexus, GitHub Actions; OIDC, ServiceNow, OpenAPI", "\n".join(out))
+    return svg(theme, W, H, "Built with: Java 25, Spring Boot 4, Node.js; React, TypeScript, Vite, Qt; PostgreSQL, Kafka, Flyway; Kubernetes, Kustomize, Strimzi; Jenkins, Nexus, GitHub Actions; OIDC, ServiceNow, OpenAPI", "\n".join(out))
 
 
 def render_theme(name, theme):
@@ -389,6 +395,7 @@ def render_theme(name, theme):
         "section-2.svg": section(theme, "02", "Ship and watch it", "From release approval to the running pods and the Kafka cluster", "#c4314b"),
         "section-3.svg": section(theme, "03", "Events flow through", "A card-swipe pipeline on Kafka: validate, grant access, use what was approved", "#0077b6"),
         "section-4.svg": section(theme, "04", "Find and run it", "One page with every app on the cluster, and a console for the Docker engine under it", "#00809e"),
+        "section-5.svg": section(theme, "05", "On the desktop", "Two tools for Omarchy Linux, both listed on its plugin marketplace", "#7847bd"),
         "stack.svg": stack(theme),
     }
     for p in PROJECTS:
