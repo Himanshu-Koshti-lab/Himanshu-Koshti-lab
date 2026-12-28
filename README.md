@@ -1,121 +1,77 @@
 <p align="center">
-  <img src="assets/svg/hero.svg" width="100%" alt="Himanshu Koshti, Senior Software Engineer @ IntraEdge: Java and Spring Boot developer with 7+ years of experience building scalable backends, next to the platform's ten apps and Kafka listed like kubectl output" />
+  <img src="assets/svg/cover.svg" width="828" alt="Himanshu Koshti, Senior Software Engineer at IntraEdge" />
 </p>
 
 <p align="center">
-  <b>Himanshu Koshti</b> · Senior Software Engineer @ IntraEdge ·
-  <a href="https://github.com/Himanshu-Koshti-lab/platform-docs">Start here: platform-docs</a> ·
-  <a href="https://github.com/Himanshu-Koshti-lab/bifrost">Bifrost</a> ·
-  <a href="https://github.com/Himanshu-Koshti-lab/red-skull">Red Skull</a> ·
-  <a href="https://github.com/Himanshu-Koshti-lab/heimdall">Heimdall</a>
+  <b>Himanshu Koshti</b> · Senior Software Engineer @ IntraEdge<br />
+  Every panel below is a door. Click one to open the project.
 </p>
 
 <p align="center">
-  <img src="assets/svg/map.svg" width="100%" alt="Platform map: EDS, ERS and Falcon in product-dev; PGaas, Vault Manager, Heimdall, RPaaS, Red Skull, Hawkeye, Bifrost and Kafka in infra-dev; card swipes flow from EDS through Kafka to Falcon" />
+  <a href="https://github.com/Himanshu-Koshti-lab/DepGuard"><img src="assets/svg/splash-depguard.svg" width="828" alt="DEPGUARD: Paste a pom.xml or a Gradle build. See every jar it drags in, on one map, with the known vulnerabilities. Then press Fix everything." /></a>
+  <img src="assets/svg/chapter-squad.svg" width="828" alt="THE BACKEND SQUAD: Six tools other apps lean on" />
+  <a href="https://github.com/Himanshu-Koshti-lab/heimdall"><img src="assets/svg/card-heimdall.svg" width="412" alt="HEIMDALL: One login for every app. An OpenID Connect provider with consent for each scope." /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/vault-manager"><img src="assets/svg/card-vault-manager.svg" width="412" alt="VAULT MANAGER: Secrets go in encrypted and only the app gets them back. Admins can't peek." /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/PGaas"><img src="assets/svg/card-pgaas.svg" width="412" alt="PGAAS: Register an app and it gets its own Postgres database, watched live." /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/hawkeye"><img src="assets/svg/card-hawkeye.svg" width="412" alt="HAWKEYE: A Kafka console where you can see each record fly from producer to consumer." /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/RPaaS"><img src="assets/svg/card-rpaas.svg" width="412" alt="RPAAS: A page for every release: its plan, its proof, its rollback, its two approvals." /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/bifrost"><img src="assets/svg/card-bifrost.svg" width="412" alt="BIFROST: The bridge to all of them: one page with every app, its version and its state." /></a>
 </p>
 
 <p align="center">
-  <img src="assets/svg/section-1.svg" width="100%" alt="01 Set up an app: a database, its secrets and a sign-in page" />
-</p>
-<p align="center">
-  <a href="https://github.com/Himanshu-Koshti-lab/PGaas"><img src="assets/svg/card-pgaas.svg" width="32%" alt="PGaas: Postgres as a Service. Register an app and it gets its own database; a sidecar puts the credentials in its Secret." /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/vault-manager"><img src="assets/svg/card-vault-manager.svg" width="32%" alt="Vault Manager: Write-only, encrypted secrets per app and environment. Pods read theirs with their Kubernetes identity, no stored keys." /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/heimdall"><img src="assets/svg/card-heimdall.svg" width="32%" alt="Heimdall: “Sign in with Heimdall”: an OpenID Connect provider with an account chooser, consent per scope and a Playground." /></a>
-</p>
-<p align="center">
-  <a href="https://github.com/Himanshu-Koshti-lab/PGaas/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/PGaas?label=PGaas&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest PGaas release" /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/vault-manager/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/vault-manager?label=Vault%20Manager&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest Vault Manager release" /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/heimdall/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/heimdall?label=Heimdall&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest Heimdall release" /></a>
+  <img src="assets/svg/chapter-chase.svg" width="828" alt="THE CARD SWIPE CHASE: One swipe, four panels" />
+  <a href="https://github.com/Himanshu-Koshti-lab/hawkeye"><img src="assets/svg/scene-swipe.svg" width="412" alt="HAWKEYE: A card is swiped. Hawkeye fires the event into Kafka and watches it fly." /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/event-data-service"><img src="assets/svg/scene-eds.svg" width="412" alt="EDS: EDS checks the number, duplicates, expiry and limits. Bad swipes stop here." /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/event-register-service"><img src="assets/svg/scene-ers.svg" width="412" alt="ERS: An app asks for an event. ERS hands over the approved fields and nothing else." /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/falcon"><img src="assets/svg/scene-falcon.svg" width="412" alt="FALCON: Falcon masks the card, adds up the spending and shows where the money went." /></a>
 </p>
 
 <p align="center">
-  <img src="assets/svg/section-2.svg" width="100%" alt="02 Ship and watch it: from release approval to the running pods and the Kafka cluster" />
-</p>
-<p align="center">
-  <a href="https://github.com/Himanshu-Koshti-lab/RPaaS"><img src="assets/svg/card-rpaas.svg" width="32%" alt="RPaaS: A page for every release: schedule, rollback plan, test evidence and a ServiceNow change with two approvals." /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/red-skull"><img src="assets/svg/card-red-skull.svg" width="32%" alt="Red Skull: A Kubernetes console on a live dependency map: blast radius, pods, logs, scale, restart and rollback." /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/hawkeye"><img src="assets/svg/card-hawkeye.svg" width="32%" alt="Hawkeye: A Kafka console. Live flow follows records from producers to consumers; Generate Events writes test traffic." /></a>
-</p>
-<p align="center">
-  <a href="https://github.com/Himanshu-Koshti-lab/RPaaS/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/RPaaS?label=RPaaS&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest RPaaS release" /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/red-skull/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/red-skull?label=Red%20Skull&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest Red Skull release" /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/hawkeye/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/hawkeye?label=Hawkeye&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest Hawkeye release" /></a>
+  <img src="assets/svg/chapter-hours.svg" width="828" alt="AFTER HOURS: Built for fun, on Linux and Android" />
+  <a href="https://github.com/Himanshu-Koshti-lab/pixflow"><img src="assets/svg/splash-pixflow.svg" width="828" alt="PIXFLOW: Move the pointer and it sheds pixels that swirl like ink in water. A real fluid simulation, up to two million pixels on the GPU." /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/pro10"><img src="assets/svg/card-pro10.svg" width="412" alt="PRO10 CAMERA: One tap sets the camera, adds the look and takes the photo. Five filters." /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/DoomLauncher"><img src="assets/svg/card-doomlauncher.svg" width="412" alt="DOOMLAUNCHER: A home screen of big, loud tiles for Android, in the style of Windows 8." /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/gittree"><img src="assets/svg/card-gittree.svg" width="412" alt="GITTREE: Any repository's commits as a tree. Click one to see who, when and why." /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/docktree"><img src="assets/svg/card-docktree.svg" width="412" alt="DOCKTREE: What your Docker containers use, as a treemap: the bigger, the hungrier." /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/omarchy-resource-monitor"><img src="assets/svg/card-resource-monitor.svg" width="412" alt="RESOURCE MONITOR: A task manager in the Omarchy bar: processes, CPU, memory, GPUs, disks." /></a>
+  <a href="https://github.com/Himanshu-Koshti-lab/vision"><img src="assets/svg/card-vision.svg" width="412" alt="VISION: A Docker desktop: logs, stats, images and volumes, in a browser or a window." /></a>
 </p>
 
 <p align="center">
-  <img src="assets/svg/section-3.svg" width="100%" alt="03 Events flow through: a card-swipe pipeline on Kafka" />
-</p>
-<p align="center">
-  <a href="https://github.com/Himanshu-Koshti-lab/event-data-service"><img src="assets/svg/card-eds.svg" width="32%" alt="EDS: Checks every card swipe (Luhn, duplicates, expiry, limits) and publishes the approved ones to Kafka." /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/event-register-service"><img src="assets/svg/card-ers.svg" width="32%" alt="ERS: Apps ask for an event with only the fields they need; an admin approves and the app gets access." /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/falcon"><img src="assets/svg/card-falcon.svg" width="32%" alt="Falcon: Reads the approved swipes, masks card data and shows spending by category, card and merchant. Signs in with Heimdall." /></a>
-</p>
-<p align="center">
-  <a href="https://github.com/Himanshu-Koshti-lab/event-data-service/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/event-data-service?label=EDS&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest EDS release" /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/event-register-service/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/event-register-service?label=ERS&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest ERS release" /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/falcon/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/falcon?label=Falcon&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest Falcon release" /></a>
-</p>
-
-<p align="center">
-  <img src="assets/svg/section-4.svg" width="100%" alt="04 Find and run it: one page with every app on the cluster, and a console for the Docker engine under it" />
-</p>
-<p align="center">
-  <a href="https://github.com/Himanshu-Koshti-lab/bifrost"><img src="assets/svg/card-bifrost.svg" width="32%" alt="Bifrost: The front door: a card for every app of the suite, with the version and state read live from Kubernetes." /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/vision"><img src="assets/svg/card-vision.svg" width="32%" alt="Vision: A Docker Desktop-style console: compose projects, logs, stats, images, volumes. Also a desktop app on Linux." /></a>
-</p>
-<p align="center">
-  <a href="https://github.com/Himanshu-Koshti-lab/bifrost/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/bifrost?label=Bifrost&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest Bifrost release" /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/vision/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/vision?label=Vision&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest Vision release" /></a>
-</p>
-
-<p align="center">
-  <img src="assets/svg/section-5.svg" width="100%" alt="05 On the desktop: two tools for Omarchy Linux, both listed on its plugin marketplace" />
-</p>
-<p align="center">
-  <a href="https://github.com/Himanshu-Koshti-lab/docktree"><img src="assets/svg/card-docktree.svg" width="32%" alt="Docktree: A treemap of what Docker containers and Kubernetes pods use, with pod port forwards and a bar widget." /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/omarchy-resource-monitor"><img src="assets/svg/card-resource-monitor.svg" width="32%" alt="Resource Monitor: A Task Manager for the Omarchy bar: processes, CPU, memory, GPUs, disks and network, all from the keyboard." /></a>
-</p>
-<p align="center">
-  <a href="https://github.com/Himanshu-Koshti-lab/docktree/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/docktree?label=Docktree&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest Docktree release" /></a>
-  <a href="https://github.com/Himanshu-Koshti-lab/omarchy-resource-monitor/releases/latest"><img src="https://img.shields.io/github/v/release/Himanshu-Koshti-lab/omarchy-resource-monitor?label=Resource%20Monitor&color=0077b6&labelColor=3b4261&style=for-the-badge" alt="Latest Resource Monitor release" /></a>
-</p>
-
-<p align="center">
-  <img src="assets/svg/stack.svg" width="100%" alt="Built with: Java 25, Spring Boot 4, Node.js; React, TypeScript, Vite, Qt; PostgreSQL, Kafka, Flyway; Kubernetes, Kustomize, Strimzi; Jenkins, Nexus, GitHub Actions; OIDC, ServiceNow, OpenAPI" />
-</p>
-
-<p align="center">
-  <b>Also in the lab:</b>
-  <a href="https://github.com/Himanshu-Koshti-lab/platform-docs">platform-docs</a> (integration guide) ·
-  <a href="https://github.com/Himanshu-Koshti-lab/monitoring-infrastructure">monitoring-infrastructure</a> (Prometheus, Grafana &amp; Loki) ·
-  <a href="https://github.com/Himanshu-Koshti-lab/ultron">ultron</a> (Jenkins + Nexus delivery lab) ·
-  <a href="https://github.com/Himanshu-Koshti-lab/k8s-learning">k8s-learning</a> (Kubernetes notes)
+  <img src="assets/svg/powers.svg" width="828" alt="Powers: Backend: Java, Spring Boot, Node.js, Express; Data: PostgreSQL, Kafka, Flyway; Frontend: React, TypeScript, Vite; Security: OAuth 2.1, OpenID Connect; Desktop + Mobile: C++, Qt Quick, Android; Delivery: Docker, Jenkins, Nexus, GitHub Actions" />
 </p>
 
 <details>
-<summary><b>Browse all projects as text</b> (mobile &amp; search friendly)</summary>
+<summary><b>The index: every project as text, with its latest release</b></summary>
 
-| Service | Scope | What it does | Stack |
+| Project | What it does | Made with | Release |
 | --- | --- | --- | --- |
-| [PGaas](https://github.com/Himanshu-Koshti-lab/PGaas) | `infra-dev` | Postgres as a Service; registers apps, provisions databases, delivers credentials to a Secret via sidecar | Spring Boot 4, React 19, PostgreSQL |
-| [Vault Manager](https://github.com/Himanshu-Koshti-lab/vault-manager) | `infra-dev` | Write-only, encrypted secrets per app and environment; pods read theirs with their Kubernetes identity | Spring Security, React 19 |
-| [Heimdall](https://github.com/Himanshu-Koshti-lab/heimdall) | `infra-dev` | OpenID Connect identity provider ("Sign in with Heimdall") with account chooser, scope consent, and Playground | Spring Auth Server, OIDC, React 19 |
-| [RPaaS](https://github.com/Himanshu-Koshti-lab/RPaaS) | `infra-dev` | Release page with schedule, rollback plan, test evidence, and a ServiceNow RFC with two approvals | Node.js, React, ServiceNow |
-| [Red Skull](https://github.com/Himanshu-Koshti-lab/red-skull) | `infra-dev` | Kubernetes console on a live dependency map with blast radius, pods, logs, scale, restart, and rollback | Spring Boot 4, K8s API, React 19 |
-| [Hawkeye](https://github.com/Himanshu-Koshti-lab/hawkeye) | `infra-dev` | Kafka console with live record flow and synthetic event generation | Spring Boot 4, Kafka 4, React 19 |
-| [EDS](https://github.com/Himanshu-Koshti-lab/event-data-service) | `product-dev` | Validates card swipes (Luhn, duplicates, expiry, limits) and publishes approved events to Kafka | Spring Kafka, PostgreSQL, React 19 |
-| [ERS](https://github.com/Himanshu-Koshti-lab/event-register-service) | `product-dev` | Event access registry where apps request specific event fields for admin approval | Spring Boot 4, Spring Kafka |
-| [Falcon](https://github.com/Himanshu-Koshti-lab/falcon) | `product-dev` | Consumes approved swipes, masks sensitive fields, and shows spending dashboards (signs in with Heimdall) | Node.js, KafkaJS, OIDC |
-| [Bifrost](https://github.com/Himanshu-Koshti-lab/bifrost) | `infra-dev` | Portal listing every app in the suite with live version and status read from Kubernetes | Spring Boot 4, K8s API, React 19 |
-| [Vision](https://github.com/Himanshu-Koshti-lab/vision) | `localhost` | Docker Desktop-style console: compose projects, logs, stats, images, volumes, and networks; also a Linux desktop app | Node.js, Docker API, React 19 |
-| [Docktree](https://github.com/Himanshu-Koshti-lab/docktree) | desktop | Treemap of what Docker containers and Kubernetes pods use, with pod port forwards and an Omarchy bar widget | C++, Qt Quick |
-| [Resource Monitor](https://github.com/Himanshu-Koshti-lab/omarchy-resource-monitor) | desktop | Task Manager for the Omarchy bar: processes, CPU, memory, GPUs, disks, and network | QML, Python |
-| [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) | docs | End-to-end guide for onboarding Spring Boot and Node.js apps onto the platform | Markdown, Architecture |
-| [monitoring-infrastructure](https://github.com/Himanshu-Koshti-lab/monitoring-infrastructure) | infra | Metrics, logs, and dashboards stack with Java and Node.js guides | Prometheus, Grafana, Loki |
-| [ultron](https://github.com/Himanshu-Koshti-lab/ultron) | delivery | Local CI/CD lab: build Spring Boot services, publish JARs and images to Nexus, verify | Jenkins, Nexus, Shell |
+| [DepGuard](https://github.com/Himanshu-Koshti-lab/DepGuard) | Every jar a Maven or Gradle build brings in, on one map, with known vulnerabilities and their fixes | Java, React | [![Latest release of DepGuard](https://img.shields.io/github/v/release/Himanshu-Koshti-lab/DepGuard?label=&color=e8262a&style=flat-square)](https://github.com/Himanshu-Koshti-lab/DepGuard/releases/latest) |
+| [Heimdall](https://github.com/Himanshu-Koshti-lab/heimdall) | OpenID Connect identity provider: “Sign in with Heimdall”, with consent for each scope | Java, React | [![Latest release of Heimdall](https://img.shields.io/github/v/release/Himanshu-Koshti-lab/heimdall?label=&color=e8262a&style=flat-square)](https://github.com/Himanshu-Koshti-lab/heimdall/releases/latest) |
+| [Vault Manager](https://github.com/Himanshu-Koshti-lab/vault-manager) | Encrypted, write-only secrets for each app and environment | Java, React | [![Latest release of Vault Manager](https://img.shields.io/github/v/release/Himanshu-Koshti-lab/vault-manager?label=&color=e8262a&style=flat-square)](https://github.com/Himanshu-Koshti-lab/vault-manager/releases/latest) |
+| [PGaas](https://github.com/Himanshu-Koshti-lab/PGaas) | Postgres as a Service: register an app, get a database, watch it live | Java, React | [![Latest release of PGaas](https://img.shields.io/github/v/release/Himanshu-Koshti-lab/PGaas?label=&color=e8262a&style=flat-square)](https://github.com/Himanshu-Koshti-lab/PGaas/releases/latest) |
+| [Hawkeye](https://github.com/Himanshu-Koshti-lab/hawkeye) | Kafka console with a live view of records on their way from producer to consumer | Java, React | [![Latest release of Hawkeye](https://img.shields.io/github/v/release/Himanshu-Koshti-lab/hawkeye?label=&color=e8262a&style=flat-square)](https://github.com/Himanshu-Koshti-lab/hawkeye/releases/latest) |
+| [RPaaS](https://github.com/Himanshu-Koshti-lab/RPaaS) | A page for every release: schedule, rollback plan, test evidence and a ServiceNow change | Node.js, React | [![Latest release of RPaaS](https://img.shields.io/github/v/release/Himanshu-Koshti-lab/RPaaS?label=&color=e8262a&style=flat-square)](https://github.com/Himanshu-Koshti-lab/RPaaS/releases/latest) |
+| [Bifrost](https://github.com/Himanshu-Koshti-lab/bifrost) | One portal to every app, with its version and state | Java, React | [![Latest release of Bifrost](https://img.shields.io/github/v/release/Himanshu-Koshti-lab/bifrost?label=&color=e8262a&style=flat-square)](https://github.com/Himanshu-Koshti-lab/bifrost/releases/latest) |
+| [EDS](https://github.com/Himanshu-Koshti-lab/event-data-service) | Validates card swipes (Luhn, duplicates, expiry, limits) and passes the good ones on | Java, Kafka | [![Latest release of EDS](https://img.shields.io/github/v/release/Himanshu-Koshti-lab/event-data-service?label=&color=e8262a&style=flat-square)](https://github.com/Himanshu-Koshti-lab/event-data-service/releases/latest) |
+| [ERS](https://github.com/Himanshu-Koshti-lab/event-register-service) | Apps request an event and the fields they need; an admin approves | Java, Kafka | [![Latest release of ERS](https://img.shields.io/github/v/release/Himanshu-Koshti-lab/event-register-service?label=&color=e8262a&style=flat-square)](https://github.com/Himanshu-Koshti-lab/event-register-service/releases/latest) |
+| [Falcon](https://github.com/Himanshu-Koshti-lab/falcon) | Spending by category, card and merchant, from approved swipes with masked card data | Node.js, Kafka | [![Latest release of Falcon](https://img.shields.io/github/v/release/Himanshu-Koshti-lab/falcon?label=&color=e8262a&style=flat-square)](https://github.com/Himanshu-Koshti-lab/falcon/releases/latest) |
+| [Pixflow](https://github.com/Himanshu-Koshti-lab/pixflow) | Pixels that flow like ink in water, simulated on the GPU | C++, Qt |  |
+| [Pro10 Camera](https://github.com/Himanshu-Koshti-lab/pro10) | Android camera with five one-tap filters | Java, Android | [![Latest release of Pro10 Camera](https://img.shields.io/github/v/release/Himanshu-Koshti-lab/pro10?label=&color=e8262a&style=flat-square)](https://github.com/Himanshu-Koshti-lab/pro10/releases/latest) |
+| [DoomLauncher](https://github.com/Himanshu-Koshti-lab/DoomLauncher) | Android home screen of tiles, in the style of Windows 8 | Java, Android | [![Latest release of DoomLauncher](https://img.shields.io/github/v/release/Himanshu-Koshti-lab/DoomLauncher?label=&color=e8262a&style=flat-square)](https://github.com/Himanshu-Koshti-lab/DoomLauncher/releases/latest) |
+| [Gittree](https://github.com/Himanshu-Koshti-lab/gittree) | The commits of any Git repository as a tree | C++, Qt |  |
+| [Docktree](https://github.com/Himanshu-Koshti-lab/docktree) | Treemap of what Docker containers use, with a bar widget | C++, Qt | [![Latest release of Docktree](https://img.shields.io/github/v/release/Himanshu-Koshti-lab/docktree?label=&color=e8262a&style=flat-square)](https://github.com/Himanshu-Koshti-lab/docktree/releases/latest) |
+| [Resource Monitor](https://github.com/Himanshu-Koshti-lab/omarchy-resource-monitor) | Task manager for the Omarchy bar | QML, Python | [![Latest release of Resource Monitor](https://img.shields.io/github/v/release/Himanshu-Koshti-lab/omarchy-resource-monitor?label=&color=e8262a&style=flat-square)](https://github.com/Himanshu-Koshti-lab/omarchy-resource-monitor/releases/latest) |
+| [Vision](https://github.com/Himanshu-Koshti-lab/vision) | Docker console in the browser or in its own window | Node.js, React | [![Latest release of Vision](https://img.shields.io/github/v/release/Himanshu-Koshti-lab/vision?label=&color=e8262a&style=flat-square)](https://github.com/Himanshu-Koshti-lab/vision/releases/latest) |
+
+**Guest appearance:** the pixel buddies of [OmaLife](https://github.com/atomosdovini/omarchy-omalife) roam the screen ([#1](https://github.com/atomosdovini/omarchy-omalife/pull/1)) and really walk ([#2](https://github.com/atomosdovini/omarchy-omalife/pull/2)).
 
 </details>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com/?user=Himanshu-Koshti-lab&theme=default&background=F6F8FB&ring=0077B6&fire=0077B6&currStreakNum=1F2335&sideNums=1F2335&currStreakLabel=0077B6&sideLabels=3B4261&dates=5A6380&stroke=D0D7E2&border=D0D7E2" alt="GitHub streak" />
+  <img src="https://streak-stats.demolab.com/?user=Himanshu-Koshti-lab&background=FFFFFF&border=15120F&stroke=15120F&ring=E8262A&fire=E8262A&currStreakNum=15120F&sideNums=15120F&currStreakLabel=E8262A&sideLabels=15120F&dates=4A443D&border_radius=0" alt="GitHub contribution streak" />
+</p>
+
+<p align="center">
+  <img src="assets/svg/end.svg" width="828" alt="Meanwhile, in the next commit: to be continued" />
 </p>
