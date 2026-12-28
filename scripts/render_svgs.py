@@ -1,491 +1,391 @@
 #!/usr/bin/env python3
-"""Draws the comic-book panels of the profile README into assets/svg/.
+"""Draws the farm panels of the profile README into assets/farm/.
 
-    pip install fonttools
+    pip install fonttools uharfbuzz
     python3 scripts/render_svgs.py
 
-All lettering becomes outlines, so the panels look the same on every machine.
-Screenshots come from assets/shots/ and are embedded. Nothing depends on an
-animation to become visible, because browsers pause SVGs that are off screen.
+The pictures come from warli.py. All lettering becomes outlines, so the panels
+look the same on every machine, Hindi included. Screenshots come from
+assets/shots/ and are embedded. Nothing depends on an animation to become
+visible, because browsers pause SVGs that are off screen.
 """
 import base64
 import math
 import random
+from functools import lru_cache
 from pathlib import Path
 
+import uharfbuzz as hb
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
+import warli as w
+from warli import at
+
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "assets/svg"
-SHOTS = ROOT / "assets/shots"
+OUT, SHOTS = ROOT / "assets/farm", ROOT / "assets/shots"
 
-INK, PAPER = "#15120f", "#ffffff"
-YELLOW, RED, CYAN = "#ffd60a", "#e8262a", "#18a8ea"
-BLUE, GREEN, PINK, ORANGE = "#2a4bd0", "#12a66a", "#ff5c9e", "#ff8a1f"
-TINT = {YELLOW: "#ffe766", RED: "#ff5a4d", CYAN: "#63cbfa", BLUE: "#5275f2",
-        GREEN: "#45cf95", PINK: "#ff92bf", ORANGE: "#ffae5c"}
-SHADE = {YELLOW: "#ffb300", RED: "#b30f1d", CYAN: "#0b7fc2", BLUE: "#1a2f97",
-         GREEN: "#0b7d4f", PINK: "#d9327a", ORANGE: "#e0640a"}
+RICE, GOLD, NIGHT = "#fff6e4", "#ffc549", "#2b1710"
+GERU, MUD, LEAF, INDIGO, OCHRE, PLUM = "#9c3a20", "#6d3b24", "#4c5f27", "#2b4a70", "#97590f", "#6d2c48"
 
-
-# ---------------------------------------------------------------- lettering
 
 class Face:
     def __init__(self, name):
-        self.font = TTFont(ROOT / "scripts/fonts" / name)
-        self.glyphs = self.font.getGlyphSet()
-        self.cmap = self.font.getBestCmap()
-        self.upem = self.font["head"].unitsPerEm
+        file = str(ROOT / "scripts/fonts" / name)
+        self.tt = TTFont(file)
+        self.glyphs, self.order = self.tt.getGlyphSet(), self.tt.getGlyphOrder()
+        self.hb = hb.Font(hb.Face(hb.Blob.from_file_path(file)))
+        self.upem = self.tt["head"].unitsPerEm
 
-    def width(self, s, size, track=0):
-        k = size / self.upem
-        return sum(self.glyphs[self.cmap[ord(c)]].width * k + track for c in s) - track
+    @lru_cache(None)
+    def shape(self, s):
+        buf = hb.Buffer()
+        buf.add_str(s)
+        buf.guess_segment_properties()
+        hb.shape(self.hb, buf)
+        return [(self.order[i.codepoint], p.x_advance, p.x_offset, p.y_offset) for i, p in zip(buf.glyph_infos, buf.glyph_positions)]
 
-    def path(self, s, x, y, size, anchor="start", track=0):
-        w = self.width(s, size, track)
-        x -= {"start": 0, "middle": w / 2, "end": w}[anchor]
-        k = size / self.upem
-        pen = SVGPathPen(self.glyphs, ntos=lambda v: f"{v:.1f}".rstrip("0").rstrip("."))
-        for c in s:
-            g = self.glyphs[self.cmap[ord(c)]]
-            g.draw(TransformPen(pen, (k, 0, 0, -k, x, y)))
-            x += g.width * k + track
-        return pen.getCommands()
+    def width(self, s, size):
+        return sum(g[1] for g in self.shape(s)) * size / self.upem
 
-
-LOUD, TALK = Face("Bangers-Regular.ttf"), Face("ComicNeue-Bold.ttf")
-_ids = iter(range(10 ** 6))
-
-
-def loud(s, x, y, size, fill=INK, anchor="start", track=1):
-    return f'<path d="{LOUD.path(s, x, y, size, anchor, track)}" fill="{fill}"/>'
+    def draw(self, s, x, y, size, fill=RICE, anchor="start", extra=""):
+        x -= {"start": 0, "middle": .5, "end": 1}[anchor] * self.width(s, size)
+        k, pen = size / self.upem, SVGPathPen(self.glyphs, ntos=lambda v: f"{v:.1f}".rstrip("0").rstrip("."))
+        for name, adv, dx, dy in self.shape(s):
+            self.glyphs[name].draw(TransformPen(pen, (k, 0, 0, -k, x + dx * k, y - dy * k)))
+            x += adv * k
+        return f'<path d="{pen.getCommands()}" fill="{fill}"{extra}/>'
 
 
-def talk(s, x, y, size, fill=INK, anchor="start"):
-    return f'<path d="{TALK.path(s, x, y, size, anchor)}" fill="{fill}"/>'
+SIGN, SAY = Face("YatraOne-Regular.ttf"), Face("Mukta-SemiBold.ttf")
+sign, say = SIGN.draw, SAY.draw
 
 
-def block(s, x, y, size, fill=PAPER, anchor="start", depth=None, track=2, edge=INK):
-    """Comic title: thick outline and a solid shadow that falls down and right."""
-    depth = depth or size * .09
-    i, line = f"t{next(_ids)}", size * .1
-    steps = max(3, int(depth / 3))
-    shadow = "".join(f'<use href="#{i}" x="{depth * n / steps:.1f}" y="{depth * n / steps:.1f}"/>'
-                     for n in range(1, steps + 1))
-    return (f'<defs><path id="{i}" d="{LOUD.path(s, x, y, size, anchor, track)}"/></defs>'
-            f'<g fill="{edge}" stroke="{edge}" stroke-width="{line:.1f}" stroke-linejoin="round">'
-            f'{shadow}<use href="#{i}"/></g><use href="#{i}" fill="{fill}"/>')
+def fit(face, s, size, width):
+    return min(size, size * width / face.width(s, size))
 
 
 def wrap(s, size, width):
-    lines, line = [], ""
+    lines, cur = [], ""
     for word in s.split():
-        trial = f"{line} {word}".strip()
-        if line and TALK.width(trial, size) > width:
-            lines.append(line)
-            line = word
+        trial = f"{cur} {word}".strip()
+        if cur and SAY.width(trial, size) > width:
+            lines.append(cur)
+            cur = word
         else:
-            line = trial
-    return lines + [line]
+            cur = trial
+    return lines + [cur]
 
 
-# --------------------------------------------------------------- ink and dots
-
-def rot(body, deg, cx, cy):
-    return f'<g transform="rotate({deg} {cx} {cy})">{body}</g>'
-
-
-def poly(pts, fill, line=8, extra=""):
-    p = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
-    return (f'<polygon points="{p}" fill="{fill}" stroke="{INK}" stroke-width="{line}" '
-            f'stroke-linejoin="round"{extra}/>')
+def painted(s, x, y, size, fill=RICE, anchor="start", wall=GERU):
+    """A big painted word: a dark edge lifts it off the wall."""
+    d = max(3, size * .035)
+    edge = f' stroke="{NIGHT}" stroke-width="{size * .05:.1f}" stroke-linejoin="round" opacity=".55"'
+    return sign(s, x + d, y + d, size, NIGHT, anchor, edge) + sign(s, x, y, size, fill, anchor)
 
 
-def box(x, y, w, h, fill=PAPER, line=6, shadow=8, skew=0):
-    pts = [(x + skew, y), (x + w + skew, y), (x + w - skew, y + h), (x - skew, y + h)]
-    drop = poly([(a + shadow, b + shadow) for a, b in pts], INK, line) if shadow else ""
-    return drop + poly(pts, fill, line)
+# ------------------------------------------------------------------- the wall
+
+def plaster(width, height, color, seed=1):
+    """A mud wall: broad strokes of the hand and bits of straw."""
+    rnd = random.Random(seed)
+    out = f'<rect width="{width}" height="{height}" fill="{color}"/>'
+    for shade, op, count, size in (("#000", .07, 26, 210), ("#fff", .05, 26, 190)):
+        d = ""
+        for _ in range(int(count * width * height / 9e5) + 6):
+            x, y, r = rnd.uniform(-60, width), rnd.uniform(-20, height), rnd.uniform(.5, 1) * size
+            d += f"M{x:.0f} {y:.0f}q{r / 2:.0f} {rnd.uniform(-60, -20):.0f} {r:.0f} {rnd.uniform(-12, 12):.0f}"
+        out += f'<path d="{d}" fill="none" stroke="{shade}" stroke-width="26" stroke-linecap="round" opacity="{op}"/>'
+    straw = "".join(f"M{rnd.uniform(0, width):.0f} {rnd.uniform(0, height):.0f}l{rnd.uniform(-12, 12):.0f} {rnd.uniform(-9, 9):.0f}"
+                    for _ in range(int(width * height / 5200)))
+    return out + f'<path d="{straw}" stroke="{GOLD}" stroke-width="2" stroke-linecap="round" opacity=".28"/>'
 
 
-def dots(x, y, w, h, color, pitch=22, top=0.0, bottom=1.0, opacity=1):
-    """Halftone. Each row is one line of round dashes; its width sets the dot size."""
-    rows, out = int(h / (pitch / 2)) + 1, []
-    for r in range(rows + 1):
-        size = (top + (bottom - top) * r / rows) * pitch * .78
-        if size > 1:
-            yy, xx = y + r * pitch / 2, x + (pitch / 2 if r % 2 else 0)
-            out.append(f'<path d="M{xx:.0f} {yy:.0f}H{x + w:.0f}" stroke-width="{size:.1f}"/>')
-    return (f'<g stroke="{color}" stroke-linecap="round" stroke-dasharray="0 {pitch}" '
-            f'opacity="{opacity}">{"".join(out)}</g>')
+def border(width, height, pitch=26, inset=12, sides="tblr"):
+    """The painted edge of a wall picture: a line, a row of triangles, dots."""
+    d, dots = "", ""
+    nx, ny = round((width - 2 * inset) / pitch), round((height - 2 * inset) / pitch)
+    px, py, t = (width - 2 * inset) / nx, (height - 2 * inset) / ny, pitch * .62
+    for i in range(nx):
+        x = inset + i * px
+        if "t" in sides:
+            d += f"M{x + 3:.1f} {inset}H{x + px - 3:.1f}L{x + px / 2:.1f} {inset + t:.1f}Z"
+        if "b" in sides:
+            d += f"M{x + 3:.1f} {height - inset}H{x + px - 3:.1f}L{x + px / 2:.1f} {height - inset - t:.1f}Z"
+    for i in range(ny):
+        y = inset + i * py
+        if "l" in sides:
+            d += f"M{inset} {y + 3:.1f}V{y + py - 3:.1f}L{inset + t:.1f} {y + py / 2:.1f}Z"
+        if "r" in sides:
+            d += f"M{width - inset} {y + 3:.1f}V{y + py - 3:.1f}L{width - inset - t:.1f} {y + py / 2:.1f}Z"
+    return (f'<rect x="{inset - 5}" y="{inset - 5}" width="{width - 2 * inset + 10}" height="{height - 2 * inset + 10}" fill="none" '
+            f'stroke="{RICE}" stroke-width="3"/><path d="{d}" fill="{RICE}"/>')
 
 
-def rays(cx, cy, r, color, n=18, spin=False):
-    d = ""
-    for i in range(n):
-        a, b = 2 * math.pi * (i + .3) / n, 2 * math.pi * (i + .8) / n
-        d += (f"M{cx} {cy}L{cx + r * math.cos(a):.0f} {cy + r * math.sin(a):.0f}"
-              f"L{cx + r * math.cos(b):.0f} {cy + r * math.sin(b):.0f}Z")
-    style = f' class="spin" style="transform-origin:{cx}px {cy}px"' if spin else ""
-    return f'<path d="{d}" fill="{color}"{style}/>'
+def ground(x0, x1, y, rows=3, seed=2):
+    """Furrows: broken lines that open up towards the viewer."""
+    rnd, d = random.Random(seed), ""
+    for r in range(rows):
+        x, yy = x0, y + 4 + r * r * 5 + r * 9
+        while x < x1:
+            run = rnd.uniform(26, 90)
+            d += f"M{x:.0f} {yy + rnd.uniform(-1.5, 1.5):.1f}H{min(x + run, x1):.0f}"
+            x += run + rnd.uniform(10, 24)
+    return w.line([(x0, y), (x1, y)], 4) + f'<path d="{d}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".6"/>'
 
 
-def star(cx, cy, rx, ry, fill, n=14, inner=.74, seed=1, line=7, shadow=8):
-    rnd, pts = random.Random(seed), []
-    for i in range(n * 2):
-        a = math.pi * i / n - math.pi / 2
-        k = (inner if i % 2 else 1) * rnd.uniform(.93, 1.07)
-        pts.append((cx + rx * k * math.cos(a), cy + ry * k * math.sin(a)))
-    drop = poly([(x + shadow, y + shadow) for x, y in pts], INK, line) if shadow else ""
-    return drop + poly(pts, fill, line)
+_n = iter(range(10 ** 6))
 
 
-def shout(lines, cx, cy, size, fill=YELLOW, color=INK, tilt=-6, seed=1, pad=1.0, wobble=True):
-    """A burst sized to the words in it."""
-    w = max(LOUD.width(s, size, 1) for s in lines)
-    h = size * .98 * len(lines)
-    rx, ry = (w * .74 + size * .55) * pad, (h * .8 + size * .55) * pad
-    body = star(cx, cy, rx, ry, fill, seed=seed)
-    y = cy - h / 2 + size * .82
-    for s in lines:
-        body += loud(s, cx, y, size, color, "middle")
-        y += size * .98
-    if wobble:
-        body = f'<g class="pop" style="transform-origin:{cx}px {cy}px">{body}</g>'
-    return rot(body, tilt, cx, cy)
-
-
-def bubble(lines, cx, cy, size, tail, fill=PAPER):
-    """A speech bubble; tail is the point it is spoken from."""
-    w = max(LOUD.width(s, size, 1) for s in lines)
-    rx, ry = w * .66 + size * .35, size * .62 * len(lines) + size * .45
-    a = math.atan2(tail[1] - cy, tail[0] - cx)
-    p, q = [(cx + rx * .93 * math.cos(a + o), cy + ry * .93 * math.sin(a + o)) for o in (-.24, .24)]
-    out = (f'<g stroke="{INK}" stroke-width="7" stroke-linejoin="round" fill="{fill}">'
-           f'<ellipse cx="{cx}" cy="{cy}" rx="{rx:.0f}" ry="{ry:.0f}"/>'
-           f'<path d="M{p[0]:.0f} {p[1]:.0f}L{tail[0]} {tail[1]}L{q[0]:.0f} {q[1]:.0f}"/></g>'
-           f'<ellipse cx="{cx}" cy="{cy}" rx="{rx - 3.5:.0f}" ry="{ry - 3.5:.0f}" fill="{fill}"/>')
-    y = cy - size * .98 * len(lines) / 2 + size * .82
-    for s in lines:
-        out += loud(s, cx, y, size, INK, "middle")
-        y += size * .98
-    return out
-
-
-def shot(name, x, y, w, h, tilt=0, line=8, shadow=14):
+def shot(name, x, y, width, height):
     data = base64.b64encode((SHOTS / f"{name}.jpg").read_bytes()).decode()
-    i = f"c{next(_ids)}"
-    body = (f'<rect x="{x + shadow}" y="{y + shadow}" width="{w}" height="{h}" fill="{INK}" '
-            f'stroke="{INK}" stroke-width="{line}"/>'
-            f'<clipPath id="{i}"><rect x="{x}" y="{y}" width="{w}" height="{h}"/></clipPath>'
-            f'<image href="data:image/jpeg;base64,{data}" x="{x}" y="{y}" width="{w}" height="{h}" '
-            f'preserveAspectRatio="xMidYMid slice" clip-path="url(#{i})"/>'
-            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="{INK}" '
-            f'stroke-width="{line}" stroke-linejoin="round"/>')
-    return rot(body, tilt, x + w / 2, y + h / 2)
+    i = f"s{next(_n)}"
+    return (f'<rect x="{x - 14}" y="{y - 14}" width="{width + 28}" height="{height + 28}" fill="none" stroke="{RICE}" stroke-width="3"/>'
+            f'<rect x="{x - 7}" y="{y - 7}" width="{width + 14}" height="{height + 14}" fill="{RICE}"/>'
+            f'<clipPath id="{i}"><rect x="{x}" y="{y}" width="{width}" height="{height}"/></clipPath>'
+            f'<image href="data:image/jpeg;base64,{data}" x="{x}" y="{y}" width="{width}" height="{height}" '
+            f'preserveAspectRatio="xMidYMid slice" clip-path="url(#{i})"/>')
 
 
 CSS = """<style>
-.spin{animation:spin 160s linear infinite}
-.pop{animation:pop 3.2s ease-in-out infinite}
-.fly{animation:fly 4.5s ease-in-out infinite}
-.steam{animation:steam 3s ease-in-out infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pop{0%,82%,100%{transform:scale(1)}88%{transform:scale(1.07) rotate(2deg)}94%{transform:scale(.98)}}
-@keyframes fly{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@keyframes steam{0%,100%{transform:translateX(-4px)}50%{transform:translateX(5px)}}
+.turn{animation:turn 120s linear infinite}
+.bob{animation:bob 1.6s ease-in-out infinite}
+.sway{animation:sway 5s ease-in-out infinite}
+.drift{animation:drift 3s ease-in-out infinite}
+.glide{animation:glide 9s ease-in-out infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-2.5px)}}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-5px,-4px)}}
+@keyframes glide{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-8px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>"""
 
 
-def save(name, w, h, title, body, frame=10):
-    """Every panel paints its own background, so it reads on any page colour."""
-    m = frame / 2
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" '
-           f'aria-label="{title}"><title>{title}</title>{CSS}'
-           f'<clipPath id="page"><rect x="{m}" y="{m}" width="{w - frame}" height="{h - frame}"/></clipPath>'
-           f'<g clip-path="url(#page)">{body}</g>'
-           f'<rect x="{m}" y="{m}" width="{w - frame}" height="{h - frame}" fill="none" '
-           f'stroke="{INK}" stroke-width="{frame}"/></svg>')
+def save(name, width, height, title, body):
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="{title}" color="{RICE}">'
+           f'<title>{title}</title>{CSS}<clipPath id="wall"><rect width="{width}" height="{height}" rx="10"/></clipPath>'
+           f'<g clip-path="url(#wall)">{body}</g></svg>')
     (OUT / f"{name}.svg").write_text(svg)
     print(f"{name}.svg {len(svg) // 1024} KB")
 
 
-# ------------------------------------------------------------------- the hero
-
-def mug(x, y, scale=1.0, fly=True):
-    """The hero of the comic: Java, with a cape."""
-    s = f'stroke="{INK}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"'
-    tube = lambda d, c, w: (f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{w + 18}" stroke-linecap="round"/>'
-                            f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round"/>')
-    cape = (f'<path d="M-104 -92C-190 -30 -236 96 -300 214C-250 196 -226 214 -204 244C-176 208 -140 214 -112 250'
-            f'C-84 214 -40 212 -8 246C24 210 66 214 92 248C116 212 152 214 178 240C190 120 160 -20 104 -92Z" fill="{RED}" {s}/>'
-            f'<path d="M-150 20C-186 90 -200 150 -206 214M-96 40C-116 110 -118 170 -112 220M122 40C140 110 142 160 140 208" '
-            f'fill="none" stroke="{SHADE[RED]}" stroke-width="10" stroke-linecap="round"/>')
-    legs = (tube("M-52 146V214", BLUE, 34) + tube("M52 146V214", BLUE, 34)
-            + f'<path d="M-30 206V262H-118C-118 232 -96 224 -74 220V206Z" fill="{RED}" {s}/>'
-            + f'<path d="M30 206V262H118C118 232 96 224 74 220V206Z" fill="{RED}" {s}/>')
-    handle = tube("M112 -58C214 -84 226 66 104 62", CYAN, 32)
-    arm = (tube("M-112 -6C-176 -22 -196 -84 -190 -150", CYAN, 32)
-           + f'<path d="M-232 -176C-236 -222 -206 -240 -184 -234C-160 -244 -138 -222 -146 -178C-148 -150 -226 -150 -232 -176Z" fill="{RED}" {s}/>'
-           + f'<path d="M-208 -200V-226M-186 -202V-230M-165 -200V-224" fill="none" {s}/>')
-    body = (f'<path d="M-128 -122L-112 112C-110 146 -88 156 -60 156H60C88 156 110 146 112 112L128 -122Z" fill="{CYAN}" {s}/>'
-            f'<path d="M84 -104L72 112C70 134 58 144 44 146H60C84 146 100 138 102 112L117 -104Z" fill="{SHADE[CYAN]}"/>'
-            f'<path d="M-104 -70L-94 74" stroke="{TINT[CYAN]}" stroke-width="13" stroke-linecap="round"/>'
-            f'<ellipse cx="0" cy="-122" rx="128" ry="32" fill="{PAPER}" {s}/>'
-            f'<ellipse cx="0" cy="-119" rx="104" ry="20" fill="#6b3a1c" stroke="{INK}" stroke-width="6"/>'
-            f'<ellipse cx="-34" cy="-122" rx="34" ry="6" fill="#a9683a"/>')
-    face = (f'<path d="M-122 -66C-70 -86 -30 -62 0 -58C30 -62 70 -86 122 -66L118 -18C76 2 34 -2 0 -26C-34 -2 -76 2 -118 -18Z" fill="{INK}"/>'
-            f'<path d="M-92 -52L-28 -36C-34 -20 -76 -14 -92 -52ZM92 -52L28 -36C34 -20 76 -14 92 -52Z" fill="{PAPER}"/>'
-            f'<path d="M-34 20C-8 38 26 34 46 10" fill="none" {s}/><path d="M40 4L54 12" fill="none" {s}/>')
-    badge = (poly([(0, 50), (62, 72), (44, 122), (0, 146), (-44, 122), (-62, 72)], YELLOW, 7)
-             + loud("{ }", 0, 118, 58, RED, "middle", 0))
-    curl = "M{0} -152C{1} -186 {2} -206 {0} -242"
-    steam = "".join(f'<path d="{curl.format(a, a - 34, a + 34)}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round"/>'
-                    for a in (-46, 6, 58) for c, w in ((INK, 30), (PAPER, 14)))
-    inner = (f'{cape}{legs}{handle}{body}{face}{badge}{arm}<g class="steam">{steam}</g>')
-    return f'<g transform="translate({x} {y}) scale({scale})"><g{" class=%sfly%s" % (chr(34), chr(34)) if fly else ""}>{inner}</g></g>'
-
+# ------------------------------------------------------------------ the panels
 
 def cover():
-    w, h = 1680, 900
-    b = f'<rect width="{w}" height="{h}" fill="{YELLOW}"/>'
-    b += rays(1290, 470, 1700, TINT[YELLOW], 20, spin=True)
-    b += dots(0, 470, w, 430, ORANGE, 26, 0, 1.05)
-    b += star(1345, 490, 372, 392, PAPER, 18, .8, seed=7, line=9, shadow=0)
-    b += mug(1388, 545, 1.16)
-    b += rot(block("HIMANSHU", 64, 368, 282, RED, depth=24, track=4)
-             + block("KOSHTI", 64, 646, 296, PAPER, depth=24, track=4), -4, 500, 460)
-    top = "JAVA  *  SPRING BOOT  *  SCALABLE BACKENDS"
-    b += f'<rect width="{w}" height="76" fill="{INK}"/>' + loud(top, w / 2, 56, 50, YELLOW, "middle", 15)
-    title = "SENIOR SOFTWARE ENGINEER @ INTRAEDGE"
-    b += box(60, 702, LOUD.width(title, 60, 2) + 64, 82, PAPER, 7, 10, 6) + loud(title, 92, 764, 60, INK, track=2)
-    line = "Building scalable backends, one issue at a time."
-    b += box(60, 804, TALK.width(line, 40) + 56, 64, YELLOW, 7, 8) + talk(line, 88, 849, 40)
-    b += shout(["7+", "YEARS!"], 1004, 552, 74, CYAN, PAPER, -9, seed=5)
-    save("cover", w, h, "Himanshu Koshti, Senior Software Engineer at IntraEdge", b, 12)
+    W, H = 1680, 940
+    b = plaster(W, H, GERU, 4)
+    b += at(w.sun(104, 32), 1436, 226, 1.1, color=GOLD)
+    b += sign("कोड का किसान", 92, 142, 78, GOLD)
+    b += painted("HIMANSHU", 84, 334, 206) + painted("KOSHTI", 84, 516, 206)
+    x = 92 + SIGN.width("KOSHTI", 206) + 60
+    b += say("Senior Software Engineer", x, 456, 50) + say("@ IntraEdge", x, 514, 50)
+    b += sign("7+ years in the field", x, 584, 54, GOLD)
+    for x, y, s in ((1130, 112, 1.5), (1196, 146, 1.1), (1066, 150, 1)):
+        b += at(w.bird(), x, y, s, cls="glide")
+    y = 800
+    b += at(w.tree(250, 4), 158, y, .92, cls="sway")
+    b += at(w.team(), 520, y, 1.28, cls="bob")
+    b += "".join(at(w.person("carry", "", w.pot(0, -108, 10) + w.pot(0, -128, 7)), 760 + i * 82, y, 1.24) for i in range(3))
+    b += at(w.tractor(), 1108, y, 1.34) + at(w.hut(130, 64), 1330, y, 1.16) + at(w.tree(240, 9), 1476, y, .8, cls="sway")
+    b += at(w.person("point", "bun"), 1584, y, 1.2, flip=True)
+    b += ground(30, W - 30, y, 3) + w.row(w.wheat(58, 6), 56, W - 52, H - 22, 26, 1.08)
+    b += border(W, H, 30, 13, "tlr")
+    save("cover", W, H, "Himanshu Koshti, Senior Software Engineer at IntraEdge, 7+ years in the field", b)
 
 
-def banner(name, title, line, color):
-    w, h = 1680, 190
-    b = f'<rect width="{w}" height="{h}" fill="{color}"/>' + dots(0, 0, w, h, SHADE[color], 24, 0, .95)
-    b += rot(block(title, 56, 140, 128, PAPER, depth=12, track=5), -1.2, 400, 100)
-    size, tw = 42, TALK.width(line, 42)
-    b += box(w - tw - 116, 62, tw + 56, 72, YELLOW if color != YELLOW else PAPER, 6, 8, 5)
-    b += talk(line, w - tw - 88, 112, size)
-    save(name, w, h, f"{title}: {line}", b)
+def banner(name, hindi, title, note, color, art):
+    W, H = 1680, 210
+    b = plaster(W, H, color, len(name)) + sign(hindi, 62, 152, 90, GOLD)
+    x = 62 + SIGN.width(hindi, 90) + 40
+    b += painted(title, x, 152, 90) + say(note, W - 62, 72, 40, RICE, "end")
+    b += art + border(W, H, 28, 12, "tb")
+    save(name, W, H, f"{title}: {note}", b)
 
 
-def tag(s, x, y, fill=INK, color=YELLOW):
-    w = LOUD.width(s, 31, 2) + 32
-    return f'<rect x="{x - w:.0f}" y="{y}" width="{w:.0f}" height="44" fill="{fill}"/>' + loud(s, x - w + 16, y + 34, 31, color, track=2), w
+def caption(b, lines, y, x=48, size=33, lead=42):
+    return b + "".join(say(s, x, y + i * lead, size) for i, s in enumerate(lines))
 
 
-def caption(lines, tags, y=500, h=112):
-    b = box(30, y, 756, h, PAPER, 6, 8)
-    ty = y + 49
-    for s in lines:
-        b += talk(s, 54, ty, 33)
-        ty += 40
-    x = 772
-    for s, fill, color in tags:
-        t, w = tag(s, x, y - 30, fill, color)
-        b, x = b + t, x - w - 10
-    return b
-
-
-def card(name, title, text, color, sfx, stack, video=False, tilt=-2, bg="rays", side="right", size=104):
-    """One project as a comic panel: screenshot, name, sound effect, caption."""
-    w, h = 824, 640
-    b = f'<rect width="{w}" height="{h}" fill="{color}"/>'
-    b += rays(412, 230, 900, TINT[color], 16) if bg == "rays" else dots(0, 0, w, h, SHADE[color], 24, .15, 1)
-    b += shot(name, 62, 36, 692, 372, tilt)
-    lines = wrap(text, 33, 706)
+def card(name, title, text, color, art, made, video=False, crop=None, flip=False, soil=392):
+    """A project as a wall picture: screenshot, painting, name, two lines, crop."""
+    W, H = 824, 640
+    b = plaster(W, H, color, sum(map(ord, name)))
+    sx, ax = (274, 144) if flip else (50, 680)
+    b += shot(name, sx, 52, 500, 269) + (ground(ax - 108, ax + 108, soil, 1 if soil < 392 else 2, 5) if soil else "")
+    b += at(art[0], ax + art[2], 392 + art[3], art[1])
+    b += say(made + ("  ·  video inside" if video else ""), sx - 12 if not flip else sx + 512, 368, 28, GOLD, "start" if not flip else "end")
+    size = fit(SIGN, title, 84, 500 if not flip else 520)
+    b += painted(title, 40 if not flip else sx + 512, 446, size, RICE, "start" if not flip else "end")
+    lines = wrap(text, 33, 736)
     assert len(lines) <= 2, (name, lines)
-    tags = [(stack, INK, YELLOW)] + ([("VIDEO INSIDE", RED, PAPER)] if video else [])
-    b += caption(lines, tags)
-    b += rot(block(title, 36, 458, size, PAPER if color != YELLOW else RED, depth=11, track=3), -3, 200, 430)
-    b += sfx
-    save(f"card-{name}", w, h, f"{title}: {text}", b)
+    b += "".join(say(s, sx + 512 if flip else 48, 502 + i * 42, 33, RICE, "end" if flip else "start") for i, s in enumerate(lines))
+    b += w.row(crop or w.paddy(), 34, W - 30, H - 14, 25, .92, seed=len(name)) + border(W, H, 26, 11, "tlr")
+    save(f"card-{name}", W, H, f"{title}: {text}", b)
 
 
-def splash(name, title, text, color, sfx, stack, video, tilt, geometry):
-    w, h = 1680, 860
-    b = f'<rect width="{w}" height="{h}" fill="{color}"/>' + rays(1050, 330, 1700, TINT[color], 22, spin=True)
-    b += dots(0, 430, w, 430, SHADE[color], 26, 0, 1)
-    b += shot(name, *geometry, tilt, 11, 20)
-    lines = wrap(text, 46, 1500)
+def splash(name, title, text, color, art, made, video, brag, right=True):
+    W, H = 1680, 860
+    b = plaster(W, H, color, 9) + shot(name, 640 if right else 60, 62, 980, 430)
+    b += art
+    b += painted(title, 60, 664, 160) + sign(brag, 84 + SIGN.width(title, 160) + 26, 660, 62, GOLD)
+    b += say(made + ("  ·  video inside" if video else ""), W - 66, 574, 40, GOLD, "end")
+    lines = wrap(text, 46, 1540)
     assert len(lines) <= 2, (name, lines)
-    ch = 44 + 60 * len(lines)
-    y = h - ch - 46
-    b += box(52, y, 1564, ch, PAPER, 8, 12)
-    for i, s in enumerate(lines):
-        b += talk(s, 88, y + 66 + 58 * i, 46)
-    b += rot(block(title, 56, y - 34, 224, YELLOW if color != YELLOW else RED, depth=20, track=4), -5, 200, y - 60)
-    x = 1606
-    for s, fill, c in [(stack, INK, YELLOW)] + ([("VIDEO INSIDE", RED, PAPER)] if video else []):
-        tw = LOUD.width(s, 44, 2) + 40
-        b += f'<rect x="{x - tw:.0f}" y="{y - 42}" width="{tw:.0f}" height="60" fill="{fill}"/>' + loud(s, x - tw + 20, y + 4, 44, c, track=2)
-        x -= tw + 14
-    save(f"splash-{name}", w, h, f"{title}: {text}", b + sfx, 12)
+    b = caption(b, lines, 752, 66, 46, 54) + border(W, H, 30, 13)
+    save(f"splash-{name}", W, H, f"{title}: {text}", b)
 
 
-# -------------------------------------------------------- the card swipe chase
-
-def bank_card(x, y, s, tilt, number="4242", color=CYAN):
-    b = (f'<rect x="8" y="10" width="330" height="208" rx="22" fill="{INK}"/>'
-         f'<rect width="330" height="208" rx="22" fill="{color}" stroke="{INK}" stroke-width="8"/>'
-         f'<rect x="4" y="34" width="322" height="30" fill="{INK}"/>'
-         f'<rect x="28" y="88" width="56" height="42" rx="7" fill="{YELLOW}" stroke="{INK}" stroke-width="5"/>'
-         f'<path d="M28 109H84M56 88V130" stroke="{INK}" stroke-width="4"/>')
-    for g in range(3):
-        for d in range(4):
-            b += f'<circle cx="{38 + g * 68 + d * 14}" cy="168" r="5.5" fill="{PAPER}"/>'
-    b += loud(number, 236, 180, 38, PAPER, track=2)
-    return f'<g transform="translate({x} {y}) rotate({tilt}) scale({s})">{b}</g>'
-
-
-def tick(x, y, s=1, color=GREEN):
-    d = f"M{x} {y}l{14 * s} {16 * s}l{28 * s} {-36 * s}"
-    return (f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{20 * s}" stroke-linecap="round" stroke-linejoin="round"/>'
-            f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{9 * s}" stroke-linecap="round" stroke-linejoin="round"/>')
-
-
-def scene(name, title, text, color, art, bg="rays"):
-    w, h = 824, 640
-    b = f'<rect width="{w}" height="{h}" fill="{color}"/>'
-    b += rays(420, 260, 900, TINT[color], 16) if bg == "rays" else dots(0, 0, w, h, SHADE[color], 24, .1, 1)
-    lines = wrap(text, 33, 706)
+def scene(name, step, hindi, title, who, text, color, art):
+    W, H = 824, 640
+    b = plaster(W, H, color, len(text)) + art + ground(20, W - 20, 446, 2, 7)
+    x = 46
+    b += sign(f"{step}. {title}", x, 104, 76) + sign(hindi, x + SIGN.width(f"{step}. {title}", 76) + 26, 104, 60, GOLD)
+    b += sign(who, W - 48, 100, 46, GOLD, "end")
+    lines = wrap(text, 33, 736)
     assert len(lines) <= 2, (name, lines)
-    b += art + caption(lines, [(title, INK, YELLOW)])
-    save(f"scene-{name}", w, h, f"{title}: {text}", b)
+    b = caption(b, lines, 536) + border(W, H, 26, 11)
+    save(f"scene-{name}", W, H, f"{step}. {title}, {who}: {text}", b)
 
 
-def chase():
-    speed = "".join(f'<path d="M{x} {y}h{l}" stroke="{INK}" stroke-width="{t}" stroke-linecap="round"/>'
-                    for x, y, l, t in ((22, 150, 120, 9), (40, 196, 70, 6), (18, 244, 104, 9), (36, 292, 64, 6)))
-    terminal = (f'<g transform="translate(486 60) rotate(5)"><rect x="12" y="14" width="250" height="370" rx="26" fill="{INK}"/>'
-                f'<rect width="250" height="370" rx="26" fill="{PAPER}" stroke="{INK}" stroke-width="9"/>'
-                f'<rect x="28" y="30" width="194" height="104" rx="8" fill="{GREEN}" stroke="{INK}" stroke-width="7"/>'
-                + loud("PAID?", 125, 104, 62, PAPER, "middle")
-                + "".join(f'<rect x="{34 + c * 64}" y="{162 + r * 50}" width="52" height="36" rx="7" fill="{[YELLOW, YELLOW, RED][c] if r == 3 else "#d8d4cc"}" stroke="{INK}" stroke-width="5"/>'
-                          for r in range(4) for c in range(3)) + "</g>")
-    scene("swipe", "HAWKEYE", "A card is swiped. Hawkeye fires the event into Kafka and watches it fly.", YELLOW,
-          terminal + speed + bank_card(150, 156, 1.14, -8) + shout(["BEEP!"], 206, 124, 78, RED, PAPER, -10, seed=3))
-
-    sheet = (f'<g transform="translate(72 34) rotate(-3)"><rect x="12" y="14" width="390" height="420" fill="{INK}"/>'
-             f'<rect width="390" height="420" fill="{PAPER}" stroke="{INK}" stroke-width="8"/>'
-             f'<rect x="4" y="4" width="382" height="72" fill="{INK}"/>' + loud("CHECKLIST", 195, 60, 56, YELLOW, "middle", 3)
-             + "".join(loud(s, 34, 144 + i * 74, 50, INK, track=2) + tick(300, 128 + i * 74, 1.15)
-                       for i, s in enumerate(("LUHN", "DUPLICATE", "EXPIRY", "LIMIT"))) + "</g>")
-    scene("eds", "EDS", "EDS checks the number, duplicates, expiry and limits. Bad swipes stop here.", CYAN,
-          sheet + bank_card(492, 168, .86, 9, color=ORANGE) + shout(["APPROVED!"], 632, 410, 62, GREEN, PAPER, -8, seed=9)
-          + bubble(["HOLD IT!"], 640, 88, 62, (505, 190)), "dots")
-
-    def label(s, x, y, c, tilt):
-        tw = LOUD.width(s, 44, 2) + 44
-        return rot(box(x, y, tw, 64, c, 6, 7) + loud(s, x + 22, y + 49, 44, INK if c != RED else PAPER, track=2), tilt, x, y)
-    wall = (f'<rect x="372" y="-10" width="74" height="520" fill="#d8d4cc" stroke="{INK}" stroke-width="8"/>'
-            + "".join(f'<path d="M372 {y}H446" stroke="{INK}" stroke-width="6"/>' for y in range(30, 500, 52))
-            + f'<rect x="364" y="58" width="90" height="196" fill="{GREEN}" stroke="{INK}" stroke-width="8"/>' + loud("OK", 409, 180, 64, PAPER, "middle", 2))
-    stop = poly([(410 + 88 * math.cos(math.pi / 8 + i * math.pi / 4), 372 + 88 * math.sin(math.pi / 8 + i * math.pi / 4)) for i in range(8)], RED, 9)
-    stop += loud("STOP", 410, 394, 66, PAPER, "middle", 2)
-    go = "".join(f'<path d="M{x} {y}h{l}" stroke="{INK}" stroke-width="8" stroke-linecap="round"/>' for x, y, l in ((300, 96, 48), (286, 206, 60)))
-    scene("ers", "ERS", "An app asks for an event. ERS hands over the approved fields and nothing else.", PINK,
-          wall + go + label("AMOUNT", 510, 60, YELLOW, -3) + label("MERCHANT", 480, 166, YELLOW, 3)
-          + tick(716, 90, 1.1) + tick(736, 212, 1.1)
-          + label("CARD NUMBER", 44, 352, PAPER, -5) + stop + bubble(["NOT YOU!"], 664, 380, 56, (500, 372)))
-
-    vals = [(19.8, CYAN), (16, YELLOW), (15, GREEN), (14, PINK), (13, ORANGE), (12, BLUE), (10.2, PAPER)]
-    donut, a = f'<circle cx="262" cy="262" r="206" fill="{INK}"/>', -math.pi / 2
-    for v, c in vals:
-        z = a + 2 * math.pi * v / 100
-        pull = 22 if c == CYAN else 0
-        ox, oy = pull * math.cos((a + z) / 2), pull * math.sin((a + z) / 2)
-        p = lambda r, t: f"{250 + ox + r * math.cos(t):.1f} {246 + oy + r * math.sin(t):.1f}"
-        donut += (f'<path d="M{p(206, a)}A206 206 0 0 1 {p(206, z)}L{p(104, z)}A104 104 0 0 0 {p(104, a)}Z" '
-                  f'fill="{c}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>')
-        a = z
-    donut += f'<circle cx="250" cy="246" r="100" fill="{PAPER}" stroke="{INK}" stroke-width="8"/>' + loud("SPENT", 250, 270, 66, INK, "middle", 2)
-    scene("falcon", "FALCON", "Falcon masks the card, adds up the spending and shows where the money went.", RED,
-          f'<g transform="translate(0 8)">{donut}</g>' + bank_card(486, 246, .88, 6, color=BLUE) + bubble(["DINING WINS", "AGAIN!"], 606, 118, 60, (398, 118)), "dots")
+def tag(s, x, y, size=30, fill=NIGHT, back=RICE, anchor="middle"):
+    tw = SAY.width(s, size) + 26
+    x0 = x - tw * {"start": 0, "middle": .5, "end": 1}[anchor]
+    return f'<rect x="{x0:.0f}" y="{y - size:.0f}" width="{tw:.0f}" height="{size * 1.42:.0f}" rx="5" fill="{back}"/>' + say(s, x0 + 13, y + 1, size, fill)
 
 
-# -------------------------------------------------------------- powers and end
+def market():
+    y = 446
+    seeds, rnd = "", random.Random(8)
+    for i in range(13):
+        t = (i + 1) / 13
+        x, yy = 292 + t * 236 + rnd.uniform(-12, 12), 246 + 168 * t * t + (-34 if i % 2 else 26) * (.3 + t * .5) + rnd.uniform(-8, 8)
+        seeds += (f'<g transform="translate({x:.0f} {yy:.0f}) rotate({rnd.uniform(-50, 50):.0f})"><rect x="-15" y="-10" width="30" height="20" rx="4" fill="{GOLD}"/>'
+                  f'<rect x="-15" y="-5" width="30" height="5" fill="{NIGHT}"/></g>')
+    scene("sow", 1, "बुवाई", "Sow", "Hawkeye", "A card is swiped. Hawkeye sows the event into Kafka and watches where it lands.", OCHRE,
+          at(w.person("sow", "turban", at(w.basket(), -4, -44, .8)), 170, y, 2.5) + seeds
+          + at(w.person("sow", "bun", at(w.basket(), -4, -44, .8)), 610, y, 1.5) + at(w.hawk(), 660, 210, .8, cls="glide")
+          + "".join(at(w.paddy(20 + i * 3), 360 + i * 30, y, 1) for i in range(6)))
 
-def powers():
-    w, h = 1680, 760
-    b = f'<rect width="{w}" height="{h}" fill="{CYAN}"/>' + rays(270, 420, 1800, TINT[CYAN], 22)
-    b += dots(0, 400, w, 360, SHADE[CYAN], 26, 0, .95)
-    b += star(262, 430, 250, 262, YELLOW, 16, .8, seed=4, line=8, shadow=10) + mug(272, 452, .74, fly=False)
-    b += rot(block("POWERS", 44, 156, 150, YELLOW, depth=14, track=5), -4, 200, 120)
-    groups = [("BACKEND", "Java, Spring Boot, Node.js, Express", RED), ("DATA", "PostgreSQL, Kafka, Flyway", GREEN),
-              ("FRONTEND", "React, TypeScript, Vite", BLUE), ("SECURITY", "OAuth 2.1, OpenID Connect", PINK),
-              ("DESKTOP + MOBILE", "C++, Qt Quick, Android", ORANGE), ("DELIVERY", "Docker, Jenkins, Nexus, GitHub Actions", INK)]
-    for i, (head, line, color) in enumerate(groups):
-        x, y = 556 + (i % 2) * 552, 50 + (i // 2) * 228
-        b += box(x, y, 512, 192, PAPER, 8, 12) + f'<rect x="{x}" y="{y}" width="512" height="74" fill="{color}" stroke="{INK}" stroke-width="8"/>'
-        b += loud(head, x + 26, y + 57, 56, INK if color in (PINK, ORANGE) else PAPER, track=3)
-        for n, s in enumerate(wrap(line, 40, 466)):
-            b += talk(s, x + 26, y + 118 + n * 46, 40)
-    save("powers", w, h, "Powers: " + "; ".join(f"{a.title()}: {t}" for a, t, _ in groups), b, 12)
+    weed = "".join(w.path(f"M0 0Q{x * .4} -26 {x} {-46 + abs(x) * .4}l{-4 if x > 0 else 4} -10M{x} {-46 + abs(x) * .4}l{9 if x > 0 else -9} -5", 3.4) for x in (-26, -12, 0, 12, 26))
+    scene("weed", 2, "निराई", "Weed", "EDS", "EDS pulls the weeds: wrong numbers, duplicates, expired cards, broken limits.", LEAF,
+          w.row(w.wheat(110, 8), 56, 180, y, 34, 1.1) + at(w.person("bend", "turban", tool=w.hoe()), 262, y, 2.3)
+          + "".join(at(weed, x, y, 1.25, color=GOLD) for x in (488, 602, 712))
+          + tag("expired", 488, 352, 30, NIGHT, GOLD) + tag("duplicate", 602, 296, 30, NIGHT, GOLD) + tag("over limit", 704, 352, 30, NIGHT, GOLD)
+          + "".join(w.line([(a, 362), (a, 380)], 2.4) for a in (488, 712)) + w.line([(602, 308), (602, 380)], 2.4))
+
+    post = lambda x: w.line([(x, y), (x, y - 190)], 9) + w.shape([(x - 14, y - 190), (x + 14, y - 190), (x, y - 214)])
+    scene("gate", 3, "फाटक", "Gate", "ERS", "ERS keeps the gate. An app leaves with the approved fields and nothing else.", INDIGO,
+          at(w.fence(0, 240, 84), 30, y) + at(w.fence(0, 90, 84), 704, y) + post(300) + post(470)
+          + at(w.person("staff", "turban", w.line([(32, -122), (32, -30)], 3.4)), 384, y, 2.1)
+          + at(w.person("carry", "bun", w.pot(0, -112, 11)), 560, y, 1.9, flip=True) + at(w.person("carry", "bun", w.pot(0, -112, 11)), 672, y, 1.9, flip=True)
+          + tag("amount", 540, 178, 30) + tag("merchant", 696, 178, 30)
+          + at(w.person("stand", ""), 136, y - 4, 1.8) + tag("card number", 140, 236, 30, NIGHT, GOLD))
+
+    beam, (lx, ly), (rx, ry) = w.scales(10)
+    sc, cx = .88, 430
+    scene("weigh", 4, "तौल", "Weigh", "Falcon", "Falcon weighs the harvest: spending by category, by card and by merchant.", GERU,
+          at(beam, cx, y, sc) + at(w.heap(70, 26), cx + lx * sc, y + ly * sc, .95, color=GOLD) + at(w.heap(118, 66), cx + rx * sc, y + ry * sc, .95, color=GOLD)
+          + tag("travel", cx + lx * sc, y + ly * sc + 60, 28) + tag("dining", cx + rx * sc, y + ry * sc + 60, 28)
+          + at(w.person("point"), 130, y, 2.0) + at(w.person("stand", "bun"), 724, y, 2.0, flip=True)
+          + at(w.basket(), 210, y, 1.6) + at(w.heap(40, 18), 210, y - 32, 1, color=GOLD))
 
 
-def end():
-    w, h = 1680, 170
-    b = f'<rect width="{w}" height="{h}" fill="{YELLOW}"/>' + dots(0, 0, w, h, SHADE[YELLOW], 24, 0, .95)
-    b += rot(block("TO BE CONTINUED...", w - 60, 126, 116, RED, "end", 11, 5), -1.2, 1200, 90)
-    line = "Meanwhile, in the next commit"
-    b += box(56, 50, TALK.width(line, 42) + 56, 72, PAPER, 6, 8, 5) + talk(line, 84, 100, 42)
-    save("end", w, h, "Meanwhile, in the next commit: to be continued", b)
+def shed():
+    W, H = 1680, 780
+    b = plaster(W, H, MUD, 6) + sign("औज़ार", 66, 150, 112, GOLD)
+    b += painted("The toolshed", 66 + SIGN.width("औज़ार", 112) + 44, 150, 112)
+    sickle = w.path("M0 0L-14 34M0 0C-26 -52 24 -104 74 -66C36 -78 6 -44 14 -6Z", 5)
+    spade = w.line([(0, 40), (0, -40)], 6) + w.shape([(-20, -40), (20, -40), (16, -84), (0, -98), (-16, -84)]) + w.line([(-12, 40), (12, 40)], 6)
+    lamp = w.path("M-22 30H22L16 -6H-16ZM-12 -6V-46H12V-6M-14 -46H14M-18 -46C-18 -88 18 -88 18 -46", 5) + w.shape([(-5, -12), (5, -12), (0, -34)])
+    lock = w.path("M-28 -30H28V30H-28ZM-18 -30C-18 -80 18 -80 18 -30", 6) + w.dot(0, -4, 7) + w.line([(0, 0), (0, 16)], 5)
+    jar = w.pot(0, 0, 36) + w.line([(-26, -44), (26, -44)], 7)
+    cart = w.ring(0, 14, 28, 6) + "".join(w.line([(0, 14), (26 * math.cos(k * math.pi / 4), 14 + 26 * math.sin(k * math.pi / 4))], 3) for k in range(8)) \
+        + w.path("M-58 -22H50L38 -54H-48ZM50 -22L78 -30", 5)
+    groups = [("Backend", "Java, Spring Boot, Node.js, Express", spade), ("Data", "PostgreSQL, Kafka, Flyway", jar), ("Frontend", "React, TypeScript, Vite", sickle),
+              ("Security", "OAuth 2.1, OpenID Connect", lock), ("Native", "C++, Qt Quick, Android", lamp), ("Delivery", "Docker, Jenkins, Nexus, GitHub Actions", cart)]
+    for i, (head, line, tool) in enumerate(groups):
+        x, y = 66 + (i % 3) * 524, 218 + (i // 3) * 264
+        b += f'<rect x="{x}" y="{y}" width="500" height="238" rx="6" fill="{NIGHT}" opacity=".32"/>' + at(tool, x + 82, y + 124, .98, color=GOLD, turn=180 if tool is spade else 0)
+        b += sign(head, x + 172, y + 78, fit(SIGN, head, 52, 310), RICE)
+        b += "".join(say(s, x + 172, y + 126 + n * 43, 37) for n, s in enumerate(wrap(line, 37, 312)))
+    b += border(W, H, 30, 13)
+    save("toolshed", W, H, "The toolshed. " + "; ".join(f"{a}: {t}" for a, t, _ in groups), b)
+
+
+def home():
+    W, H = 1680, 320
+    y = 262
+    b = plaster(W, H, PLUM, 3) + at(w.sun(74, 28), 1330, y, 1, color=GOLD)
+    b += f'<rect y="{y}" width="{W}" height="{H - y}" fill="#572238"/>'
+    b += "".join(at(x, X, y, s, cls=c) for x, X, s, c in ((w.team(), 1120, .92, "bob"), (w.hut(130, 64), 1560, .9, None), (w.tree(200, 6), 1462, .62, "sway")))
+    b += painted("Back in the field tomorrow", 60, 130, 88) + sign("कल फिर खेत में", 64, 214, 58, GOLD)
+    b += ground(20, W - 20, y, 2) + border(W, H, 28, 12, "tb")
+    save("home", W, H, "Back in the field tomorrow", b)
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     cover()
 
-    splash("depguard", "DEPGUARD", "Paste a pom.xml or a Gradle build. See every jar it drags in, on one map, "
-           "with the known vulnerabilities. Then press Fix everything.", RED,
-           shout(["72 KNOWN", "VULNERABILITIES?", "NOW 29!"], 276, 226, 62, YELLOW, INK, -8, seed=6),
-           "JAVA + REACT", True, 1.6, (500, 52, 1130, 520))
+    roots = at(w.tree(250, 12, .5, 5), 300, 440, 1.24, cls="sway") + at(w.tree(120, 5, .62, 4, leaf=False, up=False), 300, 440, 1.0)
+    pests = "".join(at(w.bug(), x, y, s, turn=t, color=GOLD) for x, y, s, t in ((176, 214, 1.1, 30), (424, 178, 1, -40), (262, 118, .9, 160), (470, 300, 1.15, 70), (128, 330, 1, -60)))
+    splash("depguard", "DepGuard", "Every jar has roots. Paste a pom.xml or a Gradle build to see them all on one map, with the known "
+           "vulnerabilities, then press Fix everything.", LEAF, roots + pests + at(w.person("point"), 536, 500, 1.24, flip=True) + at(ground(-250, 270, 0, 1), 320, 500),
+           "Java + React", True, "72 pests found, 29 left")
 
-    banner("chapter-squad", "THE BACKEND SQUAD", "Six tools other apps lean on", BLUE)
-    card("heimdall", "HEIMDALL", "One login for every app. An OpenID Connect provider with consent for each scope.", GREEN,
-         bubble(["WHO GOES", "THERE?"], 664, 96, 52, (520, 190)), "JAVA + REACT", True, -2, "dots")
-    card("vault-manager", "VAULT MANAGER", "Secrets go in encrypted and only the app gets them back. Admins can't peek.", YELLOW,
-         shout(["SHHH!"], 668, 262, 76, PINK, PAPER, 8, seed=2), "JAVA + REACT", True, 2, "dots", size=96)
-    card("pgaas", "PGAAS", "Register an app and it gets its own Postgres database, watched live.", CYAN,
-         shout(["ONE DB,", "PLEASE!"], 664, 338, 58, YELLOW, INK, -7, seed=8), "JAVA + REACT", True, 2)
-    card("hawkeye", "HAWKEYE", "A Kafka console where you can see each record fly from producer to consumer.", RED,
-         shout(["WHOOSH!"], 632, 352, 70, YELLOW, INK, -8, seed=3), "JAVA + REACT", True, -2)
-    card("rpaas", "RPAAS", "A page for every release: its plan, its proof, its rollback, its two approvals.", ORANGE,
-         shout(["SHIP IT!"], 640, 206, 74, GREEN, PAPER, -8, seed=11), "NODE + REACT", True, -2, "dots")
-    card("bifrost", "BIFROST", "The bridge to all of them: one page with every app, its version and its state.", BLUE,
-         bubble(["THIS WAY!"], 636, 372, 58, (490, 290)), "JAVA + REACT", True, 2)
+    walkers = at(w.team(), 1420, 176, .74, cls="bob")
+    banner("field-main", "खेत", "The main field", "Six crops other apps live on", GERU, walkers)
+    rainbow = "".join(w.path(f"M{-r} 0A{r} {r} 0 0 1 {r} 0", 5) for r in (116, 104, 92))
+    card("heimdall", "Heimdall", "The scarecrow at the gate: one login for every app, and it asks before it shares.", LEAF,
+         (w.scarecrow(), 1.24, 0, 0), "Java + React", True, w.corn(46))
+    card("vault-manager", "Vault Manager", "Secrets grow underground. The app can dig them up, an admin can't.", MUD,
+         ("".join(at(w.carrot(150), x, 0, 1) for x in (-74, 0, 74)) + at(w.person("staff", "turban", w.line([(32, -112), (32, -34)], 3)), -37, 0, .98), 1.0, 0, -186), "Java + React", True,
+         w.paddy(), True, 206)
+    card("pgaas", "PGaas", "Every app draws from its own well: a Postgres database, made on request, watched live.", INDIGO,
+         (w.well() + at(w.person("pull", "bun"), -84, 0, 1.02), 1.17, 34, 0), "Java + React", True, w.paddy(38))
+    card("hawkeye", "Hawkeye", "A hawk over the Kafka fields. It follows each record from producer to consumer.", GERU,
+         (at(w.hawk(), 0, -210, 1.08, cls="glide") + w.row(w.wheat(96, 6), -92, 96, 0, 26, 1.0), 1.0, 0, 0), "Java + React", True, w.wheat(44, 4), True)
+    card("rpaas", "RPaaS", "No harvest before its time. Every release needs a plan, proof, a way back and two approvals.", OCHRE,
+         (at(w.sun(40, 22), 40, -236, .84, color=GOLD) + at(w.person("bend", "bun", tool=w.hoe()), -74, 0, 1.3) + at(w.wheat(120, 8), 40, 0) + at(w.wheat(136, 10), 62, 0)
+          + at(w.wheat(116, 8), 84, 0), 1.0, 0, 0), "Node + React", True, w.wheat(46, 5))
+    card("bifrost", "Bifrost", "The village square, where they all meet: every app on one page, with its state.", PLUM,
+         (w.dance(), .9, -4, -204), "Java + React", True, w.flower(40, 5), True, None)
 
-    banner("chapter-chase", "THE CARD SWIPE CHASE", "One swipe, four panels", RED)
-    chase()
+    banner("field-market", "बीज से मंडी तक", "Seed to market", "One card swipe, one season", INDIGO, at(w.tractor(), 1548, 178, .72))
+    market()
 
-    banner("chapter-hours", "AFTER HOURS", "Built for fun, on Linux and Android", PINK)
-    splash("pixflow", "PIXFLOW", "Move the pointer and it sheds pixels that swirl like ink in water. "
-           "A real fluid simulation, up to two million pixels on the GPU.", YELLOW,
-           shout(["SPLASH!"], 330, 180, 120, CYAN, PAPER, -10, seed=12), "C++ & QT", False, -1.4, (430, 50, 1190, 560))
-    card("pro10", "PRO10 CAMERA", "One tap sets the camera, adds the look and takes the photo. Five filters.", PINK,
-         shout(["CLICK!"], 672, 236, 76, YELLOW, INK, 8, seed=2), "ANDROID", False, 2, size=98)
-    card("doomlauncher", "DOOMLAUNCHER", "A home screen of big, loud tiles for Android, in the style of Windows 8.", CYAN,
-         shout(["TAP!"], 690, 262, 84, RED, PAPER, -10, seed=5), "ANDROID", False, -2, "dots", size=98)
-    card("gittree", "GITTREE", "Any repository's commits as a tree. Click one to see who, when and why.", GREEN,
-         bubble(["WHO DID THIS?"], 594, 366, 52, (420, 260)), "C++ & QT", False, -2)
-    card("docktree", "DOCKTREE", "What your Docker containers use, as a treemap: the bigger, the hungrier.", ORANGE,
-         bubble(["WHO ATE", "MY RAM?"], 650, 348, 54, (470, 230)), "C++ & QT", False, 2, "dots")
-    card("resource-monitor", "RESOURCE MONITOR", "A task manager in the Omarchy bar: processes, CPU, memory, GPUs, disks.", BLUE,
-         shout(["END TASK!"], 640, 82, 60, RED, PAPER, 6, seed=9), "QML + PYTHON", False, 2, size=90)
-    card("vision", "VISION", "A Docker desktop: logs, stats, images and volumes, in a browser or a window.", RED,
-         bubble(["I SEE IT ALL!"], 612, 366, 58, (440, 270)), "NODE + REACT", True, -2, "dots")
+    banner("field-garden", "बगीचा", "The kitchen garden", "Grown for fun, on Linux and Android", LEAF, w.row(w.flower(66, 8), 1240, 1600, 178, 46, .94))
+    waves = "".join(w.path("M" + " ".join(f"{'' if k == 0 else 'Q' if k % 2 else ''}{x} {y + (0 if k % 2 == 0 else (-14 if k % 4 == 1 else 14))}"
+                                          for k, x in enumerate(range(1090, 1631, 27))), 4) for y in (438, 462, 486))
+    splash("pixflow", "Pixflow", "Move the pointer and colour runs like water down a furrow: a real fluid simulation, "
+           "up to two million pixels on the GPU.", INDIGO, at(w.well(), 1272, 420, 1.7) + at(w.person("pull", "turban"), 1130, 420, 1.76)
+           + at(w.person("carry", "bun", w.pot(0, -112, 11)), 1462, 420, 1.76) + at(w.person("carry", "bun", w.pot(0, -112, 11)), 1572, 420, 1.76)
+           + f'<g color="{GOLD}">{waves}</g>', "C++ and Qt", False, "Just add water", right=False)
+    card("pro10", "Pro10 Camera", "Hold still, peacock. One tap sets the camera, adds the look and takes the photo.", PLUM,
+         (w.peacock(), .86, 42, 0), "Android", False, w.flower(42, 5))
+    fields = "".join(f'<g transform="translate({x} {y})">{w.path(f"M0 0H{a}V{h}H0Z", 4)}{body}</g>' for x, y, a, h, body in (
+        (-104, -300, 118, 92, "".join(w.line([(x, 10), (x, 82)], 2.6) for x in range(14, 112, 13))),
+        (22, -300, 84, 92, "".join(w.dot(x, y, 4) for x in range(14, 80, 18) for y in range(16, 84, 20))),
+        (-104, -200, 84, 90, "".join(at(w.paddy(20), x, y, .8) for x in (18, 42, 66) for y in (32, 58, 84))),
+        (-12, -200, 118, 90, "".join(w.path(f"M8 {y}q13 -12 26 0t26 0t26 0t24 0", 2.6) for y in range(18, 84, 14))),
+        (-104, -102, 210, 92, at(w.hut(70, 32), 48, 84, 1) + "".join(at(w.corn(46), x, 84) for x in (108, 134, 160, 186)))))
+    card("doomlauncher", "DoomLauncher", "Your phone as a patchwork of fields: big, bright tiles in the style of Windows 8.", OCHRE,
+         (fields, 1.0, 0, 0), "Android", False, w.paddy(), True)
+    card("gittree", "Gittree", "Every repository is a tree. Climb any branch and see who planted what, and why.", LEAF,
+         (at(w.tree(262, 21, .5), 0, 0, .8, cls="sway") + at(w.bird(), -62, -296, 1.3) + at(w.bird(), 30, -318, 1.1), 1.0, 0, 0), "C++ and Qt", False, w.paddy(30))
+    card("docktree", "Docktree", "Who ate all the memory? Your Docker containers as plots, sized by appetite.", GERU,
+         (at(w.tree(270, 3, .5), 10, 0, .72, cls="sway") + at(w.goat(), -52, 0, 1.5) + at(w.goat(), 76, 0, 1.05, flip=True), 1.0, 0, 0),
+         "C++ and Qt", False, w.corn(44), True)
+    card("resource-monitor", "Resource Monitor", "The weather report for your machine: CPU, memory, GPUs, disks and network.", INDIGO,
+         (at(w.sun(34, 20), 50, -262, .84, color=GOLD) + at(w.cloud(), -22, -190, 1.4) + w.rain(-86, 50, -170, -96) + at(w.person("point", "turban"), -36, 0, .92)
+          + at(w.wheat(66, 4), 50, 0) + at(w.wheat(74, 6), 78, 0), 1.0, 0, 0), "QML + Python", False, w.paddy(36))
+    card("vision", "Vision", "A lookout over your Docker containers: logs, stats, images and volumes.", MUD,
+         (w.machan(), 1.0, -10, 0), "Node + React", True, w.wheat(44, 4), True)
 
-    powers()
-    end()
+    shed()
+    home()
 
 
 if __name__ == "__main__":
