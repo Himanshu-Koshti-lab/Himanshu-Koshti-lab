@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the header and the pipeline diagram of the profile README into assets/profile/.
+"""Draws the link buttons, the header and the pipeline diagram of the profile README into assets/profile/.
 
     pip install fonttools
     python3 scripts/render_panels.py
@@ -123,7 +123,35 @@ def pipeline():
     panel("pipeline.svg", 420, "How a card swipe moves through the pipeline", "".join(out))
 
 
+# ------------------------------------------------------------------ buttons
+
+def button(name, label, colour, icon):
+    """Two of these fit side by side on a desktop page; on a phone they stack.
+
+    The clear edge of 4 keeps them apart, because GitHub drops margins from a README.
+    """
+    w, h, gap = 404, 96, 18
+    size = 34
+    x = (w - 44 - gap - BOLD.width(label, size)) / 2
+    (OUT / name).write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 {w + 8} {h + 8}" role="img" aria-label="{label}">'
+        f'<title>{label}</title><rect width="{w}" height="{h}" rx="14" fill="{colour}"/>'
+        f'<g transform="translate({x:.1f} {(h - 44) / 2:g})">{icon}</g>'
+        f'{BOLD.text(label, x + 44 + gap, h / 2 + 12, size, WHITE)}</svg>\n')
+
+
+def buttons():
+    window = (f'<rect x="2" y="5" width="40" height="34" rx="6" fill="none" stroke="{WHITE}" stroke-width="3.5"/>'
+              f'<path d="M2 16H42" stroke="{WHITE}" stroke-width="3.5"/>'
+              f'<path d="M17 22.5l-5.5 5.5 5.5 5.5M27 22.5l5.5 5.5-5.5 5.5" fill="none" '
+              f'stroke="{WHITE}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
+    button("button-portfolio.svg", "Portfolio", DEEP, window)
+    button("button-linkedin.svg", "LinkedIn", BLUE,
+           f'<rect width="44" height="44" rx="7" fill="{WHITE}"/>' + BOLD.text("in", 22, 34, 34, BLUE, "middle"))
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
+    buttons()
     header()
     pipeline()
